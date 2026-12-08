@@ -17,6 +17,7 @@ export default function ProjectGallery({ views, slug, calendar }) {
   const captionId = useId();
   const titleId = useId();
   const selected = views[selectedIndex];
+  const mobileView = selected.layout ? selected.layout === "mobile" : calendar;
   const activeImage = selected.images[activeIndex];
   const isOpen = activeIndex !== null;
   const unavailable = errorIndex === selectedIndex;
@@ -130,7 +131,7 @@ export default function ProjectGallery({ views, slug, calendar }) {
         </div>
         {!unavailable && <span className="zoom-note">Pulsa una imagen para ampliarla <Maximize2 aria-hidden="true" /></span>}
       </div>
-      <button ref={stageRef} className={`case-stage is-${calendar ? "calendar" : "monitor"}`}
+      <button ref={stageRef} className={`case-stage is-${mobileView ? "calendar" : "monitor"}`}
         id={viewId} type="button" disabled={unavailable} aria-busy={pendingIndex !== null}
         aria-label={`Ampliar captura: ${selected.label}`} aria-haspopup="dialog"
         onClick={openCapture} style={{ viewTransitionName: `project-${slug}` }}>

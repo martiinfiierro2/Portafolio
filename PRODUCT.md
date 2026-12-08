@@ -2,7 +2,7 @@
 
 Portfolio profesional de un desarrollador full-stack para mostrar trabajo real. La portada reúne inicio, proyectos, sobre mí y contacto completos. Cada proyecto conserva una ficha independiente. No hay versiones resumidas de las mismas secciones en otras pantallas.
 
-La colección publicada contiene Calendar y Monitorización distribuida. Sus fichas muestran la interfaz antes del contexto, participación, tecnologías y decisiones. Las capturas y el vídeo proceden de los proyectos reales y utilizan datos de demostración.
+La colección publicada contiene Calendar, Monitorización distribuida y m4rket. Sus fichas muestran la interfaz antes del contexto, participación, tecnologías y decisiones. Las capturas y los vídeos proceden de los proyectos reales y utilizan datos de demostración. La ficha de m4rket incluye la app móvil, el panel de empresa y su arquitectura compartida.
 
 La cabecera flotante contiene Inicio, Proyectos, Sobre mí, Contacto, GitHub y el interruptor sol/luna. Nombre y profesión aparecen en el hero junto al escritorio original y las pegatinas Mis proyectos y Mi CV. En móvil se utiliza menú desplegable.
 

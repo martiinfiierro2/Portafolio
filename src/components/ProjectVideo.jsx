@@ -30,7 +30,7 @@ export default function ProjectVideo({ video, title }) {
           setRequested(true);
         }}>Ver recorrido <Play className="icon" aria-hidden="true" /></button>}
       </div>
-      {requested && <video ref={videoRef} src={video.src} poster={video.poster} controls playsInline autoPlay preload="none"
+      {requested && <video ref={videoRef} className={video.layout === "mobile" ? "portrait-video" : undefined} src={video.src} poster={video.poster} controls playsInline autoPlay preload="none"
         aria-label={`Recorrido de ${title}`} onError={() => setFailed(true)}>
         Tu navegador no puede reproducir este vídeo. <a href={video.src}>Abrir vídeo</a>
       </video>}

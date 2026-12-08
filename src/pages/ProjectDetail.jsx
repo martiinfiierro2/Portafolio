@@ -1,5 +1,6 @@
 import { ArrowLeft, ArrowUpRight, Play } from "lucide-react";
 import ProjectGallery from "../components/ProjectGallery";
+import ProjectArchitecture from "../components/ProjectArchitecture";
 import ProjectLink from "../components/ProjectLink";
 import ProjectVideo from "../components/ProjectVideo";
 import SectionLink from "../components/SectionLink";
@@ -32,6 +33,7 @@ export default function ProjectDetail({ project }) {
           </dl>
         </div>
       </section>
+      {project.architecture && <ProjectArchitecture architecture={project.architecture} />}
       <section className="decisions" aria-labelledby="decisions-title">
         <div className="wide">
           <h2 id="decisions-title">Decisiones<br />de desarrollo.</h2>

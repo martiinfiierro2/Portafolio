@@ -16,9 +16,14 @@ Campos:
 | `sourceHref` | Repositorio real |
 | `views` | Grupos de capturas con `label`, `caption` e `images` |
 | `notes` | Pares de título y explicación de las decisiones |
-| `video` | Opcional: `src`, `poster`, `caption` |
+| `architecture` | Opcional: clientes, API, base de datos, flujo de uso y árbol del repositorio |
+| `video` | Opcional: `src`, `poster`, `caption` y `layout: "mobile"` para vídeo vertical |
 
 Cada imagen tiene `src`, `alt` y `caption`. Los archivos se alojan en `public/projects/<slug>/`. La primera vista también ilustra la tarjeta. La composición depende de `layout`, no del nombre del proyecto.
+
+Una vista puede declarar su propio `layout` para combinar capturas móviles y de escritorio en una misma galería. m4rket utiliza esta opción para la app y el panel web; las otras fichas conservan el encuadre definido por el proyecto.
+
+`architecture` contiene `title`, `intro`, `clients` (título y stack), `api`, `database`, `caption`, `flow` (pares de título y explicación) y `sourceTree`. El componente opcional `ProjectArchitecture` presenta el esquema, el flujo y la estructura consultable. No aparece en fichas que no lo declaren.
 
 Publica únicamente hechos y medios reales. Mantén la indicación de datos de demostración donde corresponda. La galería gestiona carga, errores y ampliación; el vídeo se solicita solo después de pulsar su botón.
 

@@ -36,6 +36,14 @@ Para añadir un proyecto, consultar `docs/PROJECTS.md`. En un alojamiento estát
 
 Los SVG del escritorio y su licencia se conservan sin cambios. `scripts/build-personal-desk.mjs` es su fuente editable y requiere la skill anatomy-asset para regenerarlos; no forma parte de la compilación normal.
 
+## m4rket
+
+La rama `portafolio` incorpora `/proyectos/m4rket`, con acceso desde Proyectos. Presenta el trabajo académico del equipo 4AM y la participación full-stack, la localización visual de productos, el panel de empresa y la recuperación para ejecución local.
+
+Ocho capturas reales y un recorrido vertical de 18,6 segundos muestran mapa, pilas, lista, búsqueda, ficha, catálogo, ubicaciones y estadísticas. Los recursos están en `public/projects/m4rket`; su [procedencia y método de captura](./public/projects/m4rket/README.md) identifican los datos de demostración y las escrituras simuladas exclusivamente en el navegador.
+
+La ficha incluye el esquema app/panel → API REST → MariaDB, el recorrido de los datos y la estructura del repositorio. La galería admite encuadre por vista y el vídeo vertical conserva la carga bajo demanda. El código de la aplicación permanece en la [rama local de m4rket](https://github.com/martiinfiierro2/m4rket/tree/local); el portfolio muestra sus recursos y explicación, sin depender de que ese servidor esté encendido.
+
 ## CV y presentación de proyectos
 
 Para publicar el CV, añade el PDF real en `public/cv.pdf` y establece `cv: "/cv.pdf"` en `src/data/contact.js`. «Mi CV» abrirá el documento y permitirá descargarlo como `CV-Martin-Fierro.pdf`. Sin PDF configurado, el modal indica que todavía no está disponible.

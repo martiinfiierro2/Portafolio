@@ -2,7 +2,7 @@ async page => {
   const base='http://127.0.0.1:5174';
   const results=[], failures=[], errors=[];
   page.on('pageerror',error=>errors.push(error.message));
-  const routes=[['inicio','/'],['calendar','/proyectos/calendar'],['monitorizacion','/proyectos/monitorizacion-sistemas-distribuidos']];
+  const routes=[['inicio','/'],['calendar','/proyectos/calendar'],['monitorizacion','/proyectos/monitorizacion-sistemas-distribuidos'],['m4rket','/proyectos/m4rket']];
   for (const width of [320,360,390,480,600,760,768,820,1024,1280,1440,1920]) {
     const height=width<=480?844:900;
     await page.setViewportSize({width,height});
