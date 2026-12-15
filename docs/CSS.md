@@ -164,7 +164,7 @@ En el bloque `AJUSTES` de `.case` (`pages/project.css`). Los grupos de `caseStud
 | `--case-stack-icon-space` | `10px` | Espacio entre el logo y el nombre |
 | `--case-stack-icon-color` | `var(--muted)` | Color de los logos sin color de marca (`color: null`); cambia con el tema |
 
-Los logos y su color de marca están en `src/data/technologies.js` (SVG y licencia en `src/assets/tech/`). Se pintan como máscara (`.tech-icon`) con su color de marca fijo; con `color: null` toman `--case-stack-icon-color`. Una tecnología sin entrada en ese archivo se muestra sin logo, con el hueco reservado.
+Los logos y su color de marca están en `src/data/technologies.js` (SVG y licencia en `src/assets/tech/`). Se pintan como máscara (`.tech-icon`) con su color de marca fijo; con `color: null` toman `--case-stack-icon-color`. WebGL2, GLSL y MySQL usan pictogramas de Lucide porque sus logos oficiales son letras ilegibles a 16 px. Una tecnología sin entrada en ese archivo se muestra sin logo, con el hueco reservado.
 
 ## Arquitectura de las fichas
 
