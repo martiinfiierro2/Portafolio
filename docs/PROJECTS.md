@@ -18,7 +18,7 @@ Los contenidos se editan en `src/data/projects.js`. El índice invierte el orden
 | `caseStudy.technologyGroups` | Grupos con `label` e `items`; se muestran todos en la cabecera de la ficha, bajo la descripción. El logo de cada nombre sale de `src/data/technologies.js` (misma escritura exacta); sin entrada allí, va sin logo |
 | `caseStudy.system` | Arquitectura: `layers` (capas con `label` y `nodes`), `links` (etiqueta de cada conector entre capas) y `caption`. Cada nodo: `icon` (`app`, `dashboard`, `browser`, `server`, `database`, `network`), `name`, `detail` y `tag` opcional |
 | `learnings` | Pares de título y experiencia confirmada |
-| `video` | Opcional: `src`, `poster`, `caption`; y además `title` (título de la sección, por defecto «Demostración»), `intro` (frase antes del vídeo), `note` (frase después) y `liveLink` (`true` repite el enlace «Probar la app» de `liveHref` debajo). m4rket lo usa para el panel de empresa, que no se publica |
+| `video` | Opcional: `src`, `poster`, `caption`; y además `title` (título de la sección, por defecto «Demostración»), `intro` (frase bajo el título), `note` (segunda frase, también antes del vídeo) y `liveLink` (`true` añade al final de `note` el enlace «Probar la app» de `liveHref`). m4rket lo usa para el panel de empresa, que no se publica |
 
 No quedan campos de presentaciones anteriores que ninguna pantalla lea.
 

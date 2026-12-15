@@ -24,7 +24,6 @@
   --case-stack-icon-color: var(--muted);
   /* Sección de vídeo */
   --film-text-size: 16px;
-  --film-note-space: 24px;
   /* Arquitectura */
   --system-link-width: 112px;
   --system-node-radius: 16px;
@@ -441,15 +440,17 @@
   color: var(--body);
 }
 
-.report-film > .report-film-note {
-  margin-top: var(--film-note-space);
-}
-
+/* Enlace dentro de una frase: subrayado siempre, para que se reconozca sin pasar el ratón. */
 .report-film-live {
   display: inline-flex;
-  margin-top: 12px;
+  gap: 4px;
   min-height: 24px;
-  font-size: 16px;
+  font-size: inherit;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
 }
 
 .report-film-live svg {

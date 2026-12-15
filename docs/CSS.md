@@ -182,8 +182,7 @@ En el bloque `AJUSTES` de `.case` (`pages/project.css`). Textos y enlace en `pro
 
 | Variable | Valor | Efecto |
 | --- | --- | --- |
-| `--film-text-size` | `16px` | Tamaño de las frases antes (`intro`) y después (`note`) del vídeo; van justificadas como el resto de párrafos |
-| `--film-note-space` | `24px` | Espacio entre el vídeo y la frase de después |
+| `--film-text-size` | `16px` | Tamaño de las dos frases bajo el título (`intro` y `note`, con el enlace a la demo al final); van justificadas como el resto de párrafos |
 
 ## Arquitectura de las fichas
 

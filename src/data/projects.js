@@ -180,7 +180,7 @@ export const projects = [
       "src": "/projects/m4rket/panel.webm",
       "poster": "/projects/m4rket/panel-portada.png",
       "caption": "Panel en local con la actividad de una visita demo · 38 segundos · Datos de demostración",
-      "note": "La app es pública y se puede probar sin registrarse. El panel no se publica porque da acceso al catálogo y a la actividad de los usuarios, así que se enseña en vídeo, con datos de demostración.",
+      "note": "El panel no está publicado porque da acceso al catálogo y a la actividad de los usuarios, así que aquí se enseña en vídeo. La app sí lo está y se puede probar sin registrarse:",
       "liveLink": true
     },
     "views": [
