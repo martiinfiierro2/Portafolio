@@ -171,13 +171,22 @@ Al principio de `components/gallery.css`, en `.project-evidence`. Las capturas v
 | Variable | Valor | Efecto |
 | --- | --- | --- |
 | `--gallery-columns` | `3` | Columnas de capturas verticales en escritorio (en móvil, una) |
-| `--gallery-gap-row` / `--gallery-gap-row-mobile` | `56px` / `40px` | Separación vertical entre capturas |
+| `--gallery-gap-row` | `56px` | Separación vertical entre capturas |
 | `--gallery-gap-column` | `32px` | Separación entre columnas |
 | `--gallery-portrait-height` / `-mobile` | `500px` / `520px` | Alto máximo de una captura vertical (móvil de la app) |
 | `--gallery-landscape-width` | `860px` | Ancho máximo de una captura horizontal (panel, Vigía) |
 | `--gallery-radius` | `14px` | Esquinas de cada captura |
 | `--gallery-outline` | `--line` al 35 % | Borde fino que separa la captura del fondo, en ambos temas |
 | `--gallery-shadow` | `0 12px 32px` | Sombra bajo la captura |
+| `--gallery-slide-width-mobile` | `84%` | Ancho de cada captura del carrusel; lo que falta hasta el 100 % es lo que asoma de la siguiente |
+| `--gallery-slide-gap-mobile` | `16px` | Separación entre capturas del carrusel |
+| `--gallery-bleed-mobile` | `var(--case-gutter)` | Cuánto se extiende el carrusel hacia los bordes de la pantalla |
+| `--gallery-control-size` | `44px` | Botones anterior/siguiente (área táctil mínima) |
+| `--gallery-dot-size` / `--gallery-dot-current-scale` | `7px` / `1.4` | Puntos de progreso y aumento del punto actual |
+| `--gallery-press-scale` / `--gallery-press-duration` | `.96` / `160ms` | Respuesta de los botones al pulsar |
+| `--gallery-dot-duration` | `200ms` | Cambio del punto actual; `0ms` lo hace instantáneo |
+
+Hasta **760 px** la galería se convierte en un carrusel horizontal con desplazamiento nativo e imán (`scroll-snap`): una captura por vista, flechas, puntos y un aviso para lectores de pantalla con «Captura n de N». `ProjectEvidence.jsx` solo sigue qué captura está a la vista y mueve el carrusel con las flechas; la suavidad la pone `scroll-behavior` en CSS y desaparece con movimiento reducido.
 
 ## Antes de añadir otra regla
 

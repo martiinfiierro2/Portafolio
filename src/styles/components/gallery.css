@@ -2,7 +2,7 @@
  * CAPTURAS Y AMPLIACIÓN
  * Galería, títulos de capturas, estados de error y diálogo de imagen ampliada.
  * Los parámetros de la galería están al principio de .project-evidence.
- * Los valores -mobile se aplican hasta 760 px de ancho.
+ * Los valores -mobile se aplican hasta 760 px de ancho, donde la galería pasa a ser un carrusel.
  */
 
 .project-evidence {
@@ -11,7 +11,6 @@
   --gallery-columns: 3;
   --gallery-gap-row: 56px;
   --gallery-gap-column: 32px;
-  --gallery-gap-row-mobile: 40px;
   /* Tamaño de las capturas */
   --gallery-portrait-height: 500px;
   --gallery-portrait-height-mobile: 520px;
@@ -20,6 +19,17 @@
   --gallery-radius: 14px;
   --gallery-outline: color-mix(in srgb,var(--line) 35%,transparent);
   --gallery-shadow: 0 12px 32px rgb(21 28 43 / .14);
+  /* Carrusel en móvil */
+  --gallery-slide-width-mobile: 84%;
+  --gallery-slide-gap-mobile: 16px;
+  --gallery-bleed-mobile: var(--case-gutter);
+  --gallery-control-size: 44px;
+  --gallery-dot-size: 7px;
+  --gallery-dot-current-scale: 1.4;
+  /* Respuesta al pulsar y al cambiar de captura */
+  --gallery-press-scale: .96;
+  --gallery-press-duration: 160ms;
+  --gallery-dot-duration: 200ms;
 }
 
 .media-heading {
@@ -28,6 +38,7 @@
 }
 
 .media-gallery {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(var(--gallery-columns),minmax(0,1fr));
   gap: var(--gallery-gap-row) var(--gallery-gap-column);
@@ -112,6 +123,63 @@
 .media-enlarge svg {
   width: 16px;
   height: 16px;
+}
+
+.media-carousel-controls {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.media-carousel-controls button {
+  display: grid;
+  place-items: center;
+  width: var(--gallery-control-size);
+  height: var(--gallery-control-size);
+  padding: 0;
+  border: 1px solid var(--gallery-outline);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--ink);
+  transition: transform var(--gallery-press-duration) var(--ease-out),opacity var(--gallery-press-duration) var(--ease-out);
+}
+
+.media-carousel-controls svg {
+  width: 18px;
+  height: 18px;
+}
+
+.media-dots {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.media-dots li {
+  width: var(--gallery-dot-size);
+  height: var(--gallery-dot-size);
+  border-radius: 50%;
+  background: var(--ink);
+  opacity: .25;
+  transition: transform var(--gallery-dot-duration) var(--ease-out),opacity var(--gallery-dot-duration) var(--ease-out);
+}
+
+.media-dots li.is-current {
+  opacity: 1;
+  transform: scale(var(--gallery-dot-current-scale));
+}
+
+.media-carousel-controls button:active:not(:disabled) {
+  transform: scale(var(--gallery-press-scale));
+}
+
+.media-carousel-controls button:disabled {
+  opacity: .3;
 }
 
 .media-note {
@@ -208,9 +276,39 @@
 }
 
 @media (max-width:760px) {
+  /* Carrusel: una captura por vista, con la siguiente asomando para invitar a deslizar. */
   .media-gallery {
-    grid-template-columns: 1fr;
-    gap: var(--gallery-gap-row-mobile);
+    grid-template-columns: none;
+    grid-template-rows: auto auto;
+    grid-auto-flow: column;
+    grid-auto-columns: var(--gallery-slide-width-mobile);
+    gap: 0 var(--gallery-slide-gap-mobile);
+    margin-inline: calc(var(--gallery-bleed-mobile)*-1);
+    padding: 4px var(--gallery-bleed-mobile) 28px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gallery-bleed-mobile);
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+  }
+
+  .media-gallery::-webkit-scrollbar {
+    display: none;
+  }
+
+  .media-tile,
+  .media-tile.is-landscape {
+    grid-column: auto;
+    scroll-snap-align: start;
+  }
+
+  .media-open {
+    justify-self: center;
+  }
+
+  .media-carousel-controls {
+    display: flex;
   }
 
   .media-caption h3 {
@@ -231,5 +329,16 @@
 
   .media-heading {
     font-size: 24px;
+  }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .media-gallery {
+    scroll-behavior: auto;
+  }
+
+  .media-carousel-controls button,
+  .media-dots li {
+    transition: none;
   }
 }
