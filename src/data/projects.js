@@ -168,25 +168,48 @@ export const projects = [
     "sourceHref": "https://github.com/martiinfiierro2/m4rket/tree/local",
     "views": [
       {
+        "label": "Acceso",
+        "images": [
+          {
+            "src": "/projects/m4rket/app-acceso.png",
+            "alt": "Pantalla de inicio de sesión de m4rket con los botones Entrar y Probar sin registrarse",
+            "caption": "Entrada a la demo · Cuenta demo",
+            "width": 390,
+            "height": 844,
+            "label": "Acceso",
+            "explanation": "La demo publicada empieza aquí: «Probar sin registrarse» crea una cuenta temporal para esa visita, con una lista de compra ya preparada. La cuenta caduca a las 24 horas."
+          }
+        ]
+      },
+      {
         "label": "Mapa 3D",
         "images": [
           {
             "src": "/projects/m4rket/app-mapa.png",
-            "alt": "Supermercado 3D con fotografías de productos, contador de compra y una tarjeta verde de producto comprado",
-            "caption": "Localización visual · App real con datos de demostración",
+            "alt": "Supermercado 3D con las fotos de la lista sobre sus huecos, dos productos comprados en verde y el contador 2 de 13",
+            "caption": "Lista localizada en el mapa · Cuenta demo",
             "width": 390,
             "height": 844,
             "label": "Mapa 3D",
-            "explanation": "La lista se sitúa sobre el supermercado: cada foto señala dónde encontrar un artículo. Los productos que comparten ubicación aparecen agrupados y los comprados se distinguen en verde."
+            "explanation": "Al entrar, cada producto de la lista aparece sobre su hueco del supermercado. El contador indica cuántos están comprados y los comprados se marcan en verde."
           },
           {
             "src": "/projects/m4rket/app-pila.png",
-            "alt": "Pila desplegada con las fotografías de tres tipos de leche que comparten ubicación",
-            "caption": "Varios productos en el mismo hueco · Datos de demostración",
+            "alt": "Pila desplegada con la manzana y el plátano, que comparten ubicación, y un botón para cerrarla",
+            "caption": "Varios productos en el mismo hueco · Cuenta demo",
             "width": 390,
             "height": 844,
             "label": "Ubicación compartida",
-            "explanation": "Una ubicación puede contener varios productos. Esta vista muestra la pila abierta para elegir uno de ellos; mientras está desplegada, el mapa permanece quieto para facilitar la selección."
+            "explanation": "Varios productos pueden compartir hueco. Al tocar la pila se despliegan para elegir uno; mientras está abierta, el mapa permanece quieto."
+          },
+          {
+            "src": "/projects/m4rket/app-comprados.png",
+            "alt": "Mapa con la manzana, el plátano y el pan marcados en verde y el contador 5 de 14",
+            "caption": "Productos comprados en el mapa · Cuenta demo",
+            "width": 390,
+            "height": 844,
+            "label": "Comprado",
+            "explanation": "Tras marcar manzana, plátano y pan, el contador pasa a 5 de 14 y sus fotos se vuelven verdes en el mapa, también dentro de la pila."
           }
         ]
       },
@@ -195,12 +218,12 @@ export const projects = [
         "images": [
           {
             "src": "/projects/m4rket/app-lista.png",
-            "alt": "Lista de la compra con controles de cantidad y un producto marcado como comprado al final",
-            "caption": "Lista y comprado · Datos de demostración",
+            "alt": "Lista de la compra desplegada con productos pendientes, cantidades y botones para quitar",
+            "caption": "Lista y cantidades · Cuenta demo",
             "width": 390,
             "height": 844,
             "label": "Lista de compra",
-            "explanation": "El panel inferior reúne los artículos elegidos, sus cantidades y el estado de compra. Los productos pendientes aparecen primero y los comprados pasan al final."
+            "explanation": "El panel inferior reúne los artículos, sus cantidades y su estado de compra. Se arrastra hacia arriba para ocupar la pantalla."
           }
         ]
       },
@@ -209,49 +232,21 @@ export const projects = [
         "images": [
           {
             "src": "/projects/m4rket/app-busqueda.png",
-            "alt": "Resultados de buscar leche con varios productos añadidos y una X para cerrar el buscador",
-            "caption": "Búsqueda persistente · Datos de demostración",
+            "alt": "Resultados de buscar leche: cinco productos, uno ya en la lista con cantidad 6 y el resto con botón Añadir",
+            "caption": "Búsqueda persistente · Cuenta demo",
             "width": 390,
             "height": 844,
             "label": "Búsqueda",
-            "explanation": "Una búsqueda permite localizar y añadir varios artículos sin repetir la consulta. Desde un resultado también se puede abrir su ficha; la X permite volver a la lista."
+            "explanation": "Los resultados se añaden a la lista sin repetir la consulta; los que ya están en ella muestran su cantidad. La X cierra el buscador."
           },
           {
             "src": "/projects/m4rket/app-producto.png",
-            "alt": "Ficha de leche entera con precio, disponibilidad, ingredientes e información nutricional",
-            "caption": "Ficha de producto · Datos de demostración",
+            "alt": "Ficha de leche entera con precio rebajado a 1,24 euros, precio original tachado e ingredientes",
+            "caption": "Ficha con promoción · Cuenta demo",
             "width": 390,
             "height": 844,
             "label": "Ficha de producto",
-            "explanation": "La ficha reúne la fotografía, el precio, la disponibilidad y la información del producto. Se puede consultar desde la búsqueda o desde su posición en el supermercado."
-          }
-        ]
-      },
-      {
-        "label": "Catálogo",
-        "images": [
-          {
-            "src": "/projects/m4rket/admin-productos.png",
-            "alt": "Panel web de m4rket con búsqueda, productos del catálogo y acciones de administración",
-            "caption": "Administración del catálogo · Captura real del panel local",
-            "width": 1440,
-            "height": 900,
-            "label": "Catálogo",
-            "explanation": "La empresa mantiene aquí los productos que consulta la aplicación: busca en el catálogo, edita sus datos y gestiona la ubicación y las promociones de cada artículo."
-          }
-        ]
-      },
-      {
-        "label": "Ubicaciones",
-        "images": [
-          {
-            "src": "/projects/m4rket/admin-ubicaciones.png",
-            "alt": "Panel de ubicaciones con referencias y posiciones de los huecos del supermercado",
-            "caption": "Catálogo de ubicaciones · Datos de demostración",
-            "width": 1440,
-            "height": 900,
-            "label": "Ubicaciones",
-            "explanation": "Las ubicaciones identifican los huecos de la maqueta. Cada producto tiene una ubicación como máximo, mientras que varios productos pueden compartir el mismo hueco."
+            "explanation": "La ficha reúne precio, disponibilidad, ingredientes e información nutricional. Si el producto tiene una promoción activa, muestra el precio rebajado junto al original."
           }
         ]
       },
@@ -260,12 +255,54 @@ export const projects = [
         "images": [
           {
             "src": "/projects/m4rket/admin-estadisticas.png",
-            "alt": "Panel estadístico con filtros por fecha, indicadores de actividad y gráfico diario",
-            "caption": "Analítica de interacciones · Datos de demostración",
+            "alt": "Panel de estadísticas con la actividad de una visita: consultas, añadidos, marcas de compra y un usuario activo",
+            "caption": "Estadísticas · Panel local con la actividad de una visita demo",
             "width": 1440,
             "height": 900,
             "label": "Estadísticas",
-            "explanation": "El panel permite consultar la actividad por fechas y comparar series y productos. Las cifras proceden de eventos de la aplicación, como consultas y marcas de compra; no representan ventas reales."
+            "explanation": "La empresa ve aquí la actividad que registra la app. Esta captura recoge una sola visita con la cuenta demo: sus consultas, añadidos y marcas de compra. Son eventos de uso, no ventas."
+          }
+        ]
+      },
+      {
+        "label": "Catálogo",
+        "images": [
+          {
+            "src": "/projects/m4rket/admin-productos.png",
+            "alt": "Catálogo del panel con 164 productos, su stock, precio, ubicación y promoción",
+            "caption": "Catálogo · Panel local con datos de demostración",
+            "width": 1440,
+            "height": 900,
+            "label": "Catálogo",
+            "explanation": "Los productos que consulta la app se mantienen aquí: búsqueda, stock, precio, ubicación y promoción de cada artículo."
+          }
+        ]
+      },
+      {
+        "label": "Promociones",
+        "images": [
+          {
+            "src": "/projects/m4rket/admin-promociones.png",
+            "alt": "Lista de promociones con su tipo y fechas de inicio y fin",
+            "caption": "Promociones · Panel local con datos de demostración",
+            "width": 1440,
+            "height": 900,
+            "label": "Promociones",
+            "explanation": "Cada promoción tiene un tipo y un periodo de validez y se asigna a productos del catálogo. La rebaja de la leche entera que aparece en la app procede de aquí."
+          }
+        ]
+      },
+      {
+        "label": "Ubicaciones",
+        "images": [
+          {
+            "src": "/projects/m4rket/admin-ubicaciones.png",
+            "alt": "Lista de ubicaciones con su referencia, posición y número de productos asignados",
+            "caption": "Ubicaciones · Panel local con datos de demostración",
+            "width": 1440,
+            "height": 900,
+            "label": "Ubicaciones",
+            "explanation": "Las ubicaciones identifican los huecos de la maqueta. Cada producto tiene como máximo una y varios pueden compartirla, como la manzana y el plátano."
           }
         ]
       }
@@ -280,6 +317,7 @@ export const projects = [
         "id": "app",
         "label": "Aplicación",
         "viewLabels": [
+          "Acceso",
           "Mapa 3D",
           "Lista",
           "Búsqueda y ficha"
@@ -301,9 +339,10 @@ export const projects = [
         "id": "admin",
         "label": "Administración",
         "viewLabels": [
+          "Estadísticas",
           "Catálogo",
-          "Ubicaciones",
-          "Estadísticas"
+          "Promociones",
+          "Ubicaciones"
         ],
         "stack": [
           "Angular",
