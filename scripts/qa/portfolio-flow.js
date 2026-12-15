@@ -24,7 +24,7 @@ async page => {
   check(await page.locator('.is-active [data-project-cover]').getAttribute('data-project-cover')==='m4rket','Keyboard focus expands column');
   await page.getByRole('link',{name:'Ver proyecto: m4rket',exact:true}).click();await page.waitForURL('**/proyectos/m4rket');
   await page.getByRole('heading',{name:'m4rket',level:1}).waitFor();
-  check(await page.locator('#tecnologias h2').isVisible(),'Technology section');
+  check(await page.locator('.case-intro .case-stack dt').count()===5,'Technology groups in the header');
   check(await page.locator('.case-metadata a').first().getAttribute('href')==='https://github.com/martiinfiierro2/m4rket','Code link in metadata');
   check(await page.getByRole('link',{name:/Probar la app/}).getAttribute('href')==='https://m4rket.vercel.app/demo','Demo link in metadata');
   check(await page.locator('.media-tile').count()===7,'Seven application captures');

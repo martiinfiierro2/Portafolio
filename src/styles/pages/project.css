@@ -12,6 +12,13 @@
   --case-cover-radius-mobile: 20px;
   --case-cover-height-mobile: 40vh;
   --case-header-space-mobile: 112px;
+  /* Tecnologías de la cabecera */
+  --case-stack-min: 160px;
+  --case-stack-columns-mobile: 2;
+  --case-stack-gap: 20px 28px;
+  --case-stack-space: 28px;
+  --case-stack-label-size: 14px;
+  --case-stack-line: color-mix(in srgb,var(--line) 45%,transparent);
   /* Arquitectura */
   --system-link-width: 112px;
   --system-node-radius: 16px;
@@ -178,24 +185,28 @@
   line-height: 1.4;
 }
 
-.case-technologies {
+/* Tecnologías: bloque a todo el ancho bajo los datos y la descripción, un grupo por columna. */
+.case-stack {
+  grid-column: 1 / -1;
   display: grid;
-  gap: 16px;
+  grid-template-columns: repeat(auto-fit,minmax(var(--case-stack-min),1fr));
+  gap: var(--case-stack-gap);
+  margin: 0;
+  padding-top: var(--case-stack-space);
+  border-top: 1px solid var(--case-stack-line);
 }
 
-.case-technologies > div {
-  display: grid;
-  grid-template-columns: 140px minmax(0,1fr);
-  gap: 20px;
-  font-size: 16px;
-  line-height: 1.7;
-}
-
-.case-technologies dt {
+.case-stack dt {
+  font-size: var(--case-stack-label-size);
   font-weight: 600;
+  text-transform: uppercase;
+  margin-bottom: 6px;
 }
 
-.case-technologies dd {
+.case-stack dd {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
   color: var(--body);
 }
 
@@ -544,9 +555,8 @@
     font-size: 22px;
   }
 
-  .case-technologies > div {
-    grid-template-columns: 1fr;
-    gap: 4px;
+  .case-stack {
+    grid-template-columns: repeat(var(--case-stack-columns-mobile),minmax(0,1fr));
   }
 
   .case-next {

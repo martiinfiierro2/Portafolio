@@ -103,6 +103,10 @@
   margin-inline: auto;
 }
 
+.is-portrait .media-open {
+  justify-self: center;
+}
+
 .is-portrait .media-open img {
   width: auto;
   max-width: 100%;

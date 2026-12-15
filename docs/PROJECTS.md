@@ -13,16 +13,16 @@ Los contenidos se editan en `src/data/projects.js`. El índice invierte el orden
 | `sourceHref` | Enlace «Ver repositorio» |
 | `liveHref` | Opcional: enlace «Probar la app» de la fila Demo (m4rket abre su cuenta demo) |
 | `views` | Grupos con `label` e `images` |
-| `surfaces` | Partes opcionales: `id`, `label`, `viewLabels`, `stack` |
+| `surfaces` | Partes opcionales: `id`, `label`, `viewLabels` |
 | `caseStudy.context` | Segundo párrafo de «Qué hice»: contexto del trabajo |
-| `caseStudy.technologyGroups` | Grupos con `label` e `items` |
+| `caseStudy.technologyGroups` | Grupos con `label` e `items`; se muestran todos en la cabecera de la ficha, bajo la descripción |
 | `caseStudy.system` | Arquitectura: `layers` (capas con `label` y `nodes`), `links` (etiqueta de cada conector entre capas) y `caption`. Cada nodo: `icon` (`app`, `dashboard`, `browser`, `server`, `database`, `network`), `name`, `detail` y `tag` opcional |
 | `learnings` | Pares de título y experiencia confirmada |
 | `video` | Opcional: `src`, `poster`, `caption`. Sección «Demostración»; m4rket no la usa porque tiene demo publicada |
 
 No quedan campos de presentaciones anteriores que ninguna pantalla lea.
 
-Orden de la ficha (`ProjectDetail.jsx`, 15/12/2026): cabecera con categoría, año, código y demo → capturas → Qué hice → Qué aprendí → Arquitectura → Tecnologías → Demostración (solo si hay `video`). Se retira la sección Decisiones por repetir lo que ya cuentan Qué hice y Arquitectura. Para cambiarlo basta con mover las secciones en ese archivo: cada una es una línea.
+Orden de la ficha (`ProjectDetail.jsx`, 15/12/2026): portada → cabecera con categoría, año, código, demo, descripción y **tecnologías** → capturas (pestañas) → Qué hice → Qué aprendí → Arquitectura → Demostración (vídeo, si hay `video`). Las tecnologías van en la cabecera y no tienen sección propia; la arquitectura queda aparte porque explica cómo se conectan las piezas. Se retira Decisiones por repetir lo que ya cuentan Qué hice y Arquitectura.
 
 Cada captura declara `label`, `src`, `alt`, `width`, `height`, `explanation` y `caption`. La explicación acompaña la captura; el caption aparece al ampliarla. Las dimensiones determinan su disposición vertical u horizontal.
 
@@ -41,7 +41,7 @@ Las portadas generadas conservan el prompt incrustado. No deben presentarse como
 
 ## Comportamiento
 
-En m4rket, `surfaces[].viewLabels` selecciona las vistas de Aplicación o Administración y `surfaces[].stack` filtra sus grupos tecnológicos. Arquitectura, decisiones y vídeo describen el sistema compartido.
+En m4rket, `surfaces[].viewLabels` selecciona las vistas de Aplicación o Administración. Tecnologías, arquitectura y vídeo describen el proyecto completo y no cambian con la pestaña.
 
 `ProjectEvidence` muestra las capturas de la parte elegida, con ampliación, teclado, foco y reintento independiente. `ProjectVideo` solicita el archivo al pulsar reproducir y ofrece reintento. El portfolio no ejecuta las aplicaciones ni consulta sus API.
 

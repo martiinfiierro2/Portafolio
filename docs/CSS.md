@@ -148,6 +148,19 @@ El título del proyecto, «Ver proyecto» y la imagen utilizan `ProjectLink.jsx`
 `usePageEntrance.js` coordina las interrupciones con el resto de entradas. Teclado, movimiento reducido o ausencia de la API mantienen la navegación sin esta secuencia. Un cambio de tamaño o desplazamiento durante el viaje lo cancela y muestra la ficha en su geometría actual. Los valores del desplegable (`--projects-expand-duration`, `200ms`) son independientes y siguen en `pages/projects.css`.
 
 
+## Tecnologías en la cabecera de la ficha
+
+En el bloque `AJUSTES` de `.case` (`pages/project.css`). Los grupos de `caseStudy.technologyGroups` forman una fila a todo el ancho bajo los datos y la descripción.
+
+| Variable | Valor | Efecto |
+| --- | --- | --- |
+| `--case-stack-min` | `160px` | Ancho mínimo de cada grupo; con menos sitio, pasan a la fila siguiente |
+| `--case-stack-columns-mobile` | `2` | Grupos por fila hasta 760 px |
+| `--case-stack-gap` | `20px 28px` | Separación vertical y horizontal entre grupos |
+| `--case-stack-space` | `28px` | Espacio entre la línea superior y los grupos |
+| `--case-stack-label-size` | `14px` | Tamaño del nombre de cada grupo |
+| `--case-stack-line` | `--line` al 45 % | Línea que separa el bloque de los datos |
+
 ## Arquitectura de las fichas
 
 Al principio de `pages/project.css`, en el bloque `AJUSTES` de `.case`. El esquema (`ProjectSystem.jsx`) muestra tres capas en fila unidas por líneas discontinuas que avanzan; por debajo de **1050 px** se apila en vertical. Con movimiento reducido las líneas quedan quietas.
@@ -170,7 +183,7 @@ En `tokens.css`, `--prose-align` (`justify`) y `--prose-hyphens` (`auto`) contro
 
 ## Galería de capturas
 
-Al principio de `components/gallery.css`, en `.project-evidence`. Las capturas van sin recuadro de fondo: solo un borde suave y una sombra. Las verticales se reparten en columnas y, gracias a `subgrid`, las imágenes de una misma fila empiezan a la misma altura aunque sus textos midan distinto. Las horizontales ocupan su propia fila y se centran.
+Al principio de `components/gallery.css`, en `.project-evidence`. Las capturas van sin recuadro de fondo: solo un borde suave y una sombra. Las verticales se reparten en columnas, centradas bajo su texto, y, gracias a `subgrid`, las imágenes de una misma fila empiezan a la misma altura aunque sus textos midan distinto. Las horizontales ocupan su propia fila y se centran.
 
 | Variable | Valor | Efecto |
 | --- | --- | --- |

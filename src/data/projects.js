@@ -324,19 +324,6 @@ export const projects = [
           "Mapa 3D",
           "Lista",
           "Búsqueda y ficha"
-        ],
-        "stack": [
-          "Angular",
-          "Ionic",
-          "TypeScript",
-          "RxJS",
-          "WebGL2",
-          "GLSL",
-          "Node.js",
-          "Express",
-          "Sequelize",
-          "PostgreSQL",
-          "Neon"
         ]
       },
       {
@@ -347,17 +334,6 @@ export const projects = [
           "Catálogo",
           "Promociones",
           "Ubicaciones"
-        ],
-        "stack": [
-          "Angular",
-          "TypeScript",
-          "RxJS",
-          "ECharts",
-          "Node.js",
-          "Express",
-          "Sequelize",
-          "PostgreSQL",
-          "Neon"
         ]
       }
     ],
@@ -454,7 +430,7 @@ export const projects = [
           ]
         },
         {
-          "label": "Visualización de actividad",
+          "label": "Visualización",
           "items": [
             "ECharts"
           ]

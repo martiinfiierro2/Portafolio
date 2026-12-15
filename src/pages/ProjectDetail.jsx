@@ -13,7 +13,6 @@ export default function ProjectDetail({ project }) {
   const views = area ? project.views.filter(view => area.viewLabels.includes(view.label)) : project.views;
   const study = project.caseStudy;
   const next = projects[(projects.indexOf(project) + 1) % projects.length];
-  const technologies = study.technologyGroups.map(group => ({ ...group, items: group.items.filter(item => !area || area.stack.includes(item)) })).filter(group => group.items.length);
   function switchArea(event, index) {
     const count = project.surfaces.length;
     const nextIndex = event.key === "ArrowRight" ? (index + 1) % count : event.key === "ArrowLeft" ? (index + count - 1) % count : event.key === "Home" ? 0 : event.key === "End" ? count - 1 : null;
@@ -38,6 +37,7 @@ export default function ProjectDetail({ project }) {
           {project.liveHref && <div><dt>Demo</dt><dd><a className="text-link" href={project.liveHref} target="_blank" rel="noopener noreferrer">Probar la app <ArrowUpRight aria-hidden="true" /><span className="sr-only"> (nueva pestaña, sin registro)</span></a></dd></div>}
         </dl>
       <div className="case-description"><p>{project.lead}</p><p className="case-authorship">{project.type}</p></div>
+      <dl className="case-stack" aria-label="Tecnologías">{study.technologyGroups.map(group => <div key={group.label}><dt>{group.label}</dt><dd>{group.items.join(" · ")}</dd></div>)}</dl>
     </div>
     <section className="case-screens" aria-label="Imágenes de la aplicación">
       {project.surfaces ? <div className="case-tabs" role="tablist" aria-label="Parte de m4rket">{project.surfaces.map((item, index) => <button key={item.id} id={`area-${item.id}`} type="button" role="tab" aria-selected={areaId === item.id} aria-controls={`panel-${item.id}`} tabIndex={areaId === item.id ? 0 : -1} onClick={() => setAreaId(item.id)} onKeyDown={event => switchArea(event, index)}>{item.label}</button>)}</div> : <h2 className="media-heading">La aplicación</h2>}
@@ -49,7 +49,6 @@ export default function ProjectDetail({ project }) {
     <section className="case-notes" id="mi-papel"><h2>Qué hice</h2><div className="case-prose"><p>{project.role}</p><p>{study.context}</p></div></section>
     <section className="case-notes" id="aprendizajes"><h2>Qué aprendí</h2><ul className="case-learning">{project.learnings.map(([title, text]) => <li key={title}><h3>{title}</h3><p>{text}</p></li>)}</ul></section>
     <section className="case-architecture" id="sistema"><h2>Arquitectura</h2><ProjectSystem system={study.system} /></section>
-    <section className="case-notes" id="tecnologias"><h2>Tecnologías</h2><dl className="case-technologies">{technologies.map(group => <div key={group.label}><dt>{group.label}</dt><dd>{group.items.join(" · ")}</dd></div>)}</dl></section>
     {project.video && <ProjectVideo video={project.video} title={project.title} />}
     <footer className="case-next"><span>Siguiente proyecto</span><ProjectLink className="text-link" to={`/proyectos/${next.slug}`}>{next.title} <ArrowRight aria-hidden="true" /></ProjectLink></footer>
   </article>;
