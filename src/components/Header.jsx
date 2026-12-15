@@ -82,7 +82,7 @@ export default function Header({ dark, onToggleTheme }) {
     <div className="header-actions">
       {pathname === "/" && <span className="availability"><span className="availability-dot" aria-hidden="true" /><span>Disponible para trabajar</span></span>}
       <button className="theme" type="button" role="switch" aria-checked={dark} aria-label="Modo oscuro" onClick={onToggleTheme}>{dark ? <Sun aria-hidden="true" /> : <Moon aria-hidden="true" />}</button>
-      <button ref={trigger} className="menu-toggle" type="button" aria-label="Abrir menú" aria-haspopup="dialog" aria-expanded={open} aria-controls="main-menu" onClick={show}><svg viewBox="0 0 36 36" aria-hidden="true">{Array.from({ length: 9 }, (_, i) => <circle key={i} cx={9 + (i % 3) * 9} cy={9 + Math.floor(i / 3) * 9} r="2" fill="none" stroke="currentColor" strokeWidth="1.5" />)}</svg></button>
+      <button ref={trigger} className="menu-toggle" type="button" aria-label="Abrir menú" aria-haspopup="dialog" aria-expanded={open} aria-controls="main-menu" onClick={show}><svg className="menu-bars" viewBox="0 0 36 36" aria-hidden="true">{[11, 18, 25].map(y => <line key={y} x1="8" x2="28" y1={y} y2={y} />)}</svg></button>
     </div>
     <dialog ref={dialog} id="main-menu" className="menu-dialog" aria-labelledby="menu-title" onClose={dismissed}>
       <GrainBackground dark={dark} active={open} />

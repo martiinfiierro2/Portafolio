@@ -148,6 +148,16 @@ El título del proyecto, «Ver proyecto» y la imagen utilizan `ProjectLink.jsx`
 `usePageEntrance.js` coordina las interrupciones con el resto de entradas. Teclado, movimiento reducido o ausencia de la API mantienen la navegación sin esta secuencia. Un cambio de tamaño o desplazamiento durante el viaje lo cancela y muestra la ficha en su geometría actual. Los valores del desplegable (`--projects-expand-duration`, `200ms`) son independientes y siguen en `pages/projects.css`.
 
 
+## Icono del menú
+
+En el bloque `AJUSTES` de `.header` (`components/header.css`). Tres barras dibujadas en `Header.jsx`; con puntero fino, la central se acorta al pasar el ratón. Con movimiento reducido el cambio es instantáneo.
+
+| Variable | Valor | Efecto |
+| --- | --- | --- |
+| `--menu-bar-width` | `1.5px` | Grosor de las barras |
+| `--menu-bar-hover-scale` | `.6` | Longitud de la barra central al pasar el ratón (1 = sin cambio) |
+| `--menu-bar-duration` | `200ms` | Duración de ese cambio; `0ms` lo desactiva |
+
 ## Tecnologías en la cabecera de la ficha
 
 En el bloque `AJUSTES` de `.case` (`pages/project.css`). Los grupos de `caseStudy.technologyGroups` forman una fila a todo el ancho bajo los datos y la descripción.
