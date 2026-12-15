@@ -166,7 +166,7 @@ Al principio de `pages/project.css`, en el bloque `AJUSTES` de `.case`. El esque
 
 ## Galería de capturas
 
-Al principio de `components/gallery.css`, en `.project-evidence`. Las capturas van sin recuadro de fondo: solo un borde suave y una sombra. Las verticales se reparten en columnas; las horizontales ocupan su propia fila.
+Al principio de `components/gallery.css`, en `.project-evidence`. Las capturas van sin recuadro de fondo: solo un borde suave y una sombra. Las verticales se reparten en columnas y, gracias a `subgrid`, las imágenes de una misma fila empiezan a la misma altura aunque sus textos midan distinto. Las horizontales ocupan su propia fila y se centran.
 
 | Variable | Valor | Efecto |
 | --- | --- | --- |

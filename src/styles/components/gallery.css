@@ -34,7 +34,13 @@
   align-items: start;
 }
 
+/* Cada captura ocupa dos filas de la galería (texto e imagen): las imágenes de una misma fila empiezan a la misma altura aunque los textos midan distinto. */
 .media-tile {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+  align-content: start;
   min-width: 0;
 }
 
@@ -81,6 +87,7 @@
 
 .is-landscape .media-open {
   width: min(100%,var(--gallery-landscape-width));
+  margin-inline: auto;
 }
 
 .is-portrait .media-open img {
