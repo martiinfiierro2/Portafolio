@@ -148,6 +148,21 @@ El título del proyecto, «Ver proyecto» y la imagen utilizan `ProjectLink.jsx`
 `usePageEntrance.js` coordina las interrupciones con el resto de entradas. Teclado, movimiento reducido o ausencia de la API mantienen la navegación sin esta secuencia. Un cambio de tamaño o desplazamiento durante el viaje lo cancela y muestra la ficha en su geometría actual. Los valores del desplegable (`--projects-expand-duration`, `200ms`) son independientes y siguen en `pages/projects.css`.
 
 
+## Galería de capturas
+
+Al principio de `components/gallery.css`, en `.project-evidence`. Las capturas van sin recuadro de fondo: solo un borde suave y una sombra. Las verticales se reparten en columnas; las horizontales ocupan su propia fila.
+
+| Variable | Valor | Efecto |
+| --- | --- | --- |
+| `--gallery-columns` | `3` | Columnas de capturas verticales en escritorio (en móvil, una) |
+| `--gallery-gap-row` / `--gallery-gap-row-mobile` | `56px` / `40px` | Separación vertical entre capturas |
+| `--gallery-gap-column` | `32px` | Separación entre columnas |
+| `--gallery-portrait-height` / `-mobile` | `500px` / `520px` | Alto máximo de una captura vertical (móvil de la app) |
+| `--gallery-landscape-width` | `860px` | Ancho máximo de una captura horizontal (panel, Vigía) |
+| `--gallery-radius` | `14px` | Esquinas de cada captura |
+| `--gallery-outline` | `--line` al 35 % | Borde fino que separa la captura del fondo, en ambos temas |
+| `--gallery-shadow` | `0 12px 32px` | Sombra bajo la captura |
+
 ## Antes de añadir otra regla
 
 Busca primero la clase en su archivo. Edita el bloque `AJUSTES` si tiene la opción que necesitas. Después revisa móvil, tema oscuro y posibles límites de ancho/alto. Evita añadir al final del CSS otra copia del selector o un `!important`: vuelve a separar el valor de su lugar de configuración.

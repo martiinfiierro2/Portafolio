@@ -1,7 +1,26 @@
 /*
  * CAPTURAS Y AMPLIACIÓN
  * Galería, títulos de capturas, estados de error y diálogo de imagen ampliada.
+ * Los parámetros de la galería están al principio de .project-evidence.
+ * Los valores -mobile se aplican hasta 760 px de ancho.
  */
+
+.project-evidence {
+  /* AJUSTES: cambia estos valores antes de modificar las reglas de debajo. */
+  /* Disposición */
+  --gallery-columns: 3;
+  --gallery-gap-row: 56px;
+  --gallery-gap-column: 32px;
+  --gallery-gap-row-mobile: 40px;
+  /* Tamaño de las capturas */
+  --gallery-portrait-height: 500px;
+  --gallery-portrait-height-mobile: 520px;
+  --gallery-landscape-width: 860px;
+  /* Marco de cada captura, sin fondo detrás */
+  --gallery-radius: 14px;
+  --gallery-outline: color-mix(in srgb,var(--line) 35%,transparent);
+  --gallery-shadow: 0 12px 32px rgb(21 28 43 / .14);
+}
 
 .media-heading {
   font-size: 26px;
@@ -10,8 +29,8 @@
 
 .media-gallery {
   display: grid;
-  grid-template-columns: repeat(2,minmax(0,1fr));
-  gap: 56px 40px;
+  grid-template-columns: repeat(var(--gallery-columns),minmax(0,1fr));
+  gap: var(--gallery-gap-row) var(--gallery-gap-column);
   align-items: start;
 }
 
@@ -21,12 +40,6 @@
 
 .media-tile.is-landscape {
   grid-column: 1 / -1;
-}
-
-.media-tile.is-portrait:last-child:nth-child(odd) {
-  grid-column: 1 / -1;
-  width: calc(50% - 20px);
-  justify-self: center;
 }
 
 .media-caption {
@@ -46,15 +59,17 @@
 }
 
 .media-open {
-  display: grid;
-  place-items: center;
+  display: block;
   position: relative;
-  width: 100%;
+  width: fit-content;
+  max-width: 100%;
   padding: 0;
   border: 0;
-  border-radius: 14px;
+  border-radius: var(--gallery-radius);
   overflow: hidden;
-  background: var(--quiet);
+  background: none;
+  outline: 1px solid var(--gallery-outline);
+  box-shadow: var(--gallery-shadow);
   cursor: zoom-in;
 }
 
@@ -64,15 +79,14 @@
   height: auto;
 }
 
-.is-portrait .media-open {
-  padding: 20px;
+.is-landscape .media-open {
+  width: min(100%,var(--gallery-landscape-width));
 }
 
 .is-portrait .media-open img {
   width: auto;
   max-width: 100%;
-  max-height: 630px;
-  border-radius: 12px;
+  max-height: var(--gallery-portrait-height);
 }
 
 .media-enlarge {
@@ -189,23 +203,15 @@
 @media (max-width:760px) {
   .media-gallery {
     grid-template-columns: 1fr;
-    gap: 40px;
-  }
-
-  .media-tile.is-portrait:last-child:nth-child(odd) {
-    width: 100%;
+    gap: var(--gallery-gap-row-mobile);
   }
 
   .media-caption h3 {
     font-size: 20px;
   }
 
-  .is-portrait .media-open {
-    padding: 16px;
-  }
-
   .is-portrait .media-open img {
-    max-height: 600px;
+    max-height: var(--gallery-portrait-height-mobile);
   }
 
   .evidence-dialog {
