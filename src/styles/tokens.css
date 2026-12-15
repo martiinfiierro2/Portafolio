@@ -22,6 +22,9 @@
   /* Tipografía. Los tamaños específicos se eligen en cada página. */
   --font-body: 'DM Sans',sans-serif;
   --font-heading: 'Unbounded',sans-serif;
+  /* Párrafos largos: justify iguala los finales de línea; los guiones automáticos (lang="es") evitan huecos. Para volver a texto en bandera: left y manual. */
+  --prose-align: justify;
+  --prose-hyphens: auto;
 
   /* Movimiento compartido. */
   --ease-out: cubic-bezier(.23,1,.32,1);

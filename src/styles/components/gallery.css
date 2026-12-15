@@ -73,6 +73,8 @@
   line-height: 1.7;
   color: var(--body);
   max-width: 70ch;
+  text-align: var(--prose-align);
+  hyphens: var(--prose-hyphens);
 }
 
 .media-open {

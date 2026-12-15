@@ -164,6 +164,10 @@ Al principio de `pages/project.css`, en el bloque `AJUSTES` de `.case`. El esque
 | `--system-flow-duration` | `1200ms` | Velocidad del avance de la línea; `0ms` la deja quieta |
 | `--system-link-height-stacked` | `44px` | Alto del conector cuando el esquema está apilado |
 
+## Párrafos justificados
+
+En `tokens.css`, `--prose-align` (`justify`) y `--prose-hyphens` (`auto`) controlan los párrafos de las fichas: entradilla, Qué hice, Qué aprendí, textos de las capturas y pie de la arquitectura. Los guiones automáticos usan el idioma de `<html lang="es">` para que el justificado no deje huecos. Para volver al texto en bandera, `left` y `manual`.
+
 ## Galería de capturas
 
 Al principio de `components/gallery.css`, en `.project-evidence`. Las capturas van sin recuadro de fondo: solo un borde suave y una sombra. Las verticales se reparten en columnas y, gracias a `subgrid`, las imágenes de una misma fila empiezan a la misma altura aunque sus textos midan distinto. Las horizontales ocupan su propia fila y se centran.

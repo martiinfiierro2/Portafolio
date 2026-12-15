@@ -8,22 +8,21 @@ Los contenidos se editan en `src/data/projects.js`. El índice invierte el orden
 | --- | --- |
 | `slug`, `title`, `category` | Ruta, nombre y especialidad |
 | `year` | Año confirmado; `null` muestra «—» |
-| `type`, `lead`, `role` | Contexto académico, propósito y participación |
+| `type`, `lead`, `role` | Contexto académico, propósito y participación (`role` abre la sección «Qué hice») |
 | `cardStack` | Tecnologías resumidas de la fila del listado de proyectos (la ficha las muestra completas en su sección Tecnologías) |
 | `sourceHref` | Enlace «Ver repositorio» |
 | `liveHref` | Opcional: enlace «Probar la app» de la fila Demo (m4rket abre su cuenta demo) |
 | `views` | Grupos con `label` e `images` |
 | `surfaces` | Partes opcionales: `id`, `label`, `viewLabels`, `stack` |
-| `caseStudy.context` | Contexto técnico |
+| `caseStudy.context` | Segundo párrafo de «Qué hice»: contexto del trabajo |
 | `caseStudy.technologyGroups` | Grupos con `label` e `items` |
-| `caseStudy.decisions` | Decisiones con `title` e `implementation` |
 | `caseStudy.system` | Arquitectura: `layers` (capas con `label` y `nodes`), `links` (etiqueta de cada conector entre capas) y `caption`. Cada nodo: `icon` (`app`, `dashboard`, `browser`, `server`, `database`, `network`), `name`, `detail` y `tag` opcional |
 | `learnings` | Pares de título y experiencia confirmada |
-| `video` | `src`, `poster`, `caption` |
+| `video` | Opcional: `src`, `poster`, `caption`. Sección «Demostración»; m4rket no la usa porque tiene demo publicada |
 
 No quedan campos de presentaciones anteriores que ninguna pantalla lea.
 
-Orden de la ficha (`ProjectDetail.jsx`): cabecera con categoría, año, código y demo → capturas → Qué aprendí → Tecnologías → Arquitectura → vídeo → Decisiones. Para cambiarlo basta con mover las secciones en ese archivo: cada una es una línea.
+Orden de la ficha (`ProjectDetail.jsx`, 15/12/2026): cabecera con categoría, año, código y demo → capturas → Qué hice → Qué aprendí → Arquitectura → Tecnologías → Demostración (solo si hay `video`). Se retira la sección Decisiones por repetir lo que ya cuentan Qué hice y Arquitectura. Para cambiarlo basta con mover las secciones en ese archivo: cada una es una línea.
 
 Cada captura declara `label`, `src`, `alt`, `width`, `height`, `explanation` y `caption`. La explicación acompaña la captura; el caption aparece al ampliarla. Las dimensiones determinan su disposición vertical u horizontal.
 

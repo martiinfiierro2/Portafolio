@@ -114,6 +114,15 @@
   line-height: 1.6;
 }
 
+/* Párrafos de la ficha: alineación y guiones de --prose-align y --prose-hyphens (tokens.css). */
+.case-description > p:first-child,
+.case-prose p,
+.case-learning p,
+.system-figure figcaption {
+  text-align: var(--prose-align);
+  hyphens: var(--prose-hyphens);
+}
+
 .case-description .case-authorship {
   margin-top: 24px;
   font-size: 15px;
@@ -198,23 +207,23 @@
 }
 
 .case-prose > p {
-  margin-bottom: 28px;
   max-width: 70ch;
 }
 
-.case-prose ul,
+.case-prose > p + p {
+  margin-top: 16px;
+}
+
 .case-learning {
   list-style: none;
   padding: 0;
   margin: 0;
 }
 
-.case-prose li + li,
 .case-learning li + li {
   margin-top: 28px;
 }
 
-.case-prose h3,
 .case-learning h3 {
   font-family: var(--font-body);
   font-size: 18px;

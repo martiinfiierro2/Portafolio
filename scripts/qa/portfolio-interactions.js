@@ -22,15 +22,17 @@ async page => {
   await failure.goto(base+'/proyectos/m4rket',{waitUntil:'domcontentloaded'});
   await failure.locator('[data-capture="Ficha de producto"]').scrollIntoViewIfNeeded();
   const retry=failure.getByRole('button',{name:'Reintentar captura: Ficha de producto',exact:true});await retry.waitFor();
-  check(await failure.locator('.media-tile').count()===5,'Image failure retains other captures');
+  check(await failure.locator('.media-tile').count()===7,'Image failure retains other captures');
   fail=false;await retry.click();await failure.waitForFunction(()=>{const e=document.querySelector('img[src$="app-producto.png"]');return e?.complete&&e.naturalWidth>0;});await failureContext.close();
+  // m4rket enlaza a su demo publicada y ya no tiene vídeo: el fallo de vídeo se prueba en Vigía.
+  await page.goto(base+'/proyectos/monitorizacion-sistemas-distribuidos',{waitUntil:'networkidle'});
   let failVideo=true;await page.route('**/*.webm',route=>failVideo?route.abort():route.continue());
   check(await page.locator('video').count()===0,'Video not mounted initially');
   await page.getByRole('button',{name:'Reproducir vídeo',exact:true}).click();await page.getByRole('button',{name:'Reintentar vídeo',exact:true}).waitFor();
   failVideo=false;await page.getByRole('button',{name:'Reintentar vídeo',exact:true}).click();await page.waitForFunction(()=>document.querySelector('video')?.readyState>=2);await page.locator('video').evaluate(e=>e.pause());await page.unrouteAll({behavior:'ignoreErrors'});
   const context=await page.context().browser().newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true,reducedMotion:'reduce'});const phone=await context.newPage();
   await phone.goto(base+'/proyectos/m4rket',{waitUntil:'networkidle'});await phone.getByRole('tab',{name:'Administración',exact:true}).tap();
-  check(await phone.locator('.media-tile').count()===3,'Touch switches area');
+  check(await phone.locator('.media-tile').count()===4,'Touch switches area');
   await phone.getByRole('button',{name:'Ampliar captura: Catálogo',exact:true}).tap();await phone.locator('.evidence-dialog[open]').waitFor();await phone.getByRole('button',{name:'Cerrar captura',exact:true}).tap();
   await context.close();check(errors.length===0,JSON.stringify(errors));
   return {result:'passed',checks,gallery:'keyboard and touch',slowImage:'independent loading',imageFailure:'retry passed',videoFailure:'retry passed',focus:'restored',errors};

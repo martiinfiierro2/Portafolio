@@ -25,8 +25,9 @@ async page => {
   await page.getByRole('link',{name:'Ver proyecto: m4rket',exact:true}).click();await page.waitForURL('**/proyectos/m4rket');
   await page.getByRole('heading',{name:'m4rket',level:1}).waitFor();
   check(await page.locator('#tecnologias h2').isVisible(),'Technology section');
-  check(await page.locator('.case-metadata a').getAttribute('href')==='https://github.com/martiinfiierro2/m4rket/tree/local','Code link in metadata');
-  check(await page.locator('.media-tile').count()===5,'Five application captures');
+  check(await page.locator('.case-metadata a').first().getAttribute('href')==='https://github.com/martiinfiierro2/m4rket','Code link in metadata');
+  check(await page.getByRole('link',{name:/Probar la app/}).getAttribute('href')==='https://m4rket.vercel.app/demo','Demo link in metadata');
+  check(await page.locator('.media-tile').count()===7,'Seven application captures');
   await page.getByRole('button',{name:'Ampliar captura: Mapa 3D',exact:true}).click();await page.locator('.evidence-dialog[open]').waitFor();
   await page.keyboard.press('ArrowRight');
   check((await page.locator('.evidence-dialog img').getAttribute('src')).endsWith('/app-pila.png'),'Lightbox navigation');
@@ -34,12 +35,10 @@ async page => {
   await page.waitForFunction(()=>!document.querySelector('.evidence-dialog').open&&document.body.style.overflow!=='hidden');
   check(await page.getByRole('button',{name:'Ampliar captura: Mapa 3D',exact:true}).evaluate(e=>e===document.activeElement),'Capture focus restored');
   await page.getByRole('tab',{name:'Administración',exact:true}).click();
-  check(await page.locator('.media-tile').count()===3,'Three admin captures');
+  check(await page.locator('.media-tile').count()===4,'Four admin captures');
   await page.keyboard.press('ArrowLeft');
   check(await page.getByRole('tab',{name:'Aplicación',exact:true}).getAttribute('aria-selected')==='true','Area keyboard navigation');
-  check(media.length===0&&await page.locator('video').count()===0,'Video on demand');
-  await page.getByRole('button',{name:'Reproducir vídeo',exact:true}).click();
-  await page.waitForFunction(()=>document.querySelector('video')?.readyState>=2);await page.locator('video').evaluate(e=>e.pause());
+  check(media.length===0&&await page.locator('.report-film').count()===0,'m4rket without video: the live demo replaces it');
   await page.locator('.case-back').click();await page.waitForURL('**/proyectos');
   await page.getByRole('button',{name:'Mostrar proyecto: Vigía',exact:true}).focus();
   await page.getByRole('link',{name:'Ver proyecto: Vigía',exact:true}).click();await page.waitForURL('**/proyectos/monitorizacion-sistemas-distribuidos');

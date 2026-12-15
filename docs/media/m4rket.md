@@ -108,8 +108,9 @@ Las capturas de la app se toman a 390 × 844 con densidad 2 (archivo de 780 × 1
 las del panel, a 1440 × 900. El orden de las vistas se define en `surfaces[].viewLabels`
 de `src/data/projects.js`.
 
-**Pendiente.** `recorrido.webm` y `recorrido-portada.png` siguen siendo los del
-08/12/2026 (iconos antiguos y 160 productos). En Promociones, el panel muestra las
+**Vídeo retirado (15/12/2026).** `recorrido.webm` y `recorrido-portada.png` (del
+08/12/2026, con iconos antiguos y 160 productos) se eliminan: la ficha enlaza a la demo
+publicada con «Probar la app», que cumple esa función. En Promociones, el panel muestra las
 fechas en formato ISO sin dar formato; es un fallo de m4rket, no de la captura.
 
 **Verificación.** Lint, estructura (`check:structure`, sin recursos huérfanos) y

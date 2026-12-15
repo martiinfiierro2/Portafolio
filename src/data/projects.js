@@ -7,7 +7,7 @@ export const projects = [
     "year": null,
     "type": "Trabajo de Fin de Grado",
     "lead": "Una interfaz para conocer el estado de los procesos y ver cómo se relacionan en un sistema distribuido.",
-    "role": "Desarrollo de la interfaz de monitorización e integración con los servicios y el catálogo de nodos",
+    "role": "Desarrollo de la interfaz de monitorización e integración con los servicios y el catálogo de nodos.",
     "cardStack": [
       "Angular",
       "Node.js",
@@ -133,20 +133,6 @@ export const projects = [
         ],
         "caption": "El navegador consulta la API. El servidor accede al catálogo y a los procesos; la interfaz representa las respuestas."
       },
-      "decisions": [
-        {
-          "title": "Actualizar con un estado completo",
-          "implementation": "Se conserva la última ronda completa mientras termina la siguiente, evitando mezclar datos o borrar información útil."
-        },
-        {
-          "title": "Separar ficha y respuesta",
-          "implementation": "El catálogo mantiene los datos de conexión; el detalle muestra la información devuelta por el servicio."
-        },
-        {
-          "title": "Dos lecturas de los mismos procesos",
-          "implementation": "Grafo y mapa utilizan los nodos del sistema y permiten acceder a su detalle."
-        }
-      ],
       "technologyGroups": [
         {
           "label": "Interfaz",
@@ -180,7 +166,7 @@ export const projects = [
     "year": 2024,
     "type": "Proyecto académico en equipo · 4AM",
     "lead": "Una app para localizar productos en un supermercado 3D y preparar la compra, conectada a un panel de empresa.",
-    "role": "Desarrollo full-stack en equipo: app, panel web, API, datos y motor gráfico. Recuperación posterior del entorno local y revisión de la interfaz, el renderizado y los flujos existentes.",
+    "role": "Desarrollo full-stack en equipo: app, panel web, API, datos y motor gráfico. Después, recuperación y publicación del proyecto: migración a PostgreSQL en Neon, despliegue en Vercel con una cuenta demo por visita, revisión de seguridad e iconos nuevos para el catálogo.",
     "cardStack": [
       "Angular",
       "Node.js",
@@ -329,11 +315,6 @@ export const projects = [
         ]
       }
     ],
-    "video": {
-      "src": "/projects/m4rket/recorrido.webm",
-      "poster": "/projects/m4rket/recorrido-portada.png",
-      "caption": "Aplicación y administración · 22 segundos · Datos de demostración"
-    },
     "surfaces": [
       {
         "id": "app",
@@ -391,7 +372,7 @@ export const projects = [
       ]
     ],
     "caseStudy": {
-      "context": "Trabajo académico en equipo, recuperado y publicado con una cuenta demo por visita. Maqueta y datos de demostración.",
+      "context": "Proyecto académico del equipo 4AM (ABP 2023/24). Maqueta de supermercado y catálogo de demostración, sin marcas comerciales.",
       "system": {
         "layers": [
           {
@@ -440,20 +421,6 @@ export const projects = [
         ],
         "caption": "Los dos clientes comparten la misma API y el mismo catálogo. La versión publicada solo expone la parte de la app y se conecta con un rol de base de datos limitado; el panel se ejecuta en local. La ubicación de cada producto se convierte en una posición de la escena 3D y sus fotos se usan como texturas."
       },
-      "decisions": [
-        {
-          "title": "Un catálogo para los dos clientes",
-          "implementation": "Comparten API y modelos. Cada producto tiene una ubicación como máximo; varios productos pueden compartirla."
-        },
-        {
-          "title": "Separar el renderizado de la interfaz",
-          "implementation": "Los bucles WebGL se iniciaron fuera de Angular durante la recuperación, separando renderizado y actualización de estado."
-        },
-        {
-          "title": "Agrupar sin perder la ubicación",
-          "implementation": "Se representan como una pila anclada al mueble. Al abrirla se bloquea el mapa para facilitar la selección."
-        }
-      ],
       "technologyGroups": [
         {
           "label": "Interfaz",
