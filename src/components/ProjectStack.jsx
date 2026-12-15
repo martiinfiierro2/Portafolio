@@ -15,7 +15,7 @@ export default function ProjectStack({ groups }) {
                 {group.items.map(name => {
                   const tech = technologies[name];
                   // El logo es decorativo: el nombre ya lo dice. Sin logo, el hueco se mantiene vacío.
-                  const style = tech && { "--tech-icon": `url("${tech.icon}")`, ...(tech.hover && { "--tech-hover": tech.hover }) };
+                  const style = tech && { "--tech-icon": `url("${tech.icon}")`, ...(tech.color && { "--tech-color": tech.color }) };
                   return <li key={name}><span className={tech ? "tech-icon" : "tech-icon is-empty"} style={style || undefined} aria-hidden="true" />{name}</li>;
                 })}
               </ul>

@@ -162,10 +162,9 @@ En el bloque `AJUSTES` de `.case` (`pages/project.css`). Los grupos de `caseStud
 | `--case-stack-item-gap` | `6px` | Separación entre tecnologías del mismo grupo (una por línea) |
 | `--case-stack-icon-size` | `16px` | Lado del logo |
 | `--case-stack-icon-space` | `10px` | Espacio entre el logo y el nombre |
-| `--case-stack-icon-color` | `var(--muted)` | Color del logo en reposo; cambia solo con el tema |
-| `--case-stack-hover-duration` | `200ms` | Paso al color de marca al pasar el ratón; `0ms` lo hace instantáneo |
+| `--case-stack-icon-color` | `var(--muted)` | Color de los logos sin color de marca (`color: null`); cambia con el tema |
 
-Los logos y su color de marca están en `src/data/technologies.js` (SVG y licencia en `src/assets/tech/`). Se pintan como máscara (`.tech-icon`), así toman `--case-stack-icon-color`; el color de marca solo aparece con puntero fino (`hover: hover` y `pointer: fine`) y sin transición con movimiento reducido. Una tecnología sin entrada en ese archivo se muestra sin logo, con el hueco reservado.
+Los logos y su color de marca están en `src/data/technologies.js` (SVG y licencia en `src/assets/tech/`). Se pintan como máscara (`.tech-icon`) con su color de marca fijo; con `color: null` toman `--case-stack-icon-color`. Una tecnología sin entrada en ese archivo se muestra sin logo, con el hueco reservado.
 
 ## Arquitectura de las fichas
 

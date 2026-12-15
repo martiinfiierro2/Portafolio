@@ -40,7 +40,7 @@ Guía de estilos: **[docs/CSS.md](./docs/CSS.md)**. Incluye variables, ejemplos,
 | Filas desplegables, hover/toque y vista previa | `src/components/sections/ProjectsSection.jsx`, `src/components/ProjectCard.jsx`, `src/styles/pages/projects.css` |
 | Velocidad de la imagen al entrar y del texto posterior | `--duration-route` y `--project-text-*` en `src/styles/tokens.css`; coordinación en `src/lib/projectTransition.js` |
 | Textos, tecnologías, capturas y vídeos | `src/data/projects.js` |
-| Logos y color de marca de las tecnologías | `src/data/technologies.js`; SVG y licencia en `src/assets/tech/`; tamaño y color en reposo en `--case-stack-*` de `src/styles/pages/project.css` |
+| Logos y color de marca de las tecnologías | `src/data/technologies.js`; SVG y licencia en `src/assets/tech/`; tamaño y color de los logos sin marca en `--case-stack-*` de `src/styles/pages/project.css` |
 | Año, enlace al código y enlace «Probar la app» | `year`, `sourceHref` y `liveHref` en `src/data/projects.js` |
 | Distribución de las fichas | `src/pages/ProjectDetail.jsx`, `src/styles/pages/project.css` |
 | Galería y ampliación | `src/components/ProjectEvidence.jsx`; tamaños en `--gallery-*` de `src/styles/components/gallery.css` |

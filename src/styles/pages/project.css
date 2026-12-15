@@ -22,7 +22,6 @@
   --case-stack-icon-size: 16px;
   --case-stack-icon-space: 10px;
   --case-stack-icon-color: var(--muted);
-  --case-stack-hover-duration: 200ms;
   /* Arquitectura */
   --system-link-width: 112px;
   --system-node-radius: 16px;
@@ -235,25 +234,17 @@
   gap: var(--case-stack-icon-space);
 }
 
-/* El logo es una máscara: se pinta con background-color, así cambia con el tema y al pasar el ratón. */
+/* El logo es una máscara: se pinta con background-color, con el color de marca o, sin él, el del tema. */
 .tech-icon {
   flex: none;
   width: var(--case-stack-icon-size);
   height: var(--case-stack-icon-size);
-  background-color: var(--case-stack-icon-color);
+  background-color: var(--tech-color,var(--case-stack-icon-color));
   mask: var(--tech-icon) center / contain no-repeat;
-  transition: background-color var(--case-stack-hover-duration) ease;
 }
 
 .tech-icon.is-empty {
   background-color: transparent;
-}
-
-/* Color de marca solo con puntero fino: en táctil el toque dejaría el color pegado. */
-@media (hover:hover) and (pointer:fine) {
-  .case-stack li:hover .tech-icon {
-    background-color: var(--tech-hover,var(--case-stack-icon-color));
-  }
 }
 
 .case-prose,
@@ -670,9 +661,5 @@
 @media (prefers-reduced-motion:reduce) {
   .system-line {
     animation: none;
-  }
-
-  .tech-icon {
-    transition: none;
   }
 }
