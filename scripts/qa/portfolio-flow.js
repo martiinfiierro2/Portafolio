@@ -24,7 +24,7 @@ async page => {
   check(await page.locator('.is-active [data-project-cover]').getAttribute('data-project-cover')==='m4rket','Keyboard focus expands column');
   await page.getByRole('link',{name:'Ver proyecto: m4rket',exact:true}).click();await page.waitForURL('**/proyectos/m4rket');
   await page.getByRole('heading',{name:'m4rket',level:1}).waitFor();
-  check(await page.locator('.case-metadata').getByText('Tecnologías',{exact:true}).isVisible(),'Technology metadata');
+  check(await page.locator('#tecnologias h2').isVisible(),'Technology section');
   check(await page.locator('.case-metadata a').getAttribute('href')==='https://github.com/martiinfiierro2/m4rket/tree/local','Code link in metadata');
   check(await page.locator('.media-tile').count()===5,'Five application captures');
   await page.getByRole('button',{name:'Ampliar captura: Mapa 3D',exact:true}).click();await page.locator('.evidence-dialog[open]').waitFor();

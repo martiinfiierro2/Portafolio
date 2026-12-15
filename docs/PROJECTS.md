@@ -9,7 +9,8 @@ Los contenidos se editan en `src/data/projects.js`. El índice invierte el orden
 | `slug`, `title`, `category` | Ruta, nombre y especialidad |
 | `year` | Año confirmado; `null` muestra «—» |
 | `type`, `lead`, `role` | Contexto académico, propósito y participación |
-| `cardStack`, `sourceHref` | Tecnologías resumidas y código |
+| `cardStack` | Tecnologías resumidas de la fila del listado de proyectos (la ficha las muestra completas en su sección Tecnologías) |
+| `sourceHref` | Enlace «Ver repositorio» |
 | `liveHref` | Opcional: enlace «Probar la app» de la fila Demo (m4rket abre su cuenta demo) |
 | `views` | Grupos con `label` e `images` |
 | `surfaces` | Partes opcionales: `id`, `label`, `viewLabels`, `stack` |
@@ -21,6 +22,8 @@ Los contenidos se editan en `src/data/projects.js`. El índice invierte el orden
 | `video` | `src`, `poster`, `caption` |
 
 No quedan campos de presentaciones anteriores que ninguna pantalla lea.
+
+Orden de la ficha (`ProjectDetail.jsx`): cabecera con categoría, año, código y demo → capturas → Qué aprendí → Tecnologías → Arquitectura → vídeo → Decisiones. Para cambiarlo basta con mover las secciones en ese archivo: cada una es una línea.
 
 Cada captura declara `label`, `src`, `alt`, `width`, `height`, `explanation` y `caption`. La explicación acompaña la captura; el caption aparece al ampliarla. Las dimensiones determinan su disposición vertical u horizontal.
 

@@ -33,7 +33,6 @@ export default function ProjectDetail({ project }) {
     <div className="case-intro">
         <dl className="case-metadata">
           <div><dt>Categoría</dt><dd>{project.category}</dd></div>
-          <div><dt>Tecnologías</dt><dd>{project.cardStack.join(" · ")}</dd></div>
           <div><dt>Año</dt><dd>{project.year ?? <span aria-label="Año pendiente de confirmar">—</span>}</dd></div>
           <div><dt>Código</dt><dd><a className="text-link" href={project.sourceHref} target="_blank" rel="noopener noreferrer">Ver repositorio <ArrowUpRight aria-hidden="true" /><span className="sr-only"> (nueva pestaña)</span></a></dd></div>
           {project.liveHref && <div><dt>Demo</dt><dd><a className="text-link" href={project.liveHref} target="_blank" rel="noopener noreferrer">Probar la app <ArrowUpRight aria-hidden="true" /><span className="sr-only"> (nueva pestaña, sin registro)</span></a></dd></div>}
@@ -47,11 +46,11 @@ export default function ProjectDetail({ project }) {
       </div>
       {project.surfaces?.filter(item => item.id !== areaId).map(item => <div key={item.id} hidden role="tabpanel" id={`panel-${item.id}`} aria-labelledby={`area-${item.id}`} />)}
     </section>
+    <section className="case-notes" id="aprendizajes"><h2>Qué aprendí</h2><ul className="case-learning">{project.learnings.map(([title, text]) => <li key={title}><h3>{title}</h3><p>{text}</p></li>)}</ul></section>
     <section className="case-notes" id="tecnologias"><h2>Tecnologías</h2><dl className="case-technologies">{technologies.map(group => <div key={group.label}><dt>{group.label}</dt><dd>{group.items.join(" · ")}</dd></div>)}</dl></section>
     <section className="case-architecture" id="sistema"><h2>Arquitectura</h2><ProjectSystem system={study.system} /></section>
-    <section className="case-notes" id="desarrollo"><h2>Decisiones</h2><div className="case-prose"><p>{project.role}. {study.context}</p><ul>{study.decisions.map(item => <li key={item.title}><h3>{item.title}</h3><p>{item.implementation}</p></li>)}</ul></div></section>
     {project.video && <ProjectVideo video={project.video} title={project.title} />}
-    <section className="case-notes" id="aprendizajes"><h2>Qué aprendí</h2><ul className="case-learning">{project.learnings.map(([title, text]) => <li key={title}><h3>{title}</h3><p>{text}</p></li>)}</ul></section>
+    <section className="case-notes" id="desarrollo"><h2>Decisiones</h2><div className="case-prose"><p>{project.role}. {study.context}</p><ul>{study.decisions.map(item => <li key={item.title}><h3>{item.title}</h3><p>{item.implementation}</p></li>)}</ul></div></section>
     <footer className="case-next"><span>Siguiente proyecto</span><ProjectLink className="text-link" to={`/proyectos/${next.slug}`}>{next.title} <ArrowRight aria-hidden="true" /></ProjectLink></footer>
   </article>;
 }
