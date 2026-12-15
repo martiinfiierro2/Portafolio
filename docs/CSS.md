@@ -157,9 +157,8 @@ En el bloque `AJUSTES` de `.case` (`pages/project.css`). Los grupos de `caseStud
 | `--case-stack-min` | `160px` | Ancho mínimo de cada grupo; con menos sitio, pasan a la fila siguiente |
 | `--case-stack-columns-mobile` | `2` | Grupos por fila hasta 760 px |
 | `--case-stack-gap` | `20px 28px` | Separación vertical y horizontal entre grupos |
-| `--case-stack-space` | `28px` | Espacio entre la línea superior y los grupos |
+| `--case-stack-space` | `20px` | Espacio entre el título «Tecnologías» y los grupos |
 | `--case-stack-label-size` | `14px` | Tamaño del nombre de cada grupo |
-| `--case-stack-line` | `--line` al 45 % | Línea que separa el bloque de los datos |
 
 ## Arquitectura de las fichas
 

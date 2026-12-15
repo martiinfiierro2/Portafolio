@@ -16,9 +16,8 @@
   --case-stack-min: 160px;
   --case-stack-columns-mobile: 2;
   --case-stack-gap: 20px 28px;
-  --case-stack-space: 28px;
+  --case-stack-space: 20px;
   --case-stack-label-size: 14px;
-  --case-stack-line: color-mix(in srgb,var(--line) 45%,transparent);
   /* Arquitectura */
   --system-link-width: 112px;
   --system-node-radius: 16px;
@@ -186,14 +185,21 @@
 }
 
 /* Tecnologías: bloque a todo el ancho bajo los datos y la descripción, un grupo por columna. */
-.case-stack {
+.case-technologies {
   grid-column: 1 / -1;
+}
+
+.case-technologies h2 {
+  margin: 0 0 var(--case-stack-space);
+  font-size: 24px;
+  line-height: 1.4;
+}
+
+.case-stack {
   display: grid;
   grid-template-columns: repeat(auto-fit,minmax(var(--case-stack-min),1fr));
   gap: var(--case-stack-gap);
   margin: 0;
-  padding-top: var(--case-stack-space);
-  border-top: 1px solid var(--case-stack-line);
 }
 
 .case-stack dt {
