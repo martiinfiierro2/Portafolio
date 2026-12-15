@@ -32,6 +32,7 @@ Guía de estilos: **[docs/CSS.md](./docs/CSS.md)**. Incluye variables, ejemplos,
 | Colores de la interfaz, fuentes y márgenes globales | `src/styles/tokens.css` |
 | Colores del fondo, grano, luz y estela | `src/data/background.js` |
 | Menú y botón de tema | `src/components/Header.jsx` |
+| Logo de la pestaña (favicon) | `public/favicon.svg`: colores en su bloque `<style>`; «MF» son trazos de Unbounded 700, no texto |
 | Dibujado del escritorio y aparición del texto | `--hero-draw-*` y `--hero-write-*` en `src/styles/pages/home.css` |
 | Caída de proyectos y llegada posterior del título | `--projects-drop-*` y `--projects-title-duration` en `src/styles/pages/projects.css` |
 | Entradas comunes de ficha, Sobre mí y Contacto | `--duration-enter`, `--stagger-enter`, `--distance-enter` en `src/styles/tokens.css`; lógica en `src/hooks/usePageEntrance.js` |
@@ -67,7 +68,7 @@ src/
   assets/illustrations/  Contornos y acentos del escritorio, con licencia
   assets/tech/           Logos de las tecnologías de las fichas, con licencia
 public/
-  favicon.svg
+  favicon.svg            «MF» en Unbounded convertido en trazos; cambia con el tema del navegador
   projects/              Imágenes y vídeos utilizados
 docs/
   PROJECTS.md            Cómo editar los datos y medios

@@ -1,4 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-<rect width="64" height="64" fill="#171918" />
-<text x="8" y="43" fill="#ffffff" font-family="Arial, sans-serif" font-size="31" font-weight="500" letter-spacing="-2">MF</text>
+<!-- Favicon del portafolio: «MF» en Unbounded 700 convertido en trazos (fuente OFL, src/assets/fonts/).
+     Cambia con el tema del navegador para contrastar con la pestaña: azul oscuro en claro, claro en oscuro.
+     Colores de la paleta de tokens.css: solid, on-solid, bg, ink y accent. -->
+<style>
+.fondo{fill:#343e56}.letras{fill:#ffffff}
+@media (prefers-color-scheme:dark){.fondo{fill:#f1f1f4}.letras{fill:#5b6481}}
+</style>
+<rect class="fondo" width="64" height="64" rx="14"/><path class="letras" transform="translate(6.19 38.68) scale(0.02581)" d="M1166 -750L1166 0L969 0L969 -676L1013 -671L723 0L513 0L222 -669L267 -674L267 0L70 0L70 -750L390 -750L659 -106L579 -106L846 -750Z M1366.8 -443L1910.8 -443L1910.8 -268L1366.8 -268ZM1929.8 -750L1929.8 -575L1373.8 -575L1472.8 -674L1472.8 0L1265.8 0L1265.8 -750Z"/><rect x="8" y="45.68" width="14" height="4" rx="2" fill="#f96526"/>
 </svg>
