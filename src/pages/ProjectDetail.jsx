@@ -50,7 +50,7 @@ export default function ProjectDetail({ project }) {
     <section className="case-notes" id="mi-papel"><h2>Qué hice</h2><div className="case-prose"><p>{project.role}</p><p>{study.context}</p></div></section>
     <section className="case-notes" id="aprendizajes"><h2>Qué aprendí</h2><ul className="case-learning">{project.learnings.map(([title, text]) => <li key={title}><h3>{title}</h3><p>{text}</p></li>)}</ul></section>
     <section className="case-architecture" id="sistema"><h2>Arquitectura</h2><ProjectSystem system={study.system} /></section>
-    {project.video && <ProjectVideo video={project.video} title={project.title} />}
+    {project.video && <ProjectVideo video={project.video} title={project.title} liveHref={project.liveHref} />}
     <footer className="case-next"><span>Siguiente proyecto</span><ProjectLink className="text-link" to={`/proyectos/${next.slug}`}>{next.title} <ArrowRight aria-hidden="true" /></ProjectLink></footer>
   </article>;
 }

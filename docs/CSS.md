@@ -176,6 +176,15 @@ En el bloque `AJUSTES` de `.case` (`pages/project.css`). Los grupos de `caseStud
 
 Los logos y su color de marca están en `src/data/technologies.js` (SVG y licencia en `src/assets/tech/`). Se pintan como máscara (`.tech-icon`) con su color de marca fijo; con `color: null` toman `--case-stack-icon-color`. WebGL2, GLSL y MySQL usan pictogramas de Lucide porque sus logos oficiales son letras ilegibles a 16 px. Una tecnología sin entrada en ese archivo se muestra sin logo, con el hueco reservado.
 
+## Sección de vídeo de las fichas
+
+En el bloque `AJUSTES` de `.case` (`pages/project.css`). Textos y enlace en `project.video` (`src/data/projects.js`); el componente es `ProjectVideo.jsx`.
+
+| Variable | Valor | Efecto |
+| --- | --- | --- |
+| `--film-text-size` | `16px` | Tamaño de las frases antes (`intro`) y después (`note`) del vídeo; van justificadas como el resto de párrafos |
+| `--film-note-space` | `24px` | Espacio entre el vídeo y la frase de después |
+
 ## Arquitectura de las fichas
 
 Al principio de `pages/project.css`, en el bloque `AJUSTES` de `.case`. El esquema (`ProjectSystem.jsx`) muestra tres capas en fila unidas por líneas discontinuas que avanzan; por debajo de **1050 px** se apila en vertical. Con movimiento reducido las líneas quedan quietas.

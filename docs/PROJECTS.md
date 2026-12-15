@@ -18,11 +18,11 @@ Los contenidos se editan en `src/data/projects.js`. El índice invierte el orden
 | `caseStudy.technologyGroups` | Grupos con `label` e `items`; se muestran todos en la cabecera de la ficha, bajo la descripción. El logo de cada nombre sale de `src/data/technologies.js` (misma escritura exacta); sin entrada allí, va sin logo |
 | `caseStudy.system` | Arquitectura: `layers` (capas con `label` y `nodes`), `links` (etiqueta de cada conector entre capas) y `caption`. Cada nodo: `icon` (`app`, `dashboard`, `browser`, `server`, `database`, `network`), `name`, `detail` y `tag` opcional |
 | `learnings` | Pares de título y experiencia confirmada |
-| `video` | Opcional: `src`, `poster`, `caption`. Sección «Demostración»; m4rket no la usa porque tiene demo publicada |
+| `video` | Opcional: `src`, `poster`, `caption`; y además `title` (título de la sección, por defecto «Demostración»), `intro` (frase antes del vídeo), `note` (frase después) y `liveLink` (`true` repite el enlace «Probar la app» de `liveHref` debajo). m4rket lo usa para el panel de empresa, que no se publica |
 
 No quedan campos de presentaciones anteriores que ninguna pantalla lea.
 
-Orden de la ficha (`ProjectDetail.jsx`, 15/12/2026): portada → cabecera con categoría, año, código, demo, descripción y **tecnologías** → capturas (pestañas) → Qué hice → Qué aprendí → Arquitectura → Demostración (vídeo, si hay `video`). Las tecnologías van en la cabecera y no tienen sección propia; la arquitectura queda aparte porque explica cómo se conectan las piezas. Se retira Decisiones por repetir lo que ya cuentan Qué hice y Arquitectura.
+Orden de la ficha (`ProjectDetail.jsx`, 15/12/2026): portada → cabecera con categoría, año, código, demo, descripción y **tecnologías** → capturas (pestañas) → Qué hice → Qué aprendí → Arquitectura → vídeo (si hay `video`; en m4rket, «Panel de empresa»). Las tecnologías van en la cabecera y no tienen sección propia; la arquitectura queda aparte porque explica cómo se conectan las piezas. Se retira Decisiones por repetir lo que ya cuentan Qué hice y Arquitectura.
 
 Cada captura declara `label`, `src`, `alt`, `width`, `height`, `explanation` y `caption`. La explicación acompaña la captura; el caption aparece al ampliarla. Las dimensiones determinan su disposición vertical u horizontal.
 

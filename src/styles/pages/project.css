@@ -22,6 +22,9 @@
   --case-stack-icon-size: 16px;
   --case-stack-icon-space: 10px;
   --case-stack-icon-color: var(--muted);
+  /* Sección de vídeo */
+  --film-text-size: 16px;
+  --film-note-space: 24px;
   /* Arquitectura */
   --system-link-width: 112px;
   --system-node-radius: 16px;
@@ -128,6 +131,8 @@
 .case-description > p:first-child,
 .case-prose p,
 .case-learning p,
+.report-film-intro,
+.report-film-note,
 .system-figure figcaption {
   text-align: var(--prose-align);
   hyphens: var(--prose-hyphens);
@@ -425,6 +430,31 @@
 .report-film > p {
   font-size: 14px;
   color: var(--muted);
+}
+
+.report-film > .report-film-intro,
+.report-film > .report-film-note {
+  max-width: 72ch;
+  margin-bottom: 8px;
+  font-size: var(--film-text-size);
+  line-height: 1.75;
+  color: var(--body);
+}
+
+.report-film > .report-film-note {
+  margin-top: var(--film-note-space);
+}
+
+.report-film-live {
+  display: inline-flex;
+  margin-top: 12px;
+  min-height: 24px;
+  font-size: 16px;
+}
+
+.report-film-live svg {
+  width: 16px;
+  height: 16px;
 }
 
 .report-play {

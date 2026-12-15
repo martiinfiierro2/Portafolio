@@ -174,6 +174,15 @@ export const projects = [
     ],
     "sourceHref": "https://github.com/martiinfiierro2/m4rket",
     "liveHref": "https://m4rket.vercel.app/demo",
+    "video": {
+      "title": "Panel de empresa",
+      "intro": "El panel donde la empresa gestiona el catálogo, las promociones y las ubicaciones, y consulta la actividad de la app.",
+      "src": "/projects/m4rket/panel.webm",
+      "poster": "/projects/m4rket/panel-portada.png",
+      "caption": "Panel en local con la actividad de una visita demo · 38 segundos · Datos de demostración",
+      "note": "La app es pública y se puede probar sin registrarse. El panel no se publica porque da acceso al catálogo y a la actividad de los usuarios, así que se enseña en vídeo, con datos de demostración.",
+      "liveLink": true
+    },
     "views": [
       {
         "label": "Acceso",

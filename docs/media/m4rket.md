@@ -117,3 +117,12 @@ fechas en formato ISO sin dar formato; es un fallo de m4rket, no de la captura.
 compilación correctos. Playwright: 16 de 16 comprobaciones en 1440 × 900 y 390 × 844,
 temas claro y oscuro, ambas pestañas: 7 y 4 capturas cargadas, sin errores ni
 scroll horizontal.
+
+## Vídeo del panel de empresa · 15/12/2026
+
+| Archivo | Contenido |
+| --- | --- |
+| `panel.webm` | 38 s, 1440 × 900, 25 fps, sin audio. Estadísticas (30 días, serie «Marcas de compra», productos con más actividad e interés por zonas), catálogo con la ventana de ubicación de un producto, promociones y sus tipos, y ubicaciones con un hueco desplegado |
+| `panel-portada.png` | Estadísticas de la misma visita, 1440 × 900; portada del vídeo |
+
+Grabado con Playwright sobre el panel en local, con una base temporal y la actividad de una visita a la demo. Los rótulos inferiores se añaden durante la grabación; no forman parte del panel. Solo se graba el panel porque la app se puede probar en la demo publicada. Las fechas de Promociones ya salen con formato (arreglo en la rama `feature/fechas-promociones` de m4rket, pendiente de fusionar).

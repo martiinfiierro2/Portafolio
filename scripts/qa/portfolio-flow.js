@@ -26,7 +26,7 @@ async page => {
   await page.getByRole('heading',{name:'m4rket',level:1}).waitFor();
   check(await page.locator('.case-intro .case-stack dt').count()===5,'Technology groups in the header');
   check(await page.locator('.case-metadata a').first().getAttribute('href')==='https://github.com/martiinfiierro2/m4rket','Code link in metadata');
-  check(await page.getByRole('link',{name:/Probar la app/}).getAttribute('href')==='https://m4rket.vercel.app/demo','Demo link in metadata');
+  check(await page.locator('.case-metadata').getByRole('link',{name:/Probar la app/}).getAttribute('href')==='https://m4rket.vercel.app/demo','Demo link in metadata');
   check(await page.locator('.media-tile').count()===7,'Seven application captures');
   await page.getByRole('button',{name:'Ampliar captura: Mapa 3D',exact:true}).click();await page.locator('.evidence-dialog[open]').waitFor();
   await page.keyboard.press('ArrowRight');
@@ -38,7 +38,8 @@ async page => {
   check(await page.locator('.media-tile').count()===4,'Four admin captures');
   await page.keyboard.press('ArrowLeft');
   check(await page.getByRole('tab',{name:'Aplicación',exact:true}).getAttribute('aria-selected')==='true','Area keyboard navigation');
-  check(media.length===0&&await page.locator('.report-film').count()===0,'m4rket without video: the live demo replaces it');
+  check(media.length===0&&await page.getByRole('heading',{name:'Panel de empresa',level:2}).count()===1,'m4rket panel video section, not loaded until play');
+  check(await page.locator('.report-film-live').getAttribute('href')==='https://m4rket.vercel.app/demo','Demo link repeated under the panel video');
   await page.locator('.case-back').click();await page.waitForURL('**/proyectos');
   await page.getByRole('button',{name:'Mostrar proyecto: Vigía',exact:true}).focus();
   await page.getByRole('link',{name:'Ver proyecto: Vigía',exact:true}).click();await page.waitForURL('**/proyectos/monitorizacion-sistemas-distribuidos');
