@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import ProjectLink from "../components/ProjectLink";
 import ProjectCover from "../components/ProjectCover";
 import ProjectEvidence from "../components/ProjectEvidence";
+import ProjectStack from "../components/ProjectStack";
 import ProjectSystem from "../components/ProjectSystem";
 import ProjectVideo from "../components/ProjectVideo";
 import { projects } from "../data/projects";
@@ -37,7 +38,7 @@ export default function ProjectDetail({ project }) {
           {project.liveHref && <div><dt>Demo</dt><dd><a className="text-link" href={project.liveHref} target="_blank" rel="noopener noreferrer">Probar la app <ArrowUpRight aria-hidden="true" /><span className="sr-only"> (nueva pestaña, sin registro)</span></a></dd></div>}
         </dl>
       <div className="case-description"><p>{project.lead}</p><p className="case-authorship">{project.type}</p></div>
-      <section className="case-technologies" aria-labelledby="tecnologias"><h2 id="tecnologias">Tecnologías</h2><dl className="case-stack">{study.technologyGroups.map(group => <div key={group.label}><dt>{group.label}</dt><dd>{group.items.join(" · ")}</dd></div>)}</dl></section>
+      <ProjectStack groups={study.technologyGroups} />
     </div>
     <section className="case-screens" aria-label="Imágenes de la aplicación">
       {project.surfaces ? <div className="case-tabs" role="tablist" aria-label="Parte de m4rket">{project.surfaces.map((item, index) => <button key={item.id} id={`area-${item.id}`} type="button" role="tab" aria-selected={areaId === item.id} aria-controls={`panel-${item.id}`} tabIndex={areaId === item.id ? 0 : -1} onClick={() => setAreaId(item.id)} onKeyDown={event => switchArea(event, index)}>{item.label}</button>)}</div> : <h2 className="media-heading">La aplicación</h2>}

@@ -40,6 +40,7 @@ Guía de estilos: **[docs/CSS.md](./docs/CSS.md)**. Incluye variables, ejemplos,
 | Filas desplegables, hover/toque y vista previa | `src/components/sections/ProjectsSection.jsx`, `src/components/ProjectCard.jsx`, `src/styles/pages/projects.css` |
 | Velocidad de la imagen al entrar y del texto posterior | `--duration-route` y `--project-text-*` en `src/styles/tokens.css`; coordinación en `src/lib/projectTransition.js` |
 | Textos, tecnologías, capturas y vídeos | `src/data/projects.js` |
+| Logos y color de marca de las tecnologías | `src/data/technologies.js`; SVG y licencia en `src/assets/tech/`; tamaño y color en reposo en `--case-stack-*` de `src/styles/pages/project.css` |
 | Año, enlace al código y enlace «Probar la app» | `year`, `sourceHref` y `liveHref` en `src/data/projects.js` |
 | Distribución de las fichas | `src/pages/ProjectDetail.jsx`, `src/styles/pages/project.css` |
 | Galería y ampliación | `src/components/ProjectEvidence.jsx`; tamaños en `--gallery-*` de `src/styles/components/gallery.css` |
@@ -56,7 +57,7 @@ src/
   pages/                 Inicio y ficha de proyecto
   components/            Navegación, galerías, vídeo, esquema y CV
     sections/            Proyectos, Sobre mí y Contacto
-  data/                  Proyectos, contacto y configuración del fondo
+  data/                  Proyectos, tecnologías, contacto y configuración del fondo
   hooks/                 Entrada de página y control de su accesibilidad
   lib/                   Transición compartida de imagen y entrada posterior del texto
   styles/                Tokens, base, estructura, fondo y movimiento compartido
@@ -64,6 +65,7 @@ src/
     pages/               Inicio, Proyectos, ficha, Sobre mí y Contacto
   assets/fonts/          Dos fuentes locales y sus licencias
   assets/illustrations/  Contornos y acentos del escritorio, con licencia
+  assets/tech/           Logos de las tecnologías de las fichas, con licencia
 public/
   favicon.svg
   projects/              Imágenes y vídeos utilizados

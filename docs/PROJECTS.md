@@ -15,7 +15,7 @@ Los contenidos se editan en `src/data/projects.js`. El índice invierte el orden
 | `views` | Grupos con `label` e `images` |
 | `surfaces` | Partes opcionales: `id`, `label`, `viewLabels` |
 | `caseStudy.context` | Segundo párrafo de «Qué hice»: contexto del trabajo |
-| `caseStudy.technologyGroups` | Grupos con `label` e `items`; se muestran todos en la cabecera de la ficha, bajo la descripción |
+| `caseStudy.technologyGroups` | Grupos con `label` e `items`; se muestran todos en la cabecera de la ficha, bajo la descripción. El logo de cada nombre sale de `src/data/technologies.js` (misma escritura exacta); sin entrada allí, va sin logo |
 | `caseStudy.system` | Arquitectura: `layers` (capas con `label` y `nodes`), `links` (etiqueta de cada conector entre capas) y `caption`. Cada nodo: `icon` (`app`, `dashboard`, `browser`, `server`, `database`, `network`), `name`, `detail` y `tag` opcional |
 | `learnings` | Pares de título y experiencia confirmada |
 | `video` | Opcional: `src`, `poster`, `caption`. Sección «Demostración»; m4rket no la usa porque tiene demo publicada |
