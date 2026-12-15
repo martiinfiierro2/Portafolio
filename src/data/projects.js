@@ -90,25 +90,46 @@ export const projects = [
     "caseStudy": {
       "context": "Trabajo de Fin de Grado. Entorno local con datos de demostración.",
       "system": {
-        "sources": [
+        "layers": [
           {
-            "name": "Interfaz Angular",
-            "detail": "Grafo ECharts · mapa Leaflet"
-          }
-        ],
-        "core": {
-          "name": "Servicio de catálogo y consultas",
-          "detail": "Node.js · API y proxy DEBUG"
-        },
-        "destinations": [
-          {
-            "name": "Catálogo",
-            "detail": "MySQL · direcciones y coordenadas"
+            "label": "Navegador",
+            "nodes": [
+              {
+                "icon": "browser",
+                "name": "Interfaz Angular",
+                "detail": "Grafo ECharts · mapa Leaflet"
+              }
+            ]
           },
           {
-            "name": "Procesos distribuidos",
-            "detail": "Estado y relaciones · HTTP/JSON"
+            "label": "Servidor",
+            "nodes": [
+              {
+                "icon": "server",
+                "name": "Servicio de catálogo y consultas",
+                "detail": "Node.js · API y proxy DEBUG"
+              }
+            ]
+          },
+          {
+            "label": "Datos y procesos",
+            "nodes": [
+              {
+                "icon": "database",
+                "name": "Catálogo",
+                "detail": "MySQL · direcciones y coordenadas"
+              },
+              {
+                "icon": "network",
+                "name": "Procesos distribuidos",
+                "detail": "Estado y relaciones · HTTP/JSON"
+              }
+            ]
           }
+        ],
+        "links": [
+          "HTTP · JSON",
+          "SQL · HTTP"
         ],
         "caption": "El navegador consulta la API. El servidor accede al catálogo y a los procesos; la interfaz representa las respuestas."
       },
@@ -333,7 +354,8 @@ export const projects = [
           "Node.js",
           "Express",
           "Sequelize",
-          "MariaDB"
+          "PostgreSQL",
+          "Neon"
         ]
       },
       {
@@ -353,7 +375,8 @@ export const projects = [
           "Node.js",
           "Express",
           "Sequelize",
-          "MariaDB"
+          "PostgreSQL",
+          "Neon"
         ]
       }
     ],
@@ -368,29 +391,54 @@ export const projects = [
       ]
     ],
     "caseStudy": {
-      "context": "Trabajo académico en equipo, recuperado para ejecución local. Maqueta y datos de demostración.",
+      "context": "Trabajo académico en equipo, recuperado y publicado con una cuenta demo por visita. Maqueta y datos de demostración.",
       "system": {
-        "sources": [
+        "layers": [
           {
-            "name": "Aplicación de compra",
-            "detail": "Angular · Ionic · WebGL2"
+            "label": "Clientes",
+            "nodes": [
+              {
+                "icon": "app",
+                "name": "App de compra",
+                "detail": "Ionic · Angular · motor WebGL2",
+                "tag": "Publicada en Vercel"
+              },
+              {
+                "icon": "dashboard",
+                "name": "Panel de empresa",
+                "detail": "Angular · ECharts",
+                "tag": "Solo en local"
+              }
+            ]
           },
           {
-            "name": "Administración",
-            "detail": "Angular · ECharts"
-          }
-        ],
-        "core": {
-          "name": "API compartida",
-          "detail": "Node.js · Express · Sequelize"
-        },
-        "destinations": [
+            "label": "Servidor",
+            "nodes": [
+              {
+                "icon": "server",
+                "name": "API REST",
+                "detail": "Node.js · Express · Sequelize",
+                "tag": "Sesiones JWT y límites de uso"
+              }
+            ]
+          },
           {
-            "name": "MariaDB",
-            "detail": "Catálogo, ubicaciones, listas y eventos"
+            "label": "Datos",
+            "nodes": [
+              {
+                "icon": "database",
+                "name": "PostgreSQL",
+                "detail": "Catálogo, ubicaciones, listas y eventos",
+                "tag": "Neon"
+              }
+            ]
           }
         ],
-        "caption": "Clientes y API intercambian JSON por HTTP. La ubicación del catálogo se convierte en una posición de la escena; las fotos se usan como texturas."
+        "links": [
+          "HTTP · JSON",
+          "SQL"
+        ],
+        "caption": "Los dos clientes comparten la misma API y el mismo catálogo. La versión publicada solo expone la parte de la app y se conecta con un rol de base de datos limitado; el panel se ejecuta en local. La ubicación de cada producto se convierte en una posición de la escena 3D y sus fotos se usan como texturas."
       },
       "decisions": [
         {
@@ -434,7 +482,8 @@ export const projects = [
         {
           "label": "Persistencia",
           "items": [
-            "MariaDB"
+            "PostgreSQL",
+            "Neon"
           ]
         },
         {

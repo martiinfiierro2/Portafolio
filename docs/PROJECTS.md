@@ -16,7 +16,7 @@ Los contenidos se editan en `src/data/projects.js`. El índice invierte el orden
 | `caseStudy.context` | Contexto técnico |
 | `caseStudy.technologyGroups` | Grupos con `label` e `items` |
 | `caseStudy.decisions` | Decisiones con `title` e `implementation` |
-| `caseStudy.system` | Arquitectura: `sources`, `core`, `destinations`, `caption` |
+| `caseStudy.system` | Arquitectura: `layers` (capas con `label` y `nodes`), `links` (etiqueta de cada conector entre capas) y `caption`. Cada nodo: `icon` (`app`, `dashboard`, `browser`, `server`, `database`, `network`), `name`, `detail` y `tag` opcional |
 | `learnings` | Pares de título y experiencia confirmada |
 | `video` | `src`, `poster`, `caption` |
 

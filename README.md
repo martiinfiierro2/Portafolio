@@ -42,7 +42,8 @@ Guía de estilos: **[docs/CSS.md](./docs/CSS.md)**. Incluye variables, ejemplos,
 | Textos, tecnologías, capturas y vídeos | `src/data/projects.js` |
 | Año, enlace al código y enlace «Probar la app» | `year`, `sourceHref` y `liveHref` en `src/data/projects.js` |
 | Distribución de las fichas | `src/pages/ProjectDetail.jsx`, `src/styles/pages/project.css` |
-| Galería y ampliación | `src/components/ProjectEvidence.jsx` |
+| Galería y ampliación | `src/components/ProjectEvidence.jsx`; tamaños en `--gallery-*` de `src/styles/components/gallery.css` |
+| Esquema de arquitectura | Datos en `caseStudy.system` de `src/data/projects.js`; dibujo en `src/components/ProjectSystem.jsx`; medidas en `--system-*` de `src/styles/pages/project.css` |
 | Sobre mí y Contacto | `src/components/sections/` |
 | GitHub y PDF opcional del CV | `src/data/contact.js` |
 

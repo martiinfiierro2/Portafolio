@@ -148,6 +148,22 @@ El título del proyecto, «Ver proyecto» y la imagen utilizan `ProjectLink.jsx`
 `usePageEntrance.js` coordina las interrupciones con el resto de entradas. Teclado, movimiento reducido o ausencia de la API mantienen la navegación sin esta secuencia. Un cambio de tamaño o desplazamiento durante el viaje lo cancela y muestra la ficha en su geometría actual. Los valores del desplegable (`--projects-expand-duration`, `200ms`) son independientes y siguen en `pages/projects.css`.
 
 
+## Arquitectura de las fichas
+
+Al principio de `pages/project.css`, en el bloque `AJUSTES` de `.case`. El esquema (`ProjectSystem.jsx`) muestra tres capas en fila unidas por líneas discontinuas que avanzan; por debajo de **1050 px** se apila en vertical. Con movimiento reducido las líneas quedan quietas.
+
+| Variable | Valor | Efecto |
+| --- | --- | --- |
+| `--system-link-width` | `112px` | Ancho del conector entre capas, con su etiqueta (HTTP · JSON…) |
+| `--system-label-space` | `33px` | Desplaza el conector para centrarlo con las cajas y no con el título de la capa |
+| `--system-node-radius` / `--system-node-padding` | `16px` / `20px` | Esquinas y relleno de cada caja |
+| `--system-icon-size` | `44px` | Cuadro del icono |
+| `--system-icon-tint` | `--accent` al 14 % | Fondo del icono |
+| `--system-outline` / `--system-shadow` | `--line` al 35 % / `0 10px 28px` | Borde y sombra de las cajas y etiquetas |
+| `--system-dash` | `8px` | Largo de cada trazo de la línea |
+| `--system-flow-duration` | `1200ms` | Velocidad del avance de la línea; `0ms` la deja quieta |
+| `--system-link-height-stacked` | `44px` | Alto del conector cuando el esquema está apilado |
+
 ## Galería de capturas
 
 Al principio de `components/gallery.css`, en `.project-evidence`. Las capturas van sin recuadro de fondo: solo un borde suave y una sombra. Las verticales se reparten en columnas; las horizontales ocupan su propia fila.
