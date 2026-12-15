@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-10",
+  "generator": "Built-in image_gen.imagegen",
+  "method": "Text-to-image generation; three separate assets, one call per asset.",
+  "status": "Review assets; not connected to application consumers. Existing public cover.png files preserved.",
+  "note": "Banners are generated editorial illustrations, not screenshots, actual 3D assets or exact system architecture diagrams. The logo is a raster PNG, not a vector file.",
+  "contextReviewed": [
+    "public/projects/m4rket/app-mapa.png",
+    "public/projects/monitorizacion-sistemas-distribuidos/grafo.png"
+  ],
+  "assets": [
+    {
+      "key": "market_banner_v2",
+      "label": "Banner m4rket",
+      "file": "m4rket-banner.png",
+      "width": 1774,
+      "height": 887,
+      "transparent": false,
+      "sha256": "b8be22c00484a14e2dbd39d852d072d72b2165b58ba2ef16e2445a75e431eead",
+      "request": {
+        "transparent_background": false,
+        "prompt": "Use case: stylized-concept. Deliver ONE finished horizontal portfolio project banner, wide 2:1 composition, high resolution, no contact sheet. Subject: m4rket, an academic application that visually locates shopping-list products in a 3D supermarket. Art direction: a beautifully crafted, bright, minimalist isometric supermarket maquette, with ivory low shelving full of small generic food packages, three neat central aisle groups, upright inward-facing refrigerators along the back, two produce displays along the front, and small checkout counters at the left. A discreet floating location marker over a shelf and a second marker over produce communicate locating products; the markers contain only a simple milk-carton silhouette and a tomato silhouette, no lettering. Grocery products are unbranded. Keep the scene readable as one integrated object, physically coherent shelves and floor, correct isometric perspective and soft grounded shadows. The actual project has a pale warm floor, cream metal furniture and deep muted green accents. Use those colors with a light desaturated sage-grey backdrop, warm ivory, restrained forest green, tiny natural orange/red food accents. Contemporary editorial 3D illustration, matte materials, precise edges, calm soft studio lighting, quiet premium engineering portfolio rather than an advertisement. Plenty of breathing room around the maquette; main object centered and contained in the central 65% of the canvas so it also survives a centered crop. Background fills edge to edge, very subtle fine texture. No computers, no phones, no fake app screenshots, no people, no decorative plants, no slogans, NO TEXT, no logo typography, no watermark, no frame around the banner."
+      },
+      "validation": "Visually reviewed; dimensions checked; logo has alpha transparency."
+    },
+    {
+      "key": "distributed_banner_v2",
+      "label": "Banner Monitorización distribuida",
+      "file": "monitorizacion-banner.png",
+      "width": 1774,
+      "height": 887,
+      "transparent": false,
+      "sha256": "7c3a5580e17f579872261370f9f6c85a56a4b98cc3ffb052ca14c60c5e141e77",
+      "request": {
+        "transparent_background": false,
+        "prompt": "Use case: stylized-concept. Deliver ONE finished horizontal project banner, wide 2:1 composition, high resolution, no board or collage. Project: Monitorización distribuida, an academic web interface for inspecting the state, supervision and assignment relationships of coordinators, load balancers and worker processes in a distributed system. Build one elegant, restrained isometric topology sculpture: three small logical groups of rounded rectangular modules connected by precise fine routed links, flowing from a coordinator group through a balancing group to a small worker group. A modest offset secondary route suggests supervision/redundancy; one small warm orange observed node is the focal point. Six to eight modules total, not a dense diagram. The shapes should feel like simple ivory ceramic or matte powder-coated metal blocks, with thin blue-grey connections and one orange activation detail. NOT literal computer monitors, screens, circuit boards or a data-center room. Brand world: light cool grey #eef0f4 background, slate blue-grey #5b6481 structural details, off-white blocks and a restrained #f96526 orange accent. Professional, calm, minimal, engineering-focused, sophisticated editorial 3D art with soft studio light and subtle contact shadows. Crisp clear edges and strong legibility at thumbnail size. Center the coherent topology in the central 65% of the canvas with generous negative space; keep the essential concept within the central area for mobile cropping. Edge-to-edge subtly textured background. No text, no numbers, no statistics, no chart labels, no slogans, no code, no mock interfaces, no devices, no logos of other companies, no neon, no purple glow, no watermark, no border. This should form a visually coherent pair with a bright ivory-and-muted-green isometric supermarket banner."
+      },
+      "validation": "Visually reviewed; dimensions checked; logo has alpha transparency."
+    },
+    {
+      "key": "distributed_logo_v1",
+      "label": "Logo Monitorización distribuida",
+      "file": "monitorizacion-logo.png",
+      "width": 1254,
+      "height": 1254,
+      "transparent": true,
+      "sha256": "4439d26efa0bde544c2b748c9cc0066f8ebc2177b81f7ce318ff970fe4aefc7a",
+      "request": {
+        "transparent_background": true,
+        "prompt": "Use case: logo-brand. Design ONE original, refined, vector-friendly flat logo symbol for an academic software project named Monitorización distribuida. Output the isolated symbol on a truly TRANSPARENT background, generous clear padding, square canvas, high resolution. Do not write the project name or any text. Meaning: visibility into the health and relationships of distributed processes, equal connected nodes, supervision and resilient routing. Develop a compact, memorable geometric mark that fuses a reduced three-node topology with an open observation frame, using purposeful negative space, a consistent medium-bold structural weight and carefully rounded corners. A single small orange observed node acts as the focal point; the rest of the symbol is slate blue-grey #5b6481. Flat two-color artwork only, precise crisp silhouettes, balanced proportions, readable at 24px, suitable as an app icon or portfolio project logo. The open frame should suggest inspecting a system; the interconnected peers should make the distributed nature clear. Restrained and distinctive, professional engineering identity. No circular app tile, no background plate, no 3D, no shadows, no gradients, no fine hairlines, no extra tiny details, no literal human eye, no shield, no globe, no gear, no decorative sparkles, no mockup, no watermark, no multiple alternatives, no presentation board."
+      },
+      "validation": "Visually reviewed; dimensions checked; logo has alpha transparency."
+    }
+  ]
+}
+

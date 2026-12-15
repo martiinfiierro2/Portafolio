@@ -1,20 +1,18 @@
-import { flushSync } from "react-dom";
 import { Link, useNavigate } from "react-router-dom";
+import { cancelProjectTransition, startProjectTransition } from "../lib/projectTransition";
 
-let activeTransition;
-
-export default function ProjectLink({ to, children, onClick, ...props }) {
+export default function ProjectLink({ to, state, children, onClick, ...props }) {
   const navigate = useNavigate();
   function open(event) {
     onClick?.(event);
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.detail === 0 || !document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // Al volver al listado tiene prioridad su llegada en pilas, sin otro fundido encima.
+    if (to === "/proyectos") {
+      cancelProjectTransition();
+      return;
+    }
     event.preventDefault();
-    activeTransition?.skipTransition();
-    activeTransition = document.startViewTransition(() => {
-      flushSync(() => navigate(to));
-      window.scrollTo({ top: 0, behavior: "instant" });
-    });
-    activeTransition.finished.catch(() => {});
+    startProjectTransition({ to, state, navigate, source: event.currentTarget });
   }
-  return <Link to={to} onClick={open} {...props}>{children}</Link>;
+  return <Link to={to} state={state} onClick={open} {...props}>{children}</Link>;
 }

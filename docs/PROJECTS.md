@@ -1,30 +1,45 @@
-# Añadir un proyecto
+# Datos y medios de los proyectos
 
-Todas las tarjetas y fichas se generan desde `src/data/projects.js`. Para publicar otro proyecto, añade una entrada al array `projects`; no hay que crear una página ni añadir una ruta.
+Los contenidos se editan en `src/data/projects.js`. El índice invierte el orden del array para empezar por m4rket.
 
-Campos:
+## Campos utilizados
 
-| Campo | Uso |
+| Campo | Función |
 | --- | --- |
-| `slug` | Identificador único para `/proyectos/:slug` |
-| `title`, `type`, `status` | Nombre, naturaleza y estado reales |
-| `layout` | `mobile` para capturas verticales o `desktop` para horizontales |
-| `summary` | Descripción breve de la tarjeta |
-| `lead`, `context` | Introducción y párrafos de la ficha |
-| `role` | Participación propia |
-| `cardStack`, `stack` | Tecnologías de la tarjeta y de la ficha |
-| `sourceHref` | Repositorio real |
-| `views` | Grupos de capturas con `label`, `caption` e `images` |
-| `notes` | Pares de título y explicación de las decisiones |
-| `architecture` | Opcional: clientes, API, base de datos, flujo de uso y árbol del repositorio |
-| `video` | Opcional: `src`, `poster`, `caption` y `layout: "mobile"` para vídeo vertical |
+| `slug`, `title`, `category` | Ruta, nombre y especialidad |
+| `year` | Año confirmado; `null` muestra «—» |
+| `type`, `lead`, `role` | Contexto académico, propósito y participación |
+| `cardStack`, `sourceHref` | Tecnologías resumidas y código |
+| `views` | Grupos con `label` e `images` |
+| `surfaces` | Partes opcionales: `id`, `label`, `viewLabels`, `stack` |
+| `caseStudy.context` | Contexto técnico |
+| `caseStudy.technologyGroups` | Grupos con `label` e `items` |
+| `caseStudy.decisions` | Decisiones con `title` e `implementation` |
+| `caseStudy.system` | Arquitectura: `sources`, `core`, `destinations`, `caption` |
+| `learnings` | Pares de título y experiencia confirmada |
+| `video` | `src`, `poster`, `caption` |
 
-Cada imagen tiene `src`, `alt` y `caption`. Los archivos se alojan en `public/projects/<slug>/`. La primera vista también ilustra la tarjeta. La composición depende de `layout`, no del nombre del proyecto.
+No quedan campos de presentaciones anteriores que ninguna pantalla lea.
 
-Una vista puede declarar su propio `layout` para combinar capturas móviles y de escritorio en una misma galería. m4rket utiliza esta opción para la app y el panel web; las otras fichas conservan el encuadre definido por el proyecto.
+Cada captura declara `label`, `src`, `alt`, `width`, `height`, `explanation` y `caption`. La explicación acompaña la captura; el caption aparece al ampliarla. Las dimensiones determinan su disposición vertical u horizontal.
 
-`architecture` contiene `title`, `intro`, `clients` (título y stack), `api`, `database`, `caption`, `flow` (pares de título y explicación) y `sourceTree`. El componente opcional `ProjectArchitecture` presenta el esquema, el flujo y la estructura consultable. No aparece en fichas que no lo declaren.
+## Recursos
 
-Publica únicamente hechos y medios reales. Mantén la indicación de datos de demostración donde corresponda. La galería gestiona carga, errores y ampliación; el vídeo se solicita solo después de pulsar su botón.
+Las imágenes y vídeos utilizados viven en `public/projects/<slug>/`. `ProjectCover` toma `cover.png` de esa carpeta. El nombre de m4rket se añade mediante HTML; el marco puede recortar la ilustración.
 
-La tarjeta compacta utiliza `cardStack` con logotipo y nombre. Los logotipos conocidos se definen en `src/data/technology-icons.js`; una tecnología nueva sin icono configurado conserva su nombre y un símbolo neutro. No es necesario cambiar el componente para añadir un proyecto.
+La procedencia permanece fuera de la web compilada:
+
+- [Capturas de m4rket](./media/m4rket.md).
+- [Capturas de Monitorización](./media/monitorizacion.md).
+- [Portada de m4rket](./media/m4rket-cover.provenance.json).
+- [Portada de Monitorización](./media/monitorizacion-cover.provenance.json).
+
+Las portadas generadas conservan el prompt incrustado. No deben presentarse como capturas auténticas ni los datos de demostración como ventas reales.
+
+## Comportamiento
+
+En m4rket, `surfaces[].viewLabels` selecciona las vistas de Aplicación o Administración y `surfaces[].stack` filtra sus grupos tecnológicos. Arquitectura, decisiones y vídeo describen el sistema compartido.
+
+`ProjectEvidence` muestra las capturas de la parte elegida, con ampliación, teclado, foco y reintento independiente. `ProjectVideo` solicita el archivo al pulsar reproducir y ofrece reintento. El portfolio no ejecuta las aplicaciones ni consulta sus API.
+
+Al añadir un recurso, referenciarlo desde los datos o el código: `npm run check:structure` detecta archivos ausentes y recursos públicos sin uso. Los años pendientes siguen como `null`; no añadir resultados, contacto o experiencias sin confirmarlos.

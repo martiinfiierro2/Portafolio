@@ -1,0 +1,14 @@
+{
+  "type": "user-brand-banner-with-generated-background",
+  "tool": "image_gen.imagegen (built-in; no CLI)",
+  "date": "2026-12-10",
+  "source": "Owner-supplied Vigía horizontal lockup attached in this conversation: five-node symbol and Vigía wordmark.",
+  "intent": "Add a calm light background and margins for a portfolio cover, preserving the supplied identity.",
+  "prompt": "Use case: background-extraction / logo-brand compositing.\nInput image 1 is the user's supplied finished horizontal Vigía logo lockup, with a five-node colorful topology symbol to the left and the exact dark navy word \"Vigía\" to the right. It is the edit target and must be preserved, not reinterpreted.\nPrimary request: create a minimal portfolio project banner from that EXACT lockup by placing it on an appropriate calm light background and adding generous blank margins.\nComposition: output one landscape 16:10 image, approximately 1600x1000. Place the ENTIRE original lockup optically centered, straight, fully visible, uncropped, occupying about 78 percent of the canvas width. Keep its original horizontal proportions. Very generous vertical blank space. Background color a uniform pale cool mist grey #eef2f5, no gradient or grain. The supplied image may show black where its alpha is transparent; replace only empty/transparent background with the pale grey.\nInvariants: preserve ALL FIVE colored nodes, all SEVEN light grey connections, their exact placement and shapes, the original glyph shapes and kerning of \"Vigía\", the accent on í, the dark navy lettering, blue top node, purple left node, orange right node, navy lower-left node, magenta lower-right node. No redesign, no regeneration of lettering, no typography change, no extra shapes, no shadow, no 3D, no border, no UI, no slogan, no extra text, no mockup. This should look like the supplied finished logo cleanly composited on a plain light banner, nothing else.",
+  "asset": "public/projects/monitorizacion-sistemas-distribuidos/cover.png",
+  "width": 1586,
+  "height": 992,
+  "backgroundTarget": "#eef2f5",
+  "sha256": "c0ee001e723c6328166e45da8f5a46ea1c0116c249cf77e27863dbabe193a62e",
+  "note": "Generated adaptation of supplied brand artwork; not an application screenshot or architecture diagram. Not an assertion of pixel-identical compositing. Screenshots documented separately in vigia-captures.provenance.json."
+}

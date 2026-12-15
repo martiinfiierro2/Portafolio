@@ -1,29 +1,68 @@
-@font-face { font-family: Bricolage; src: url('../assets/fonts/bricolagegrotesque.ttf') format('truetype'); font-weight: 200 800; font-display: swap; }
-@font-face { font-family: 'DM Sans'; src: url('../assets/fonts/dmsans.ttf') format('truetype'); font-weight: 100 1000; font-display: swap; }
-@font-face { font-family: Caveat; src: url('../assets/fonts/caveat.ttf') format('truetype'); font-weight: 400 700; font-display: swap; }
+/*
+ * VALORES GENERALES
+ * Fuentes, paletas claro/oscuro, anchos, márgenes y curvas de animación.
+ * El fondo visible y su ruido se configuran en src/data/background.js.
+ */
+
+@font-face {
+  font-family: 'DM Sans';
+  src: url('../assets/fonts/dmsans.ttf') format('truetype');
+  font-weight: 100 1000;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Unbounded';
+  src: url('../assets/fonts/unbounded-latin.woff2') format('woff2');
+  font-weight: 200 900;
+  font-display: swap;
+}
 
 :root {
-  --font-body: 'DM Sans', sans-serif;
-  --font-heading: Bricolage, sans-serif;
-  --ease-out: cubic-bezier(.23, 1, .32, 1);
+  /* Tipografía. Los tamaños específicos se eligen en cada página. */
+  --font-body: 'DM Sans',sans-serif;
+  --font-heading: 'Unbounded',sans-serif;
+
+  /* Movimiento compartido. */
+  --ease-out: cubic-bezier(.23,1,.32,1);
+  --ease-in-out: cubic-bezier(.77,0,.175,1);
+  --ease-letter: cubic-bezier(.3,1.6,.5,1);
   --t-hover: 160ms;
-  --content-width: 1100px;
-  --page-gutter: 32px;
-  --header-offset: 112px;
-  --bg: #ffffff;
-  --ink: #252a30;
-  --body: #49515b;
-  --muted: #626b76;
-  --quiet: #f5f6f7;
-  --line: #e1e4e8;
-  --solid: #30373f;
+  --duration-route: 620ms;
+  /* Ficha: primero viaja la imagen (--duration-route), después sube el contenido. */
+  --project-text-duration: 280ms;
+  --project-text-delay: 40ms;
+  --project-text-distance: 24px;
+  /* Entradas comunes. Inicio y Proyectos tienen tiempos propios; 0ms omite todas. */
+  --duration-enter: 280ms;
+  --stagger-enter: 50ms;
+  --distance-enter: 8px;
+
+  /* Anchos, márgenes y espacio reservado a la cabecera/pie. */
+  --content-width: 1440px;
+  --section-width: 960px;
+  --page-gutter: clamp(24px,6.6667vw,128px);
+  --case-gutter: clamp(96px,16.6667vw,320px);
+  --header-offset: 192px;
+  --footer-height: 48px;
+
+  /* Paleta clara. --bg es el color de respaldo; el fondo visible se configura en background.js. */
+  --bg: #f1f1f4;
+  --ink: #5b6481;
+  --body: #555e7a;
+  --muted: #5f6882;
+  --quiet: #e5e7ee;
+  --surface: #dce0e9;
+  --line: #848ca5;
+  --accent: #f96526;
+  --solid: #343e56;
   --on-solid: #ffffff;
-  --calendar: #edf1e7;
-  --monitor: #edf2f7;
-  --paper: #fff8ed;
-  --coral: #ad4828;
-  --focus: #ad4828;
-  --nav-shadow: 0 6px 24px #1923300b;
+  --focus: #345ea0;
+
+  /* Colores propios de las portadas. */
+  --market-field: #188577;
+  --monitor-field: #eef2f5;
+
   color-scheme: light;
   background: var(--bg);
   color: var(--ink);
@@ -31,23 +70,32 @@
   font-synthesis: none;
 }
 
+/* Solo las diferencias del modo oscuro. El acento se hereda de :root. */
 :root[data-theme='dark'] {
-  --bg: #2c3036;
-  --ink: #f2f3f5;
-  --body: #d1d6de;
-  --muted: #b5becb;
-  --quiet: #363b43;
-  --line: #515965;
-  --solid: #edf0f4;
-  --on-solid: #29313b;
-  --calendar: #3b4249;
-  --monitor: #3c4754;
-  --paper: #48413c;
-  --coral: #ffb18b;
-  --focus: #ffb18b;
-  --nav-shadow: 0 8px 28px #00000030;
+  --bg: #1e2430;
+  --ink: #e7ebf3;
+  --body: #d4dbe8;
+  --muted: #acb8ca;
+  --quiet: #293141;
+  --surface: #354055;
+  --line: #4b586e;
+  --solid: #e7ebf3;
+  --on-solid: #1e2430;
+  --focus: #bdd3f4;
   color-scheme: dark;
 }
 
-@media (max-width: 760px) { :root { --page-gutter: 20px; --header-offset: 100px; } }
-@media (max-width: 360px) { :root { --page-gutter: 16px; } }
+/* Móvil: estas tres medidas sustituyen a las generales hasta 760 px. */
+@media (max-width:760px) {
+  :root {
+    --page-gutter: 24px;
+    --case-gutter: 24px;
+    --header-offset: 96px;
+  }
+}
+
+@media (max-width:360px) {
+  :root {
+    --page-gutter: 20px;
+  }
+}

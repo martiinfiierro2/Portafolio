@@ -1,0 +1,26 @@
+{
+  "type": "repository-brand-banner",
+  "tool": "image_gen.imagegen (built-in; no CLI)",
+  "date": "2026-12-10",
+  "sourceAsset": "../m4rket/frontend/user-view/VersionMovil/src/assets/motor/texturas/logo.png",
+  "sourceSha256": "923bd83b41d63031f30e2e9af502d493e3f8f6051cf50a4140b58905e7f5e022",
+  "sourceSize": {
+    "width": 1080,
+    "height": 1080
+  },
+  "sourcePalette": {
+    "symbol": "#1f887a",
+    "wordmark": "#51877a"
+  },
+  "prompt": "Use case: logo-brand / background-extraction.\nInput image 1 is the ORIGINAL m4rket logo from the actual project repository. It is the identity to preserve: a precise outline isometric hexagonal room/cube containing a location pin, and the custom original M4RKET lettering. This is an edit/composition request, NOT a new logo design.\nCreate ONE finished landscape 16:10 portfolio project banner, approximately 1600x1000. Place the original cube-and-pin symbol to the left of the original M4RKET wordmark in a balanced HORIZONTAL logo lockup, centered as one group. Make the whole lockup about 74% of canvas width and 30% of canvas height with generous plain margins above and below. Preserve original symbol structure, thin double-outline borders, isometric internal room edges and the outline pin, with careful crisp linework; don't simplify it into an unrelated location icon. Preserve the custom original glyph shapes and exact text \"M4RKET\", including the stylized 4, oblique M, original kerning and R/K forms. The text is an existing raster wordmark to retain, not a request to choose a new font.\nPalette: the ENTIRE background must be one uniform solid teal green #1F887A, sampled from the outline of the supplied original symbol. Convert all original logo linework and original lettering to pure warm white #FFFFFF for legibility on this same-color background. Preserve all negative spaces as the green background. This is the reversed monochrome version of the original brand, not white-filled giant polygons. No trace of the original white rectangular background.\nNO gradients, no grain, no lighting, no shadows, no 3D rendering, no bevel, no mockup, no extra strokes, no slogan, no frame, no screenshot, no supermarket scene, no other typography or text. Keep the finished flat logo and original lettering extremely crisp. Banner should form a quiet minimal pair with the Vigía logo banner in the portfolio, but use m4rket's own original green.",
+  "design": "Horizontal composition based on the original cube/location-pin symbol and original M4RKET lettering. Reversed white identity on green derived from the symbol.",
+  "backgroundTarget": "#1f887a",
+  "cssSurround": "#188577",
+  "cssSurroundNote": "Sampled from the generated banner edge to avoid visible letterboxing seams when using contain.",
+  "outputAsset": "public/projects/m4rket/cover.png",
+  "width": 1586,
+  "height": 992,
+  "outputSha256": "cd088327bbc5681dc3929861bff92c94b7949369a11f9d17eb692374b4843b18",
+  "note": "Generated adaptation of the actual repository logo, not an application screenshot or an editable font. Source files in m4rket unchanged. No assertion of pixel-identical compositing.",
+  "validation": "23 browser checks passed across three viewport widths and two themes, including transition and no duplicated cover title. Lint, source audit and production build passed."
+}

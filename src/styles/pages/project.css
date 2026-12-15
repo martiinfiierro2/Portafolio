@@ -1,0 +1,483 @@
+/*
+ * FICHA DE PROYECTO
+ * Cabecera del caso, metadatos, pestañas, tecnologías, arquitectura, vídeo y aprendizajes.
+ * La galería y ampliación viven en components/gallery.css.
+ * Los parámetros de la portada están al principio de .case.
+ */
+
+.case {
+  /* AJUSTES: cambia estos valores antes de modificar las reglas de debajo. */
+  --case-cover-height: 50vh;
+  --case-cover-radius: 32px;
+  --case-cover-radius-mobile: 20px;
+  --case-cover-height-mobile: 40vh;
+  --case-header-space-mobile: 112px;
+  width: min(calc(100% - var(--case-gutter)*2),var(--section-width));
+  margin-inline: auto;
+  padding-block: 0 80px;
+}
+
+.case-cover {
+  --cover-height: var(--case-cover-height);
+}
+
+.case-cover .project-cover {
+  border-radius: 0 0 var(--case-cover-radius) var(--case-cover-radius);
+}
+
+.case-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+  padding-block: 42px 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.case-title {
+  font-size: clamp(34px,3.333vw,48px);
+  line-height: 1.2;
+  text-transform: uppercase;
+  min-width: 0;
+}
+
+.case-back {
+  font-size: 14px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.case-heading .case-title {
+  margin: 0;
+  padding: 0;
+}
+
+.case-heading .case-back {
+  margin: 0;
+  min-height: 32px;
+}
+
+.case-intro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  margin-block: 28px 72px;
+}
+
+.case-metadata {
+  display: grid;
+  gap: 20px;
+  align-content: start;
+}
+
+.case-metadata > div {
+  display: grid;
+  grid-template-columns: 116px minmax(0,1fr);
+  gap: 20px;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.case-metadata dt {
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.case-metadata dd {
+  color: var(--body);
+}
+
+.case-metadata a {
+  min-height: 24px;
+  font-size: 16px;
+}
+
+.case-metadata svg {
+  width: 16px;
+  height: 16px;
+}
+
+.case-description > p {
+  font-size: 20px;
+  line-height: 1.6;
+}
+
+.case-description .case-authorship {
+  margin-top: 24px;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.case-screens {
+  padding-block: 0 48px;
+}
+
+.case-tabs {
+  display: flex;
+  gap: 32px;
+  margin-bottom: 36px;
+  border-bottom: 1px solid var(--line);
+}
+
+.case-tabs button {
+  padding: 12px 0 16px;
+  min-height: 48px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: none;
+  font-size: 19px;
+  color: var(--body);
+}
+
+.case-tabs button[aria-selected='true'] {
+  border-bottom-color: var(--ink);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.case-notes,
+.case-architecture {
+  display: grid;
+  grid-template-columns: 240px minmax(0,1fr);
+  gap: 40px;
+  padding-block: 40px;
+  border-top: 1px solid var(--line);
+}
+
+.case-notes h2,
+.case-architecture h2,
+.report-film h2 {
+  font-size: 24px;
+  line-height: 1.4;
+}
+
+.case-technologies {
+  display: grid;
+  gap: 16px;
+}
+
+.case-technologies > div {
+  display: grid;
+  grid-template-columns: 140px minmax(0,1fr);
+  gap: 20px;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.case-technologies dt {
+  font-weight: 600;
+}
+
+.case-technologies dd {
+  color: var(--body);
+}
+
+.case-prose,
+.case-learning {
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--body);
+}
+
+.case-prose > p {
+  margin-bottom: 28px;
+  max-width: 70ch;
+}
+
+.case-prose ul,
+.case-learning {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.case-prose li + li,
+.case-learning li + li {
+  margin-top: 28px;
+}
+
+.case-prose h3,
+.case-learning h3 {
+  font-family: var(--font-body);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+
+.system-map {
+  display: grid;
+  grid-template-columns: 1fr 20px 1fr 20px 1fr;
+  align-items: center;
+  gap: 10px;
+  padding: 20px;
+  background: var(--quiet);
+  border-radius: 12px;
+}
+
+.system-column {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
+.system-node {
+  display: grid;
+  gap: 8px;
+  padding: 16px 12px;
+  background: var(--bg);
+  border-radius: 8px;
+}
+
+.system-node strong {
+  font-size: 15px;
+  line-height: 1.5;
+  font-weight: 600;
+}
+
+.system-node span {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--body);
+}
+
+.system-arrow {
+  width: 20px;
+  height: 20px;
+}
+
+.system-figure figcaption {
+  font-size: 13px;
+  line-height: 1.7;
+  margin-top: 18px;
+  color: var(--muted);
+}
+
+.report-film {
+  padding-block: 40px 56px;
+  border-top: 1px solid var(--line);
+}
+
+.report-film h2 {
+  margin-bottom: 16px;
+}
+
+.report-film > p {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.report-play {
+  display: block;
+  width: 100%;
+  margin-top: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--quiet);
+}
+
+.report-play img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 600px;
+  object-fit: contain;
+}
+
+.report-play span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 64px;
+  font-size: 16px;
+}
+
+.report-play svg {
+  width: 20px;
+  height: 20px;
+}
+
+.report-film video {
+  display: block;
+  width: 100%;
+  margin-top: 28px;
+  border-radius: 12px;
+}
+
+.report-film-error {
+  margin-top: 20px;
+}
+
+.report-film-error .text-link {
+  margin-right: 24px;
+}
+
+.case-next {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-top: 40px;
+  border-top: 1px solid var(--line);
+}
+
+.case-next > span {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* Portada a todo el ancho detrás de la cabecera; el texto conserva sus márgenes. */
+@media (min-width:821px) and (max-width:1200px) {
+  .case {
+    width: 100%;
+  }
+
+  .case > :not(.case-cover) {
+    width: min(calc(100% - var(--case-gutter)*2),var(--section-width));
+    margin-inline: auto;
+  }
+}
+
+/* Tablet pequeña y móvil: portada independiente con sus cuatro esquinas redondeadas. */
+@media (max-width:820px) {
+  .site[data-page='project'] {
+    --page-gutter: 24px;
+    --case-gutter: 24px;
+  }
+
+  .case {
+    padding-top: var(--case-header-space-mobile);
+  }
+
+  .case-cover {
+    --cover-height: var(--case-cover-height-mobile);
+  }
+
+  .case-cover .project-cover {
+    border-radius: var(--case-cover-radius-mobile);
+  }
+}
+
+@media (max-width:1050px) {
+  .case-title {
+    font-size: 30px;
+  }
+
+  .case-notes,
+  .case-architecture {
+    grid-template-columns: 190px minmax(0,1fr);
+    gap: 28px;
+  }
+}
+
+@media (max-width:760px) {
+  .case {
+    padding-bottom: 56px;
+  }
+
+  .case-cover {
+    width: 100%;
+  }
+
+  .case-tabs {
+    gap: 24px;
+    margin-bottom: 28px;
+  }
+
+  .case-tabs button {
+    font-size: 17px;
+  }
+
+  .case-notes,
+  .case-architecture {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding-block: 32px;
+  }
+
+  .case-notes h2,
+  .case-architecture h2,
+  .report-film h2 {
+    font-size: 22px;
+  }
+
+  .case-technologies > div {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .system-map {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 16px;
+  }
+
+  .system-arrow {
+    justify-self: center;
+    rotate: 90deg;
+  }
+
+  .case-next {
+    align-items: start;
+    flex-direction: column;
+    gap: 12px;
+    padding-top: 32px;
+  }
+
+  .case-next .text-link {
+    font-size: 15px;
+  }
+
+  .case-heading {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding-block: 28px 18px;
+  }
+
+  .case-title {
+    font-size: clamp(25px,6.6vw,34px);
+  }
+
+  .case-back {
+    font-size: 14px;
+  }
+
+  .case-intro {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    margin-block: 24px 44px;
+  }
+
+  .case-metadata {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    gap: 14px;
+  }
+
+  .case-metadata > div {
+    grid-template-columns: 100px minmax(0,1fr);
+    gap: 16px;
+    font-size: 15px;
+  }
+
+  .case-description > p {
+    font-size: 17px;
+  }
+}
+
+@media (max-width:1050px) and (min-width:761px) {
+  .case-intro {
+    gap: 28px;
+  }
+
+  .case-metadata > div {
+    grid-template-columns: 100px minmax(0,1fr);
+    gap: 14px;
+    font-size: 15px;
+  }
+}

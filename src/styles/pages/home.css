@@ -1,0 +1,321 @@
+/*
+ * INICIO / HERO
+ * Texto central, escritorio, enlaces y sus animaciones.
+ * Los parámetros frecuentes están al principio de .hero.
+ * Los valores -mobile se usan hasta 760 px; -dark controla el tema oscuro.
+ */
+
+.hero {
+  /* AJUSTES: cambia estos valores antes de modificar las reglas de debajo. */
+  --hero-content-width: 768px;
+  /* Texto: los valores -mobile solo afectan a móvil. */
+  --hero-greeting-size: 16px;
+  --hero-greeting-size-mobile: 14px;
+  --hero-greeting-weight: 700;
+  --hero-name-size: clamp(2.15rem,4.6vw,3.85rem);
+  --hero-name-weight: 450;
+  --hero-role-size: 30px;
+  --hero-role-size-mobile: 25px;
+  --hero-text-weight: 600;
+  --hero-link-size: 18px;
+  --hero-link-size-mobile: 16px;
+  /* Escritorio: ancho, desplazamiento vertical e intensidad por tema. */
+  --hero-desk-width: clamp(480px,52vw,760px);
+  --hero-desk-width-mobile: min(440px,100vw);
+  --hero-desk-offset-y: clamp(28px,5svh,44px);
+  --hero-desk-opacity: .3;
+  --hero-desk-opacity-mobile: .25;
+  --hero-desk-opacity-dark: .22;
+  --hero-desk-accents-opacity: .5;
+  /* Entrada dibujada: contornos primero, detalles originales después. */
+  --hero-draw-duration: 650ms;
+  --hero-draw-stagger: 35ms;
+  --hero-write-duration: 420ms;
+  --hero-write-stagger: 40ms;
+
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  padding: calc(var(--page-gutter) + 64px) var(--page-gutter);
+  overflow: hidden;
+  text-align: center;
+}
+
+/* Escritorio decorativo. El nombre sigue siendo su referencia de centrado. */
+.hero-desk {
+  position: absolute;
+  top: calc(50% + var(--hero-desk-offset-y));
+  left: 50%;
+  z-index: -1;
+  width: var(--hero-desk-width);
+  max-width: min(100vw,93svh);
+  aspect-ratio: 828/692;
+  transform: translate(-50%,-50%);
+  pointer-events: none;
+  user-select: none;
+}
+
+.hero-desk-art,
+.hero-desk-trace {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-desk-art::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  opacity: var(--hero-desk-opacity);
+}
+
+/* La máscara original también oculta los trazos que quedan detrás de otros objetos. */
+.hero-desk-art::before,
+.hero-desk-trace {
+  mask-image: var(--desk-outline);
+  mask-mode: luminance;
+  mask-size: contain;
+  mask-position: center;
+  mask-repeat: no-repeat;
+}
+
+.hero-desk-trace {
+  opacity: 0;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  --trace-opacity: var(--hero-desk-opacity);
+}
+
+.hero-desk-trace g {
+  stroke-opacity: var(--trace-opacity);
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+.hero-desk-accents {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  opacity: var(--hero-desk-accents-opacity);
+  filter: blur(.2px);
+}
+
+:root[data-theme='dark'] .hero-desk-art::before {
+  opacity: var(--hero-desk-opacity-dark);
+}
+
+:root[data-theme='dark'] .hero-desk-trace {
+  --trace-opacity: var(--hero-desk-opacity-dark);
+}
+
+/* Bloque de texto. */
+.hero-introduction {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: min(100%,var(--hero-content-width));
+  margin-inline: auto;
+}
+
+.hero-greeting {
+  margin-bottom: 24px;
+  color: var(--ink);
+  font-size: var(--hero-greeting-size);
+  line-height: 1.6;
+  font-weight: var(--hero-greeting-weight);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.hero-name {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .34em;
+  width: 100%;
+  font-size: var(--hero-name-size);
+  font-weight: var(--hero-name-weight);
+  line-height: 1.12;
+  letter-spacing: -.025em;
+  text-wrap: initial;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.hero-name-word {
+  display: inline-flex;
+  white-space: nowrap;
+}
+
+.hero-letter {
+  display: inline-block;
+  cursor: default;
+  transition: transform 450ms var(--ease-letter),color 300ms ease;
+}
+
+.hero-role {
+  max-width: 640px;
+  margin-top: 24px;
+  color: var(--ink);
+  font-size: var(--hero-role-size);
+  font-weight: var(--hero-text-weight);
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+/* Enlaces y subrayado. */
+.hero-actions {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px 32px;
+  margin-top: 36px;
+}
+
+.hero-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 0;
+  color: var(--ink);
+  background: none;
+  border: 0;
+  font-size: var(--hero-link-size);
+  font-weight: var(--hero-text-weight);
+  line-height: 1.55;
+  text-decoration: none;
+  transition: color var(--t-hover) ease;
+}
+
+.hero-link svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.hero-link-label {
+  position: relative;
+  padding-bottom: 3px;
+  border-bottom: 1px solid transparent;
+}
+
+.hero-link-label::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 250ms var(--ease-out);
+}
+
+.hero-link:focus-visible .hero-link-label::after {
+  transform: scaleX(1);
+  transition: none;
+}
+
+@media (hover:hover) and (pointer:fine) {
+  .hero-letter:hover {
+    color: var(--accent);
+  }
+
+  .hero-link:hover .hero-link-label::after {
+    transform: scaleX(1);
+  }
+}
+
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .hero-letter:hover {
+    transform: translateY(-18px) scale(1.05);
+  }
+
+  .hero-letter:hover + .hero-letter,
+  .hero-letter:has(+ .hero-letter:hover) {
+    transform: translateY(-6px);
+  }
+}
+
+@media (max-width:760px) {
+  .hero {
+    padding: 112px 24px;
+  }
+
+  .hero-desk {
+    width: var(--hero-desk-width-mobile);
+  }
+
+  .hero-desk-art::before {
+    opacity: var(--hero-desk-opacity-mobile);
+  }
+
+  .hero-desk-trace {
+    --trace-opacity: var(--hero-desk-opacity-mobile);
+  }
+
+  .hero-greeting {
+    font-size: var(--hero-greeting-size-mobile);
+  }
+
+  .hero-name {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+  }
+
+  .hero-role {
+    font-size: var(--hero-role-size-mobile);
+  }
+
+  .hero-link {
+    font-size: var(--hero-link-size-mobile);
+  }
+
+  .hero-actions {
+    gap: 12px 28px;
+  }
+}
+
+@media (max-height:520px) {
+  .hero-greeting {
+    margin-bottom: 16px;
+  }
+
+  .hero-role {
+    margin-top: 14px;
+  }
+
+  .hero-actions {
+    margin-top: 20px;
+  }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .hero-letter {
+    transform: none;
+    transition: color 120ms ease;
+  }
+
+  .hero-link-label::after {
+    transition: none;
+  }
+}

@@ -1,12 +1,6 @@
-import { ArrowUp } from "lucide-react";
-import { Link } from "react-router-dom";
-import SectionLink from "./SectionLink";
+import { ArrowUpRight } from "lucide-react";
+import { contact } from "../data/contact";
 
 export default function Footer() {
-  return (
-    <footer className="footer wide">
-      <p><Link to="/">Martín Fierro</Link></p>
-      <div><SectionLink className="text-link" section="contacto">Contacto</SectionLink><SectionLink className="to-top text-link" section="inicio">Volver arriba <ArrowUp aria-hidden="true" /></SectionLink></div>
-    </footer>
-  );
+  return <footer className="footer wide"><p>© {new Date().getFullYear()} Martín Fierro</p><a className="text-link" href={contact.github} target="_blank" rel="noopener noreferrer">GitHub <ArrowUpRight aria-hidden="true" /><span className="sr-only"> (nueva pestaña)</span></a></footer>;
 }

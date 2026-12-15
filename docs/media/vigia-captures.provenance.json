@@ -1,0 +1,70 @@
+{
+  "date": "2026-12-10",
+  "name": "Vigía",
+  "sourceRepository": "../Monitorizacion-Sistemas-Distribuidos",
+  "application": "Current compiled Angular interface, including user-supplied five-node branding.",
+  "tool": "Playwright CLI with Microsoft Edge",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "screenshots": [
+    "grafo.png",
+    "mapa.png",
+    "catalogo.png",
+    "detalle.png"
+  ],
+  "video": {
+    "file": "demo.webm",
+    "width": 1440,
+    "height": 900,
+    "fps": 30,
+    "durationSeconds": 18.8,
+    "audio": false
+  },
+  "fixture": {
+    "nodes": 12,
+    "groups": 2,
+    "links": 10,
+    "counters": "Zero messages; no throughput measurement is implied.",
+    "coordinates": "Fictional, distributed for legibility; not real infrastructure locations.",
+    "access": "Browser request fixtures. No database or live SFMP process was contacted.",
+    "annotation": "Datos de demostración label added only to the capture page."
+  },
+  "scripts": [
+    "scripts/media/capture-vigia.js",
+    "scripts/media/record-vigia.js"
+  ],
+  "files": [
+    {
+      "file": "catalogo.png",
+      "bytes": 96759,
+      "sha256": "fb4cc877b26e26ec6950a68e0602f44759b768e738f96f79a14c90dc45ffd100"
+    },
+    {
+      "file": "cover.png",
+      "bytes": 1091449,
+      "sha256": "c0ee001e723c6328166e45da8f5a46ea1c0116c249cf77e27863dbabe193a62e"
+    },
+    {
+      "file": "demo.webm",
+      "bytes": 2863935,
+      "sha256": "107fbd94daa09a9d537df6d14b6bc629c080b836385e133a174b0548b9989094"
+    },
+    {
+      "file": "detalle.png",
+      "bytes": 90063,
+      "sha256": "a7bcea7c80522c45f6b1a777084e05a999ffc9ab6d4a1b770252d94cb4950590"
+    },
+    {
+      "file": "grafo.png",
+      "bytes": 83371,
+      "sha256": "9ab3c70e2123ff715f74c44ed66b6d1a96663d98e85fc0345ec4c6103ea1a4e7"
+    },
+    {
+      "file": "mapa.png",
+      "bytes": 253129,
+      "sha256": "179068bb1e0893f35d8f4b6640986afc22148c1f220e85be1fd0dc5f87ed84f0"
+    }
+  ]
+}

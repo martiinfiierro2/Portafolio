@@ -1,0 +1,91 @@
+{
+  "date": "2026-12-10",
+  "proposalName": "Nodograma",
+  "descriptor": "Monitorización distribuida",
+  "status": "Design proposal; project title, routes, repository name and active assets have not been renamed or replaced.",
+  "skills": [
+    "brandkit",
+    "imagegen"
+  ],
+  "generator": "Built-in image_gen.imagegen",
+  "research": {
+    "repository": "../Monitorizacion-Sistemas-Distribuidos",
+    "reviewedFiles": [
+      "README.md",
+      "FICHA_PORTAFOLIO.md",
+      "frontend/starter/src/app/services/monitor.service.ts",
+      "frontend/starter/src/app/services/grafo.service.ts",
+      "frontend/starter/src/app/services/topology.ts",
+      "frontend/starter/src/app/modules/admin/monitor-view.ts",
+      "backend/v2/coordinator/c_coordinator.js"
+    ],
+    "facts": [
+      "Shared topology displayed as graph and map, plus node catalog.",
+      "Main and standby coordinators and balancers, with worker processors.",
+      "Periodic AYA availability checks, supervision, load assignment and standby activation.",
+      "Monitoring publishes complete polling rounds and retains prior data while a new round completes."
+    ],
+    "namingChecks": {
+      "date": "2026-12-10",
+      "queries": [
+        "\"Nodograma\"",
+        "\"Nodovista\"",
+        "\"Tramapulso\""
+      ],
+      "note": "Preliminary web search only; no assertion of exclusive rights or domain availability.",
+      "rejected": [
+        {
+          "name": "Nodara",
+          "reason": "Existing node management platform",
+          "source": "https://nodara.cloud/"
+        },
+        {
+          "name": "Nodario",
+          "reason": "Existing calendar synchronization software",
+          "source": "https://www.nodario.com/"
+        }
+      ]
+    }
+  },
+  "design": {
+    "metaphor": "N monogram built from process routes and terminal nodes; orange node denotes an observed state.",
+    "paletteTargets": {
+      "slate": "#5b6481",
+      "orange": "#f96526"
+    },
+    "note": "Abstract identity mark, not a literal diagram or a count of the runtime roles."
+  },
+  "assets": [
+    {
+      "file": "nodograma-simbolo.png",
+      "width": 1254,
+      "height": 1254,
+      "transparent": true,
+      "format": "PNG raster",
+      "sha256": "245638953abaf00b20878d149b0c794b7e272e8aa6d0e185295bad896ed0c1fc",
+      "request": {
+        "prompt": "Use case: logo-brand.\nAsset type: primary standalone logo symbol for a real academic distributed systems project, new identity named Nodograma.\nProject research: the repository implements an Angular monitoring interface with a shared topology rendered as a graph and a geographic map; a node catalog; a Node.js SFMP system with primary and standby coordinators, primary and standby load balancers, worker processors, periodic AYA availability checks, load assignment, and replacement on failures. The identity should communicate inspecting the relationships and availability of distributed processes, not security, search or analytics sales.\nBrand strategy: precise, calm, distinctly engineered, minimal. Combine TWO ideas only: the initial N of Nodograma and the action of connecting/observing process routes.\nDesign ONE original polished geometric monogram. A clear upright letter N built from bold connected routes and four purposeful terminal junctions, the routes and junctions fused into one coherent compact silhouette rather than a circuit-board illustration. Design the junctions with carefully controlled round geometry; avoid chunky childish dots. One junction is a small warm orange status point integrated into the mark, while all remaining routes are slate blue grey. Make the internal negative space clean, generous and intelligent; optical balance, even structural thickness, restrained corner radii. The N should be legible and the distributed-network meaning discoverable, not overexplained. Readable at 24px, strong in one color, not dependent on shading or small detail. Make it feel like a senior identity designer reduced a topology into a memorable mark. It must not be a generic letter N in a box.\nPalette: slate blue grey #5b6481 and one small warm orange #f96526 accent only. EXACTLY flat solid fills, no texture, no gradients. No lighter variations or halos.\nComposition: square canvas, ONE standalone isolated logo symbol centered with generous clear padding; symbol occupies about 66 percent of the square.\nBackground: truly transparent alpha. No background plate and no visible checkerboard.\nNO TEXT, no wordmark in this image, no slogans, no frame, no magnifying glass, no human eye, no shield, no globe, no gears, no arrows, no infinite loop, no decorative stars, no 3D, no shadows, no mockup, no presentation board, no watermark, no multiple logo alternatives.",
+        "transparent_background": true
+      }
+    },
+    {
+      "file": "nodograma-logo.png",
+      "width": 2172,
+      "height": 724,
+      "transparent": true,
+      "format": "PNG raster",
+      "sha256": "9a66e8ecc661a373cee7b33f7b020e28e9e30777f0cb2a3ec8b4f6dce28a98f5",
+      "request": {
+        "prompt": "Use case: logo-brand.\nAsset type: finished horizontal primary brand logo lockup, transparent PNG.\nInput image 1 is the proposed logo symbol for Nodograma. Use it as the identity reference and preserve its recognizable N geometry and node placement; do not invent a different mark.\nCreate ONE polished horizontal logo lockup for the real project \"Nodograma\": a distributed-process monitoring application with graph and geographic map, node catalog, main/standby coordinators and balancers, workers, availability checks, supervision and assignment links.\nComposition: a clean wide 3:1 canvas. Put the supplied N symbol at left and the exact word \"Nodograma\" at right, aligned through the optical center. Make the wordmark visually dominant and readable, with sufficient breathing room and meticulous spacing. The mark should be about 20 percent of the lockup width, wordmark 65 percent, clean measured gap. Render the name in sophisticated medium-bold slightly wide geometric sans serif lettering, engineering editorial aesthetic, clear open counters, restrained custom cuts, no stencil, no futuristic science-fiction. Uppercase N then lowercase odograma. Keep all letters in slate blue grey. This is a standalone actual logo asset, not a mockup or a moodboard.\nPalette: slate blue grey #5b6481 for the symbol structure and wordmark; orange #f96526 for the single upper-right status node of the symbol. Preserve this distinction and the original geometry. Use flat even solid colors, no apparent lighting or color drift. Transparent alpha background with no background rectangle or checkerboard. Extra clear padding all around.\nText verbatim: \"Nodograma\". No subtitle or additional text in this transparent logo.\nConstraints: one logo, one wordmark, no extra symbols, no borders, no cards, no shadow, no 3D, no gloss, no gradients, no watermark, no bevels, no diagrams behind it. Keep the supplied N meaning clear: four connected process junctions and one orange observation point.",
+        "transparent_background": true,
+        "reference": "nodograma-simbolo.png"
+      }
+    }
+  ],
+  "verification": [
+    "Both generated outputs reviewed visually; horizontal wordmark reads Nodograma.",
+    "PNG dimensions, ARGB format, transparent corner and SHA-256 checked.",
+    "No application source code changed. No build or functional tests needed for isolated design files."
+  ]
+}
+

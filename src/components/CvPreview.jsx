@@ -2,7 +2,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { ArrowUpRight, Download, X } from "lucide-react";
 import { contact } from "../data/contact";
 
-export default function CvPreview() {
+export default function CvPreview({ label="Mi CV" }) {
   const [open, setOpen] = useState(false);
   const dialogRef = useRef(null);
   const launchRef = useRef(null);
@@ -29,8 +29,8 @@ export default function CvPreview() {
 
   return (
     <>
-      <button className="sticker sticker-secondary" type="button" aria-haspopup="dialog" aria-controls={id} onClick={show}>
-        <span className="sticker-label">Mi CV</span>
+      <button className="cv-launch text-link" type="button" aria-haspopup="dialog" aria-controls={id} onClick={show}>
+        {label} <ArrowUpRight aria-hidden="true" />
       </button>
       <dialog className="cv-dialog" id={id} ref={dialogRef} aria-labelledby={titleId} onClose={dismiss}
         onClick={event => {
@@ -39,7 +39,7 @@ export default function CvPreview() {
           if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialogRef.current.close();
         }}>
         <div className="cv-heading">
-          <div><h2 id={titleId}>Mi CV</h2><p>Martín Fierro<span>Desarrollador full-stack</span></p></div>
+          <div><h2 id={titleId}>Currículum</h2><p>Martín Fierro<span>Ingeniero multimedia</span></p></div>
           <button className="cv-close" type="button" aria-label="Cerrar CV" onClick={() => dialogRef.current.close()} autoFocus><X aria-hidden="true" /></button>
         </div>
         {open && (contact.cv ? (

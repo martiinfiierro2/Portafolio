@@ -1,8 +1,16 @@
+/* Entrada única de estilos. Guía: docs/CSS.md. */
 @import './styles/tokens.css';
 @import './styles/base.css';
-@import './styles/portfolio.css';
-@import './styles/projects.css';
-@import './styles/technology.css';
-@import './styles/cv.css';
-@import './styles/project.css';
+@import './styles/layout.css';
+@import './styles/background.css';
+@import './styles/components/header.css';
+@import './styles/components/footer.css';
+@import './styles/components/project-cover.css';
+@import './styles/components/gallery.css';
+@import './styles/components/cv.css';
+@import './styles/pages/home.css';
+@import './styles/pages/projects.css';
+@import './styles/pages/project.css';
+@import './styles/pages/about.css';
+@import './styles/pages/contact.css';
 @import './styles/motion.css';

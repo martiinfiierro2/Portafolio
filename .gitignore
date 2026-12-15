@@ -1,32 +1,32 @@
-# Logs
-logs
+# Dependencies and generated builds
+node_modules/
+dist/
+dist-ssr/
+
+# Logs and local configuration
+logs/
 *.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
-
-node_modules
-dist
-dist-ssr
 *.local
 
-# Editor directories and files
+# Local design, browser evidence and recovery backup
+.local/
+.playwright-cli/
+output/
+.taste-skill/
+.impeccable/
+
+# Editors and operating systems
 .vscode/*
 !.vscode/extensions.json
-.idea
+.idea/
 .DS_Store
 *.suo
 *.ntvs*
 *.njsproj
 *.sln
 *.sw?
-
-# Local design/browser output
-output/
-.playwright-cli/
-.taste-skill/
-.impeccable/mocks/
-.impeccable/questions/
-Microsoft/

@@ -1,47 +1,38 @@
-import { useEffect, useRef, useState } from "react";
-import { useNavigate } from "react-router-dom";
-import ProjectsSection from "../components/sections/ProjectsSection";
-import AboutSection from "../components/sections/AboutSection";
-import ContactSection from "../components/sections/ContactSection";
-import CvPreview from "../components/CvPreview";
+import { ArrowRight } from "lucide-react";
+import SectionLink from "../components/SectionLink";
+import DeskTrace from "../components/DeskTrace";
+import heroDesk from "../assets/illustrations/hero-desk.svg";
+import heroDeskAccents from "../assets/illustrations/hero-desk-accents.svg";
 
-export default function Home({ dark }) {
-  const [peeling, setPeeling] = useState(false);
-  const timer = useRef(null);
-  const navigate = useNavigate();
-  useEffect(() => () => clearTimeout(timer.current), []);
-
-  function explore(event) {
-    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    if (peeling) return;
-    const instant = event.detail === 0 || matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const finish = () => {
-      setPeeling(false);
-      navigate("/#proyectos", { state: { scrollBehavior: instant ? "instant" : "smooth" } });
-    };
-    if (instant) return finish();
-    setPeeling(true);
-    timer.current = setTimeout(finish, 260);
-  }
-
-  return (
-    <>
-      <section className="hero wide" id="inicio" aria-labelledby="hero-title">
-        <div className="hero-copy">
-          <h1 id="hero-title" tabIndex={-1}>Martín Fierro</h1>
-          <p className="hero-role">Desarrollador full-stack</p>
-          <p className="hero-intro">Diseño interfaces y conecto la lógica y los datos que las hacen funcionar.</p>
-          <div className="hero-actions">
-            <a className={`sticker${peeling ? " peeling" : ""}`} href="/#proyectos" onClick={explore}><span className="sticker-label">Mis proyectos</span></a>
-            <CvPreview />
-          </div>
-        </div>
-        <figure className="desk-scene"><img className="desk" src={dark ? "/illustrations/personal-desk-dark.svg" : "/illustrations/personal-desk.svg"} width={995} height={775} fetchPriority="high" alt="Mi escritorio: dos pantallas, torre de ordenador, café, libreta y silla azul" /></figure>
-      </section>
-      <ProjectsSection />
-      <AboutSection />
-      <ContactSection />
-    </>
-  );
+export default function Home() {
+  return <section className="hero" id="inicio" aria-labelledby="hero-title">
+    <div className="hero-introduction">
+      <p className="hero-greeting">Hola, soy</p>
+      <h1 className="hero-name" id="hero-title" tabIndex={-1} aria-label="Martín Fierro">
+        <span className="hero-desk" aria-hidden="true" style={{ "--desk-outline": `url("${heroDesk}")` }}>
+          <DeskTrace />
+          <span className="hero-desk-art">
+            <img className="hero-desk-accents" src={heroDeskAccents} width="828" height="692" alt="" decoding="async" />
+          </span>
+        </span>
+        {
+          ["Martín", "Fierro"].map(word =>
+            <span className="hero-name-word" key={word} aria-hidden="true">
+              {Array.from(word, (letter, index) =>
+                <span className="hero-letter" key={index}>{letter}</span>)
+              }
+            </span>)
+        }
+      </h1>
+      <p className="hero-role"><span>Ingeniero multimedia & Desarrollador full-stack</span></p>
+      <div className="hero-actions">
+        <SectionLink className="hero-link" section="proyectos" aria-label="Ver mis proyectos">
+          <span className="hero-link-label">mis proyectos</span><ArrowRight aria-hidden="true" />
+        </SectionLink>
+        <SectionLink className="hero-link" section="sobre-mi">
+          <span className="hero-link-label">sobre mí</span><ArrowRight aria-hidden="true" />
+        </SectionLink>
+      </div>
+    </div>
+  </section>;
 }

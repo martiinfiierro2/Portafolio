@@ -1,26 +1,73 @@
-import { ArrowUpRight } from "lucide-react";
+import { useLayoutEffect, useRef } from "react";
+import { ArrowRight, X } from "lucide-react";
+import ProjectCover from "./ProjectCover";
 import ProjectLink from "./ProjectLink";
-import TechnologyList from "./TechnologyList";
 
-export default function ProjectCard({ project, headingLevel = "h2" }) {
-  const Heading = headingLevel;
-  const mobile = project.layout === "mobile";
+export default function ProjectCard({ project, active, onExpand, onToggle }) {
+  const panel = useRef(null), body = useRef(null);
+  const titleControl = useRef(null), restoreTitleFocus = useRef(false);
+  const titleId = `project-title-${project.slug}`;
+  const panelId = `project-panel-${project.slug}`;
 
-  return (
-    <article className="project-item">
-      <ProjectLink className="project-card" to={`/proyectos/${project.slug}`} aria-label={`Ver proyecto: ${project.title}`}>
-        <div className={`project-art ${mobile ? "phones" : "graph"}`} style={{ viewTransitionName: `project-${project.slug}` }} aria-hidden="true">
-          {project.views[0].images.map(image => (
-            <img key={image.src} src={image.src} alt="" width={mobile ? 460 : 1440} height={900} loading="lazy" decoding="async" />
-          ))}
+  useLayoutEffect(() => {
+    if (restoreTitleFocus.current) {
+      titleControl.current?.focus({ preventScroll: true });
+      restoreTitleFocus.current = false;
+    }
+    const element = panel.current;
+    const resize = () => { element.style.height = active ? `${body.current.offsetHeight}px` : "0px"; };
+    resize();
+    const observer = new ResizeObserver(resize);
+    observer.observe(body.current);
+    return () => observer.disconnect();
+  }, [active]);
+
+  function toggle(event) {
+    restoreTitleFocus.current = event.currentTarget.matches(".project-card-trigger") && event.detail === 0;
+    onToggle();
+  }
+
+  const title = <><ArrowRight className="project-card-arrow" aria-hidden="true" /><span className="project-card-title">{project.title}</span></>;
+
+  return <article className={`project-item project-card${active ? " is-active" : ""}`} data-project={project.slug}
+    onKeyDown={event => {
+      if (event.key === "Escape" && active) {
+        event.preventDefault();
+        event.stopPropagation();
+        restoreTitleFocus.current = true;
+        onToggle();
+      }
+    }}
+    onPointerMove={event => {
+      // Solo un movimiento real abre la vista; llegar a la página bajo un cursor inmóvil no cuenta.
+      if (event.pointerType === "mouse" && matchMedia("(hover: hover) and (pointer: fine)").matches) onExpand();
+    }}>
+    <div className="project-card-heading">
+      <h2 id={titleId} className="project-card-name">
+        {active
+          ? <ProjectLink ref={titleControl} className="project-card-trigger" to={`/proyectos/${project.slug}`}>{title}</ProjectLink>
+          : <button ref={titleControl} className="project-card-trigger" type="button" aria-expanded="false" aria-controls={panelId} onClick={toggle}>{title}</button>}
+      </h2>
+      <button className="project-card-toggle" type="button" aria-expanded={active} aria-controls={panelId}
+        aria-label={`${active ? "Cerrar" : "Abrir"} vista previa de ${project.title}`} tabIndex={active ? 0 : -1} onClick={toggle}>
+        <span className="project-card-category">{project.category}</span><X className="project-card-close" aria-hidden="true" />
+      </button>
+    </div>
+    <div ref={panel} className="project-card-panel" id={panelId} role="region" aria-labelledby={titleId} aria-hidden={!active} inert={!active}>
+      <div ref={body} className="project-card-body">
+        <div className="project-card-copy">
+          <p className="project-card-lead">{project.lead}</p>
+          <p className="project-card-stack">{project.cardStack.join(" · ")}</p>
+          <ProjectLink className="project-card-link text-link" to={`/proyectos/${project.slug}`} aria-label={`Ver proyecto: ${project.title}`}>
+            Ver proyecto <ArrowRight aria-hidden="true" />
+          </ProjectLink>
         </div>
-        <div className="project-copy">
-          <Heading>{project.title}</Heading>
-          <p className="project-description">{project.summary}</p>
-          <TechnologyList technologies={project.cardStack} compact label="Tecnologías principales" />
-          <span className="project-open">Abrir proyecto <ArrowUpRight aria-hidden="true" /></span>
-        </div>
-      </ProjectLink>
-    </article>
-  );
+        <figure className="project-preview-media">
+          <ProjectLink className="project-card-image-link" to={`/proyectos/${project.slug}`} aria-label={`Abrir proyecto: ${project.title}`}>
+            <ProjectCover project={project} shared={active} />
+          </ProjectLink>
+        </figure>
+      </div>
+    </div>
+  </article>;
 }

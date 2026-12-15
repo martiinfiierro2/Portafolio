@@ -1,0 +1,54 @@
+/*
+ * CONTACTO
+ * Composición y enlaces.
+ * Ancho compartido: --section-width; margen: --case-gutter (tokens.css).
+ */
+
+.contact {
+  width: min(calc(100% - var(--case-gutter)*2),var(--section-width));
+  min-height: calc(100svh - var(--header-offset) - var(--footer-height));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  max-width: var(--section-width);
+  gap: 26px;
+  padding-block: 48px 112px;
+}
+
+.contact h1 {
+  font-size: 48px;
+  text-transform: uppercase;
+}
+
+.contact > p {
+  max-width: 35ch;
+  font-size: 20px;
+}
+
+.contact .contact-link {
+  font-family: var(--font-heading);
+  font-size: clamp(30px,3vw,44px);
+  margin-top: 12px;
+}
+
+.contact-address {
+  font-size: 18px;
+  color: var(--body);
+  margin-top: -20px;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width:760px) {
+  .contact {
+    padding-block: 32px 80px;
+  }
+
+  .contact h1 {
+    font-size: 32px;
+  }
+
+  .contact > p {
+    font-size: 18px;
+  }
+}

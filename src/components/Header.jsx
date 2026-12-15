@@ -1,84 +1,111 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Moon, Sun, X } from "lucide-react";
 import { useLocation } from "react-router-dom";
 import SectionLink from "./SectionLink";
+import GrainBackground from "./GrainBackground";
 import { contact } from "../data/contact";
-
-const sections = [["inicio", "Inicio"], ["proyectos", "Proyectos"], ["sobre-mi", "Sobre mí"], ["contacto", "Contacto"]];
+const sections = [["inicio", "Inicio", "/"], ["proyectos", "Proyectos", "/proyectos"], ["sobre-mi", "Sobre mí", "/sobre-mi"], ["contacto", "Contacto", "/contacto"]];
 
 export default function Header({ dark, onToggleTheme }) {
-  const location = useLocation();
+  const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
-  const [active, setActive] = useState("inicio");
+  const dialog = useRef(null), trigger = useRef(null), navigating = useRef(false);
+  const exitAnimation = useRef(null);
   const headerRef = useRef(null);
-  const menuRef = useRef(null);
-  const isHome = location.pathname === "/";
-  const expanded = open && isHome === open.isHome && location.key === open.key;
-
-  function close() { setOpen(false); }
 
   useEffect(() => {
-    if (!isHome) return;
-    let frame;
-    function update() {
-      frame = null;
-      let current = "inicio";
-      for (const [id] of sections) {
-        if (document.getElementById(id)?.getBoundingClientRect().top <= 180) current = id;
+    const header = headerRef.current;
+    const cover = document.querySelector(".case-cover");
+    if (!cover) return;
+    let observer;
+    const setOverCover = value => header.toggleAttribute("data-over-cover", value);
+    function observeCover() {
+      observer?.disconnect();
+      // El tramo activo lo decide el CSS, sin duplicar sus media queries en JavaScript.
+      if (getComputedStyle(header).getPropertyValue("--header-over-cover").trim() !== "1") {
+        setOverCover(false);
+        return;
       }
-      if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4) current = "contacto";
-      setActive(current);
+      const bounds = header.getBoundingClientRect();
+      const coverBounds = cover.getBoundingClientRect();
+      setOverCover(coverBounds.top <= bounds.top && coverBounds.bottom > bounds.bottom);
+      observer = new IntersectionObserver(([entry]) => {
+        setOverCover(entry.isIntersecting && entry.boundingClientRect.top <= bounds.top);
+      }, { rootMargin: `-${Math.ceil(bounds.bottom)}px 0px 0px 0px` });
+      observer.observe(cover);
     }
-    function schedule() { if (!frame) frame = requestAnimationFrame(update); }
-    update();
-    window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule);
+    observeCover();
+    const resize = new ResizeObserver(observeCover);
+    resize.observe(header);
     return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", schedule);
+      observer?.disconnect();
+      resize.disconnect();
+      setOverCover(false);
     };
-  }, [isHome]);
+  }, [pathname]);
 
   useEffect(() => {
-    if (!expanded) return;
-    function dismiss(event) {
-      if (event.type === "keydown") {
-        if (event.key !== "Escape") return;
-        close();
-        menuRef.current?.focus();
-      } else if (!headerRef.current?.contains(event.target)) close();
-    }
-    const desktop = matchMedia("(min-width: 761px)");
-    const onResize = () => { if (desktop.matches) close(); };
-    document.addEventListener("pointerdown", dismiss);
-    document.addEventListener("keydown", dismiss);
-    desktop.addEventListener("change", onResize);
-    return () => {
-      document.removeEventListener("pointerdown", dismiss);
-      document.removeEventListener("keydown", dismiss);
-      desktop.removeEventListener("change", onResize);
-    };
-  }, [expanded]);
-
-  return (
-    <header className={`header wide${expanded ? " menu-open" : ""}`} data-menu-motion={expanded && open.animate ? "true" : undefined} ref={headerRef}>
-      <button ref={menuRef} className="menu-toggle" type="button" aria-expanded={!!expanded} aria-controls="main-navigation"
-        onClick={event => setOpen(expanded ? false : { key: location.key, isHome, animate: event.detail > 0 })}>
-        {expanded ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}<span>{expanded ? "Cerrar" : "Menú"}</span>
-      </button>
-      <nav id="main-navigation" aria-label="Navegación principal">
-        {sections.map(([id, label]) => (
-          <SectionLink section={id} key={id} onClick={close}
-            aria-current={(isHome ? active === id : location.pathname.startsWith("/proyectos/") && id === "proyectos") ? "location" : undefined}>
+    if (!open) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => { document.body.style.overflow = previous; };
+  }, [open]);
+  function show(event) {
+    exitAnimation.current?.cancel();
+    exitAnimation.current = null;
+    navigating.current = false;
+    dialog.current.dataset.motion = event.detail > 0 ? "pointer" : "keyboard";
+    dialog.current.showModal();
+    setOpen(true);
+  }
+  function close(event) {
+    navigating.current = event?.currentTarget?.tagName === "A";
+    if (event?.detail > 0 && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      exitAnimation.current?.cancel();
+      const animation = dialog.current.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, easing: "cubic-bezier(.23,1,.32,1)" });
+      exitAnimation.current = animation;
+      animation.finished.then(() => {
+        if (exitAnimation.current === animation) { exitAnimation.current = null; dialog.current?.close(); }
+      }).catch(() => {});
+    } else dialog.current?.close();
+  }
+  function dismissed() {
+    exitAnimation.current?.cancel();
+    exitAnimation.current = null;
+    setOpen(false);
+    if (navigating.current) document.querySelector("main h1")?.focus({ preventScroll: true });
+    else trigger.current?.focus({ preventScroll: true });
+  }
+  return <header ref={headerRef} className="header wide">
+    {pathname.startsWith("/proyectos/") && <GrainBackground dark={dark} active={false} />}
+    <SectionLink className="wordmark" section="inicio" aria-label="Martín Fierro, inicio">MF</SectionLink>
+    <div className="header-actions">
+      {pathname === "/" && <span className="availability"><span className="availability-dot" aria-hidden="true" /><span>Disponible para trabajar</span></span>}
+      <button className="theme" type="button" role="switch" aria-checked={dark} aria-label="Modo oscuro" onClick={onToggleTheme}>{dark ? <Sun aria-hidden="true" /> : <Moon aria-hidden="true" />}</button>
+      <button ref={trigger} className="menu-toggle" type="button" aria-label="Abrir menú" aria-haspopup="dialog" aria-expanded={open} aria-controls="main-menu" onClick={show}><svg viewBox="0 0 36 36" aria-hidden="true">{Array.from({ length: 9 }, (_, i) => <circle key={i} cx={9 + (i % 3) * 9} cy={9 + Math.floor(i / 3) * 9} r="2" fill="none" stroke="currentColor" strokeWidth="1.5" />)}</svg></button>
+    </div>
+    <dialog ref={dialog} id="main-menu" className="menu-dialog" aria-labelledby="menu-title" onClose={dismissed}>
+      <GrainBackground dark={dark} active={open} />
+      <div className="menu-heading">
+        <div className="menu-identity"><SectionLink className="wordmark" section="inicio" onClick={close} aria-label="Martín Fierro, inicio">MF</SectionLink><span>Martín Fierro / Ingeniero multimedia</span></div>
+        <h2 className="sr-only" id="menu-title">Menú principal</h2>
+        <button className="menu-close" type="button" aria-label="Cerrar menú" autoFocus onClick={close}><X aria-hidden="true" /></button>
+      </div>
+      <nav aria-label="Navegación principal">
+        {sections.map(([id, label, path]) =>
+          <SectionLink
+            key={id}
+            section={id}
+            onClick={close}
+            aria-current={
+              (path === "/" ? pathname === "/" : pathname.startsWith(path)) ? "page" : undefined}
+            >
+            <ArrowRight className="header-card-arrow" aria-hidden="true" />
             {label}
-          </SectionLink>
-        ))}
-        <a className="nav-external" href={contact.github} target="_blank" rel="noopener noreferrer" onClick={close}>GitHub <ArrowUpRight aria-hidden="true" /><span className="sr-only"> (nueva pestaña)</span></a>
+          </SectionLink>)
+        }
       </nav>
-      <button className="theme" type="button" role="switch" aria-checked={dark} aria-label="Modo oscuro" onClick={onToggleTheme}>
-        <span className="switch" aria-hidden="true" />
-      </button>
-    </header>
-  );
+      <a className="menu-github text-link" href={contact.github} target="_blank" rel="noopener noreferrer">GitHub <ArrowUpRight aria-hidden="true" /><span className="sr-only"> (nueva pestaña)</span></a>
+    </dialog>
+  </header>;
 }

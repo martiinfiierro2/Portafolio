@@ -1,0 +1,40 @@
+/*
+ * ESTRUCTURA DE PÁGINA
+ * Contenedor general, espacio de cabecera y excepciones de cada ruta.
+ * El aspecto de la cabecera y el pie vive en components/.
+ */
+
+.site {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  color: var(--ink);
+  position: relative;
+  isolation: isolate;
+  background: var(--bg);
+}
+
+.site-main {
+  flex: 1;
+  padding-top: var(--header-offset);
+}
+
+.wide {
+  width: min(calc(100% - var(--page-gutter)*2),var(--content-width));
+  margin-inline: auto;
+}
+
+.site-main.is-home,
+.site[data-page='proyectos'] .site-main,
+.site[data-page='project'] .site-main {
+  padding-top: 0;
+}
+
+.site[data-page='proyectos'] {
+  height: 100svh;
+  min-height: 0;
+}
+
+.site[data-page='proyectos'] .site-main {
+  min-height: 0;
+}

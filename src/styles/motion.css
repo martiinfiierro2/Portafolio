@@ -1,6 +1,100 @@
-/* Native progressive enhancement: normal links still work without this API. */
-::view-transition { pointer-events: none; }
-::view-transition-old(root), ::view-transition-new(root) { animation-duration: 160ms; }
-::view-transition-group(project-calendar), ::view-transition-group(project-monitorizacion-sistemas-distribuidos) { animation-duration: 280ms; animation-timing-function: var(--ease-out); }
-::view-transition-old(project-calendar), ::view-transition-new(project-calendar), ::view-transition-old(project-monitorizacion-sistemas-distribuidos), ::view-transition-new(project-monitorizacion-sistemas-distribuidos) { height: 100%; object-fit: contain; }
-@media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
+/*
+ * MOVIMIENTO COMPARTIDO
+ * Keyframes reutilizados y transición entre páginas.
+ * Entradas de página: hooks/usePageEntrance.js, con los valores de tokens.css.
+ * Menú y previsualizaciones conservan sus animaciones locales.
+ */
+
+@keyframes enter-softly {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+::view-transition-group(*) {
+  animation-duration: var(--duration-route);
+  animation-timing-function: var(--ease-in-out);
+}
+
+::view-transition-old(root) {
+  animation: fade 140ms reverse both;
+}
+
+::view-transition-new(root) {
+  animation: fade 200ms 80ms both;
+}
+
+::view-transition-old(project-m4rket),
+::view-transition-new(project-m4rket),
+::view-transition-old(project-monitorizacion-sistemas-distribuidos),
+::view-transition-new(project-monitorizacion-sistemas-distribuidos) {
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Entrada desde el listado: imagen original en una capa temporal, sin ampliar capturas. */
+:root[data-project-transition='shared'] .case > :not(.case-cover) {
+  opacity: 0;
+}
+
+:root[data-project-transition='shared'] .case-cover .project-cover {
+  background: transparent;
+}
+
+:root[data-project-transition='shared'] .work .cover-art,
+:root[data-project-transition='shared'] .case-cover .cover-art {
+  visibility: hidden;
+}
+
+:root[data-project-transition='shared'] .case > :not(.case-cover) {
+  pointer-events: none;
+}
+
+.project-transition-outgoing {
+  position: fixed;
+  z-index: 18;
+  pointer-events: none;
+}
+
+.project-image-flight {
+  position: fixed;
+  inset: 0;
+  z-index: 19;
+  overflow: hidden;
+  pointer-events: none;
+  contain: strict;
+}
+
+.project-image-flight img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  max-width: none;
+  transform-origin: 0 0;
+}
+
+@media (prefers-reduced-motion:reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 1ms;
+    animation-delay: 0ms;
+  }
+}

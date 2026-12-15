@@ -1,0 +1,38 @@
+/*
+ * PORTADA COMPARTIDA
+ * Dibuja el banner de marca. No decide el tamaño del acordeón ni de la ficha.
+ * Variables de contexto: --cover-height, --cover-fit, --cover-position y --cover-field.
+ * Sus valores concretos se eligen en pages/projects.css y pages/project.css.
+ */
+
+.project-cover {
+  position: relative;
+  height: var(--cover-height,50vh);
+  width: 100%;
+  overflow: hidden;
+  contain: paint;
+}
+
+.project-cover .cover-art {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: var(--cover-fit,cover);
+  object-position: var(--cover-position,50% 50%);
+}
+
+.cover-market {
+  --cover-field: var(--market-field);
+  --cover-fit: contain;
+  background: var(--cover-field);
+}
+
+.cover-monitor {
+  --cover-field: var(--monitor-field);
+  --cover-fit: contain;
+  background: var(--cover-field);
+  color: #edf9ff;
+}
+
