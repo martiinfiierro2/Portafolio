@@ -10,6 +10,7 @@ Los contenidos se editan en `src/data/projects.js`. El índice invierte el orden
 | `year` | Año confirmado; `null` muestra «—» |
 | `type`, `lead`, `role` | Contexto académico, propósito y participación |
 | `cardStack`, `sourceHref` | Tecnologías resumidas y código |
+| `liveHref` | Opcional: enlace «Probar la app» de la fila Demo (m4rket abre su cuenta demo) |
 | `views` | Grupos con `label` e `images` |
 | `surfaces` | Partes opcionales: `id`, `label`, `viewLabels`, `stack` |
 | `caseStudy.context` | Contexto técnico |

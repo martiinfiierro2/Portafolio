@@ -36,6 +36,7 @@ export default function ProjectDetail({ project }) {
           <div><dt>Tecnologías</dt><dd>{project.cardStack.join(" · ")}</dd></div>
           <div><dt>Año</dt><dd>{project.year ?? <span aria-label="Año pendiente de confirmar">—</span>}</dd></div>
           <div><dt>Código</dt><dd><a className="text-link" href={project.sourceHref} target="_blank" rel="noopener noreferrer">Ver repositorio <ArrowUpRight aria-hidden="true" /><span className="sr-only"> (nueva pestaña)</span></a></dd></div>
+          {project.liveHref && <div><dt>Demo</dt><dd><a className="text-link" href={project.liveHref} target="_blank" rel="noopener noreferrer">Probar la app <ArrowUpRight aria-hidden="true" /><span className="sr-only"> (nueva pestaña, sin registro)</span></a></dd></div>}
         </dl>
       <div className="case-description"><p>{project.lead}</p><p className="case-authorship">{project.type}</p></div>
     </div>

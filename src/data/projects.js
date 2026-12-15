@@ -156,7 +156,7 @@ export const projects = [
     "slug": "m4rket",
     "title": "m4rket",
     "category": "Desarrollo full-stack · 3D",
-    "year": null,
+    "year": 2024,
     "type": "Proyecto académico en equipo · 4AM",
     "lead": "Una app para localizar productos en un supermercado 3D y preparar la compra, conectada a un panel de empresa.",
     "role": "Desarrollo full-stack en equipo: app, panel web, API, datos y motor gráfico. Recuperación posterior del entorno local y revisión de la interfaz, el renderizado y los flujos existentes.",
@@ -165,7 +165,8 @@ export const projects = [
       "Node.js",
       "SQL"
     ],
-    "sourceHref": "https://github.com/martiinfiierro2/m4rket/tree/local",
+    "sourceHref": "https://github.com/martiinfiierro2/m4rket",
+    "liveHref": "https://m4rket.vercel.app/demo",
     "views": [
       {
         "label": "Acceso",
