@@ -4,7 +4,7 @@ export const projects = [
     "slug": "monitorizacion-sistemas-distribuidos",
     "title": "Vigía",
     "category": "Visualización de datos",
-    "year": null,
+    "year": 2025,
     "type": "Trabajo de Fin de Grado",
     "lead": "Una interfaz para conocer el estado de los procesos y ver cómo se relacionan en un sistema distribuido.",
     "role": "Desarrollo de la interfaz de monitorización e integración con los servicios y el catálogo de nodos.",
