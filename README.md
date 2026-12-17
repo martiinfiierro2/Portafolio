@@ -35,7 +35,6 @@ Guía de estilos: **[docs/CSS.md](./docs/CSS.md)**. Incluye variables, ejemplos,
 | Logo de la pestaña (favicon) | `public/favicon.svg`: colores en su bloque `<style>`; «MF» son trazos de Unbounded 700, no texto |
 | Dibujado del escritorio y aparición del texto | `--hero-draw-*` y `--hero-write-*` en `src/styles/pages/home.css` |
 | Pantalla de carga (escritorio que se monta, contador y duración) | `--hero-intro-*` en `src/styles/pages/home.css`; texto del contador en `src/pages/Home.jsx`; lógica en `buildDesk` de `src/hooks/usePageEntrance.js` |
-| Escritorio en móvil, bajo los enlaces | `--hero-desk-width-mobile`, `--hero-desk-gap-mobile`, `--hero-desk-bottom-mobile` en `src/styles/pages/home.css` |
 | Caída de proyectos y llegada posterior del título | `--projects-drop-*` y `--projects-title-duration` en `src/styles/pages/projects.css` |
 | Entradas comunes de ficha, Sobre mí y Contacto | `--duration-enter`, `--stagger-enter`, `--distance-enter` en `src/styles/tokens.css`; lógica en `src/hooks/usePageEntrance.js` |
 | Portada detrás de la cabecera y variante compacta | Media queries de `src/styles/pages/project.css` y `src/styles/components/header.css` |
@@ -101,9 +100,13 @@ Tipografía Unbounded y DM Sans, con los retoques del propietario conservados. T
 
 La cabecera móvil de las fichas también utiliza el mismo fondo granulado, en ambos temas. Reutiliza `GrainBackground` en modo estático y recorta su superficie a los primeros 88 px de pantalla: conserva la continuidad del degradado y protege los controles al desplazar imágenes, sin añadir otra animación ni nuevos listeners. Sus colores y ruido siguen dependiendo de `src/data/background.js`.
 
-## Pantalla de carga, escritorio en móvil y CV sin teléfono · 17/12/2026
+## Escritorio sombreado en iPhone · 17/12/2026
 
-En la primera visita de la sesión a Inicio, el escritorio se monta de abajo arriba con el contador «Montando el escritorio · %» (boceto C). Dura 2,6 s más una pausa de 0,45 s; después entran cabecera, pie y texto. Un clic o una tecla la saltan; con movimiento reducido no aparece. Las duraciones están en `--hero-intro-*` (`home.css`); `0ms` en el montaje la desactiva. En móvil el escritorio deja de estar detrás del texto, donde parecía una sombra: va en su propio hueco bajo los enlaces, a 340 px y con más intensidad. `public/cv/CV-Martin-Fierro.pdf` pierde el teléfono; el resto del PDF y sus enlaces se conservan. Archivos: `home.css`, `Home.jsx`, `usePageEntrance.js`, el CV y esta documentación. Verificado con lint, compilación, auditoría, CSP estricta y capturas en escritorio y móvil, en ambos temas, además del salto y la recarga en la misma sesión.
+Safari no admite `mask-mode: luminance` y pintaba el escritorio relleno, como una silueta. `hero-desk.svg` lleva ahora su máscara de luminancia dentro (`<mask id="desk-lineas">`) y entrega un alfa: líneas opacas, resto transparente. `home.css` usa `mask-mode: alpha`, que entienden todos los navegadores. Se deshace la recolocación del escritorio en móvil: vuelve detrás del texto, como antes. Archivos: `src/assets/illustrations/hero-desk.svg`, `src/styles/pages/home.css` y esta documentación. Verificado en Chromium (mismo aspecto que antes, escritorio y móvil, ambos temas), lint, compilación, auditoría y CSP estricta; falta confirmarlo en un iPhone real.
+
+## Pantalla de carga y CV sin teléfono · 17/12/2026
+
+En la primera visita de la sesión a Inicio, el escritorio se monta de abajo arriba con el contador «Montando el escritorio · %» (boceto C). Dura 2,6 s más una pausa de 0,45 s; después entran cabecera, pie y texto. Un clic o una tecla la saltan; con movimiento reducido no aparece. Las duraciones están en `--hero-intro-*` (`home.css`); `0ms` en el montaje la desactiva. `public/cv/CV-Martin-Fierro.pdf` pierde el teléfono; el resto del PDF y sus enlaces se conservan. Archivos: `home.css`, `Home.jsx`, `usePageEntrance.js`, el CV y esta documentación. Verificado con lint, compilación, auditoría, CSP estricta y capturas en escritorio y móvil, en ambos temas, además del salto y la recarga en la misma sesión.
 
 ## Publicación y seguridad reforzada · 17/12/2026
 
@@ -193,7 +196,7 @@ Se comprueban 66 estados: once tamaños, ambos temas, columnas cerradas y cada p
 
 ## Escritorio centrado y acordeón en reposo · 09/12/2026
 
-El escritorio queda anclado al centro del nombre, también cuando este ocupa dos líneas. Se corrige el margen vacío de la ilustración con un encuadre común en ambas capas. `hero-desk.svg` conserva los contornos y la ocultación de las caras del original; una máscara de luminancia los tiñe con `var(--ink)`, azul gris en claro y blanco suave en oscuro. `hero-desk-accents.svg` conserva las animaciones originales de escritura, pulsación de teclas, ventiladores y luces de la torre, recoloreadas con el naranja `#f96526`. Ambas capas tienen poca intensidad. No hay un motor 3D nuevo ni actualizaciones de React por frame. Movimiento reducido detiene las animaciones y deja visibles los detalles estáticos.
+El escritorio queda anclado al centro del nombre, también cuando este ocupa dos líneas. Se corrige el margen vacío de la ilustración con un encuadre común en ambas capas. `hero-desk.svg` conserva los contornos y la ocultación de las caras del original; una máscara (alfa desde 17/12/2026) los tiñe con `var(--ink)`, azul gris en claro y blanco suave en oscuro. `hero-desk-accents.svg` conserva las animaciones originales de escritura, pulsación de teclas, ventiladores y luces de la torre, recoloreadas con el naranja `#f96526`. Ambas capas tienen poca intensidad. No hay un motor 3D nuevo ni actualizaciones de React por frame. Movimiento reducido detiene las animaciones y deja visibles los detalles estáticos.
 
 La posición, tamaño y opacidad de las capas se ajustan en `.hero-desk`, `.hero-desk-art::before` y `.hero-desk-accents`, dentro de `src/styles/pages/home.css`. Los originales de `archive/desk/`, las fuentes, los tokens, la configuración del grano y la cabecera permanecen intactos.
 
