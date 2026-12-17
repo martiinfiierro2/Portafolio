@@ -7,7 +7,8 @@
 @import './styles/components/footer.css';
 @import './styles/components/project-cover.css';
 @import './styles/components/gallery.css';
-@import './styles/components/cv.css';
+@import './styles/components/arrow-link.css';
+@import './styles/components/stack-card.css';
 @import './styles/pages/home.css';
 @import './styles/pages/projects.css';
 @import './styles/pages/project.css';

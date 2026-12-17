@@ -17,7 +17,7 @@ npm ci
 npm run dev -- --port 5174 --strictPort
 ```
 
-Abrir http://localhost:5174/. El portfolio utiliza archivos estáticos: no necesita arrancar las aplicaciones mostradas, sus API ni sus bases de datos. En el alojamiento, todas las rutas deben resolver a `index.html`.
+Abrir http://localhost:5174/. El portfolio utiliza archivos estáticos: no necesita arrancar las aplicaciones mostradas, sus API ni sus bases de datos. Se publica en Vercel: `vercel.json` lleva todas las rutas a `index.html`, añade las cabeceras de seguridad (CSP sin scripts en línea ni de otros dominios) y solo despliega automáticamente la rama `main`.
 
 ## Dónde retocar
 
@@ -41,13 +41,20 @@ Guía de estilos: **[docs/CSS.md](./docs/CSS.md)**. Incluye variables, ejemplos,
 | Filas desplegables, hover/toque y vista previa | `src/components/sections/ProjectsSection.jsx`, `src/components/ProjectCard.jsx`, `src/styles/pages/projects.css` |
 | Velocidad de la imagen al entrar y del texto posterior | `--duration-route` y `--project-text-*` en `src/styles/tokens.css`; coordinación en `src/lib/projectTransition.js` |
 | Textos, tecnologías, capturas y vídeos | `src/data/projects.js` |
-| Logos y color de marca de las tecnologías | `src/data/technologies.js`; SVG y licencia en `src/assets/tech/`; tamaño y color de los logos sin marca en `--case-stack-*` de `src/styles/pages/project.css` |
+| Logos y color de marca de las tecnologías (fichas y Sobre mí) | `src/data/technologies.js`; SVG y licencia en `src/assets/tech/`; tamaño y color de los logos sin marca en `--case-stack-*` de `src/styles/pages/project.css` y `--stack-chip-*` de `src/styles/components/stack-card.css` |
 | Año, enlace al código y enlace «Probar la app» | `year`, `sourceHref` y `liveHref` en `src/data/projects.js` |
 | Distribución de las fichas | `src/pages/ProjectDetail.jsx`, `src/styles/pages/project.css` |
 | Galería y ampliación | `src/components/ProjectEvidence.jsx`; tamaños en `--gallery-*` de `src/styles/components/gallery.css` |
 | Esquema de arquitectura | Datos en `caseStudy.system` de `src/data/projects.js`; dibujo en `src/components/ProjectSystem.jsx`; medidas en `--system-*` de `src/styles/pages/project.css` |
-| Sobre mí y Contacto | `src/components/sections/` |
-| GitHub y PDF opcional del CV | `src/data/contact.js` |
+| Sobre mí: presentación y herramientas de la tarjeta (frontend, backend, IA) | `src/data/about.js` |
+| Tarjeta de herramientas de Sobre mí (píldoras con logo a color) | `src/components/StackCard.jsx`; estilos en `src/styles/components/stack-card.css`; reparto de columnas en `--about-*` de `src/styles/pages/about.css` |
+| Estilo de los enlaces con flecha (Hero, «ver currículum» y Contacto) | `src/styles/components/arrow-link.css` |
+| Sobre mí y Contacto (estructura) | `src/components/sections/` |
+| Correo, LinkedIn, GitHub y ruta del CV | `contact` en `src/data/contact.js` |
+| Contacto: título, párrafo breve, columnas (Mail, Redes sociales) y sus enlaces | `contactPage` en `src/data/contact.js` |
+| PDF del CV | `public/cv/CV-Martin-Fierro.pdf` (sustituir el archivo con el mismo nombre) |
+| Tema guardado al cargar (evita el parpadeo) | `public/tema.js`; va fuera de `index.html` porque la CSP bloquea los scripts en línea |
+| Publicación en Vercel: rutas, cabeceras de seguridad, caché y ramas que despliegan | `vercel.json` |
 
 Los CSS se importan únicamente desde `src/index.css`. `tokens.css` contiene los valores generales; `layout.css`, la estructura de pantalla; `components/`, los elementos compartidos; y `pages/`, una hoja por página con sus reglas de móvil. `background.css` solo dispone las capas decorativas; sus ajustes están en `src/data/background.js`. `motion.css` reúne la transición entre páginas y los keyframes compartidos.
 
@@ -56,20 +63,22 @@ Los CSS se importan únicamente desde `src/index.css`. `tokens.css` contiene los
 ```text
 src/
   pages/                 Inicio y ficha de proyecto
-  components/            Navegación, galerías, vídeo, esquema y CV
+  components/            Navegación, galerías, vídeo, esquema y tarjeta de Sobre mí
     sections/            Proyectos, Sobre mí y Contacto
-  data/                  Proyectos, tecnologías, contacto y configuración del fondo
+  data/                  Proyectos, tecnologías, Sobre mí, contacto y configuración del fondo
   hooks/                 Entrada de página y control de su accesibilidad
   lib/                   Transición compartida de imagen y entrada posterior del texto
   styles/                Tokens, base, estructura, fondo y movimiento compartido
-    components/          Cabecera, pie, portadas, galería y currículum
+    components/          Cabecera, pie, portadas, galería, enlaces con flecha y tarjeta de Sobre mí
     pages/               Inicio, Proyectos, ficha, Sobre mí y Contacto
   assets/fonts/          Dos fuentes locales y sus licencias
   assets/illustrations/  Contornos y acentos del escritorio, con licencia
   assets/tech/           Logos de las tecnologías de las fichas, con licencia
 public/
   favicon.svg            «MF» en Unbounded convertido en trazos; cambia con el tema del navegador
+  tema.js                Aplica el tema guardado antes de pintar la página
   projects/              Imágenes y vídeos utilizados
+  cv/                    PDF del currículum
 docs/
   PROJECTS.md            Cómo editar los datos y medios
   CSS.md                 Dónde retocar estilos y cómo funcionan sus variables
@@ -79,6 +88,7 @@ scripts/
   audit-source.mjs       Imports, fuentes y recursos públicos
   qa/                    Recorridos de navegador reutilizables
 archive/desk/            Originales del escritorio y su generador
+vercel.json              Publicación: rutas, seguridad, caché y ramas
 ```
 
 `DESIGN.md` describe el aspecto vigente y `PRODUCT.md` el contenido y alcance. Las páginas mantienen rutas independientes: `/`, `/proyectos`, `/proyectos/:slug`, `/sobre-mi` y `/contacto`.
@@ -88,6 +98,14 @@ archive/desk/            Originales del escritorio y su generador
 Tipografía Unbounded y DM Sans, con los retoques del propietario conservados. Todas las páginas y el menú comparten el fondo degradado y granulado del HTML aportado, con luz y estela ámbar al mover el ratón. Inicio incorpora el escritorio isométrico centrado detrás del nombre: contornos del color de la tipografía y acentos animados naranjas. El resto de páginas mantiene el fondo despejado. El hero conserva el nombre con hover de letras, sin MF decorativas detrás. Proyectos utiliza filas a todo el ancho, separadas por líneas, sin numeración ni selección inicial. Hover con movimiento real del ratón despliega una fila; en móvil se abre al tocar. Se mantienen modo oscuro persistido, teclado, movimiento reducido, pestañas de m4rket, galería ampliable y vídeo bajo petición.
 
 La cabecera móvil de las fichas también utiliza el mismo fondo granulado, en ambos temas. Reutiliza `GrainBackground` en modo estático y recorta su superficie a los primeros 88 px de pantalla: conserva la continuidad del degradado y protege los controles al desplazar imágenes, sin añadir otra animación ni nuevos listeners. Sus colores y ruido siguen dependiendo de `src/data/background.js`.
+
+## Sobre mí, Contacto y CV · 17/12/2026
+
+Sobre mí deja de mostrar proyectos, «Representación», «Ver proyectos», «GitHub», formación y experiencia (estas dos quedan solo en el CV). A la izquierda, un párrafo de presentación y «ver currículum», con el mismo enlace con flecha que el Hero (sus reglas pasan de `home.css` a `components/arrow-link.css`); abre el PDF de `public/cv/` en la misma pestaña con el visor del navegador, y «atrás» vuelve a Sobre mí. A la derecha, una tarjeta siempre visible (sin hover) con las herramientas en píldoras con su logo a color, en tres grupos: frontend, backend e IA (Codex y Claude). Su altura acompaña a la columna de texto; las columnas pasan a `1fr 1fr` (`--about-columns`, `--about-gap`). El catálogo `technologies.js` suma React, JavaScript, HTML, CSS, Java (logo de OpenJDK), PHP, MongoDB, SQL (pictograma «table-2» de Lucide), Codex (logo de OpenAI) y Claude, todos de Simple Icons 16.41.0. Se eliminan `AboutCard.jsx`, `about-card.css` y la foto, el aviso y el panel de código de `about.js`. Se eliminan el diálogo `CvPreview.jsx` y `cv.css`. Contacto pasa a ser minimalista y sin teléfono: «CONTACTO» al mismo tamaño que Sobre mí, un párrafo breve y, tras una línea fina, dos columnas con su rótulo (Mail; Redes sociales, con LinkedIn). Sus enlaces usan el mismo enlace con flecha que el Hero y «ver currículum» (subrayado que crece al pasar el ratón). Verificado: lint, auditoría y build; tarjeta y texto de altura pareja en escritorio (330 y 345 px); sin scroll horizontal en móvil; capturas en escritorio (1440) y móvil (390), claro y oscuro; enlace del CV con el PDF bajo las cabeceras de `vercel.json`, sin errores en consola.
+
+## Preparado para Vercel · 17/12/2026
+
+`vercel.json` nuevo: todas las rutas sirven `index.html`, cabeceras de seguridad (CSP sin scripts en línea ni externos, `nosniff`, solo la propia web puede incrustar sus páginas), caché larga en `/assets/` y solo `main` despliega. El script que aplica el tema antes de pintar pasa de `index.html` a `public/tema.js`, y `scripts/audit-source.mjs` cuenta también los `.js` enlazados desde `index.html`. Verificado: lint, auditoría y build en verde; la web compilada, servida con esas cabeceras en Edge, carga Inicio, ficha de m4rket (entrando directo por su dirección), Sobre mí y Contacto sin errores en consola, con tema claro y oscuro.
 
 ## Listado desplegable de proyectos · 10/12/2026
 
@@ -206,8 +224,6 @@ Configuración: [src/data/background.js](./src/data/background.js). Los comentar
 Solo se incorpora el fondo del HTML: no se añaden sus cursores, controles, fuentes ni servicios. Las capas son decorativas y no bloquean enlaces, scroll o diálogos. En táctil y con movimiento reducido permanece el grano estático; el dibujo deja de repintarse cuando el ratón queda quieto y se limpia al desmontar.
 
 Antes de aquel bloque se guardó una copia en `.local/before-grain-20261209-144935.zip`. En esa entrega se verificó que `Home.jsx`, `hero.css` y `tokens.css` coincidían con el respaldo; la disposición central se actualiza después, en el bloque documentado arriba.
-
-Para habilitar el CV, añadir `public/cv.pdf` y configurar `cv: "/cv.pdf"` en `src/data/contact.js`. Mientras sea `null`, el acceso queda oculto. El visor sigue siendo una función disponible, no código abandonado.
 
 ## Limpieza · 09/12/2026
 

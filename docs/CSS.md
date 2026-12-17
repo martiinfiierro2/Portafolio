@@ -18,8 +18,10 @@ La entrada es [src/index.css](../src/index.css): importa las hojas en orden. No 
 | Ficha de proyecto, pestañas, arquitectura y vídeo | [project.css](../src/styles/pages/project.css) |
 | Aspecto compartido de las portadas | [project-cover.css](../src/styles/components/project-cover.css) |
 | Capturas y diálogo de ampliación | [gallery.css](../src/styles/components/gallery.css) |
-| Sobre mí / Contacto | [about.css](../src/styles/pages/about.css) / [contact.css](../src/styles/pages/contact.css) |
-| Diálogo del currículum | [cv.css](../src/styles/components/cv.css) |
+| Sobre mí: columnas, presentación y enlace al CV | [about.css](../src/styles/pages/about.css): `--about-columns` 1fr 1fr (texto y tarjeta) y `--about-gap` 7% (hueco entre ambos) |
+| Tarjeta de Sobre mí: herramientas en píldoras con logo | [stack-card.css](../src/styles/components/stack-card.css): `--stack-card-max-width` 440px, `--stack-card-padding` 22px / `-mobile` 20px, `--stack-card-radius` 16px, `--stack-card-bg` y `--stack-card-border` (fondo y borde translúcidos), `--stack-card-group-gap` 20px (entre grupos), `--stack-card-label-size` 13px, `--stack-card-label-tracking` .05em y `--stack-card-label-gap` 10px (rótulos FRONTEND, BACKEND, IA), `--stack-chip-size` 13px / `-mobile` 14px, `--stack-chip-padding` 5px 10px 5px 8px, `--stack-chip-gap` 6px, `--stack-chip-bg`, `--stack-chip-border`, `--stack-chip-icon-size` 15px y `--stack-chip-icon-color` (logos sin color de marca). Con el párrafo actual, Frontend y Backend caben en dos filas y la tarjeta mide como la columna de texto; si el párrafo cambia, ajusta el relleno y los huecos |
+| Contacto: título, párrafo y columnas de enlaces | [contact.css](../src/styles/pages/contact.css): `--contact-title-size` 48px / `-tablet` 40px / `-mobile` 32px (igual que Sobre mí), `--contact-intro-size` 20px / `-mobile` 18px y `--contact-intro-width` 44ch (párrafo), `--contact-rule` (línea sobre las columnas), `--contact-groups-top` 64px / `-mobile` 44px y `--contact-groups-padding` 28px (distancia del párrafo a la línea y de la línea a las columnas), `--contact-groups-gap` 96px / `-mobile` 28px (separación entre columnas), `--contact-label-size` 16px, `--contact-label-tracking` .06em y `--contact-label-gap` 6px (rótulos MAIL y REDES SOCIALES), `--contact-link-size` 22px / `-mobile` 19px, `--contact-link-weight` 500 y `--contact-link-icon-size` 20px (enlaces; su animación viene de `arrow-link.css`) |
+| Enlaces con flecha del Hero, «ver currículum» y Contacto | [arrow-link.css](../src/styles/components/arrow-link.css): `--arrow-link-size` 18px, `--arrow-link-weight` 600, `--arrow-link-icon-size` 18px, `--arrow-link-underline-duration` 250ms. El Hero fija tamaño y grosor en `.hero-link` (`home.css`) y Contacto en `.contact-link` (`contact.css`) |
 | Reset, títulos genéricos, enlaces y accesibilidad | [base.css](../src/styles/base.css) |
 | Transición entre páginas y keyframes compartidos | [motion.css](../src/styles/motion.css) |
 | Dibujo del inicio y revelado del texto | `--hero-draw-*`, `--hero-write-*` en [home.css](../src/styles/pages/home.css) |
@@ -174,7 +176,7 @@ En el bloque `AJUSTES` de `.case` (`pages/project.css`). Los grupos de `caseStud
 | `--case-stack-icon-space` | `10px` | Espacio entre el logo y el nombre |
 | `--case-stack-icon-color` | `var(--muted)` | Color de los logos sin color de marca (`color: null`); cambia con el tema |
 
-Los logos y su color de marca están en `src/data/technologies.js` (SVG y licencia en `src/assets/tech/`). Se pintan como máscara (`.tech-icon`) con su color de marca fijo; con `color: null` toman `--case-stack-icon-color`. WebGL2, GLSL y MySQL usan pictogramas de Lucide porque sus logos oficiales son letras ilegibles a 16 px. Una tecnología sin entrada en ese archivo se muestra sin logo, con el hueco reservado.
+Los logos y su color de marca están en `src/data/technologies.js` (SVG y licencia en `src/assets/tech/`). Se pintan como máscara (`.tech-icon`) con su color de marca fijo; con `color: null` toman `--case-stack-icon-color` (en la tarjeta de Sobre mí, `--stack-chip-icon-color`). WebGL2, GLSL y MySQL usan pictogramas de Lucide porque sus logos oficiales son letras ilegibles a 16 px, y SQL, que no tiene logo, el de una tabla. Una tecnología sin entrada en ese archivo se muestra sin logo, con el hueco reservado.
 
 ## Sección de vídeo de las fichas
 

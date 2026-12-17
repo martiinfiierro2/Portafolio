@@ -26,11 +26,11 @@ export default function Home() {
       </h1>
       <p className="hero-role"><span>Ingeniero multimedia & Desarrollador full-stack</span></p>
       <div className="hero-actions">
-        <SectionLink className="hero-link" section="proyectos" aria-label="Ver mis proyectos">
-          <span className="hero-link-label">mis proyectos</span><ArrowRight aria-hidden="true" />
+        <SectionLink className="arrow-link hero-link" section="proyectos" aria-label="Ver mis proyectos">
+          <span className="arrow-link-label hero-link-label">mis proyectos</span><ArrowRight aria-hidden="true" />
         </SectionLink>
-        <SectionLink className="hero-link" section="sobre-mi">
-          <span className="hero-link-label">sobre mí</span><ArrowRight aria-hidden="true" />
+        <SectionLink className="arrow-link hero-link" section="sobre-mi">
+          <span className="arrow-link-label hero-link-label">sobre mí</span><ArrowRight aria-hidden="true" />
         </SectionLink>
       </div>
     </div>

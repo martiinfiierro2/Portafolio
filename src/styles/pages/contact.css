@@ -1,54 +1,118 @@
 /*
  * CONTACTO
- * Composición y enlaces.
- * Ancho compartido: --section-width; margen: --case-gutter (tokens.css).
+ * Título (mismo tamaño que Sobre mí), párrafo breve y, tras una línea fina, columnas de enlaces (Mail, Redes sociales).
+ * Los enlaces usan components/arrow-link.css (flecha y subrayado que crece, como en el Hero).
+ * Textos en src/data/contact.js. Parámetros al principio de .contact. Los valores -mobile se usan hasta 760 px.
  */
 
 .contact {
-  width: min(calc(100% - var(--case-gutter)*2),var(--section-width));
-  min-height: calc(100svh - var(--header-offset) - var(--footer-height));
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: flex-start;
+  /* AJUSTES: cambia estos valores antes de modificar las reglas de debajo. */
+  /* Título: igual que Sobre mí (about.css). */
+  --contact-title-size: 48px;
+  --contact-title-size-tablet: 40px;
+  --contact-title-size-mobile: 32px;
+  /* Párrafo breve. */
+  --contact-intro-size: 20px;
+  --contact-intro-size-mobile: 18px;
+  --contact-intro-width: 44ch;
+  /* Línea y columnas. */
+  --contact-rule: color-mix(in srgb, var(--line) 55%, transparent);
+  --contact-groups-top: 64px;
+  --contact-groups-top-mobile: 44px;
+  --contact-groups-padding: 28px;
+  --contact-groups-gap: 96px;
+  --contact-groups-gap-mobile: 28px;
+  /* Rótulos MAIL y REDES SOCIALES. */
+  --contact-label-size: 16px;
+  --contact-label-tracking: .06em;
+  --contact-label-gap: 6px;
+  /* Enlaces: tamaño del texto y de la flecha. */
+  --contact-link-size: 22px;
+  --contact-link-size-mobile: 19px;
+  --contact-link-weight: 500;
+  --contact-link-icon-size: 20px;
+
+  width: min(calc(100% - var(--case-gutter)*2), var(--section-width));
   max-width: var(--section-width);
-  gap: 26px;
-  padding-block: 48px 112px;
+  padding-block: 40px 96px;
 }
 
 .contact h1 {
-  font-size: 48px;
+  font-size: var(--contact-title-size);
   text-transform: uppercase;
 }
 
-.contact > p {
-  max-width: 35ch;
-  font-size: 20px;
+.contact-intro {
+  max-width: var(--contact-intro-width);
+  margin-top: 32px;
+  font-size: var(--contact-intro-size);
+  line-height: 1.55;
 }
 
-.contact .contact-link {
-  font-family: var(--font-heading);
-  font-size: clamp(30px,3vw,44px);
-  margin-top: 12px;
+.contact-groups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--contact-groups-gap);
+  margin-top: var(--contact-groups-top);
+  padding-top: var(--contact-groups-padding);
+  border-top: 1px solid var(--contact-rule);
 }
 
-.contact-address {
-  font-size: 18px;
-  color: var(--body);
-  margin-top: -20px;
+.contact-group {
+  display: grid;
+  gap: var(--contact-label-gap);
+}
+
+.contact-group h2 {
+  font-size: var(--contact-label-size);
+  font-weight: 600;
+  letter-spacing: var(--contact-label-tracking);
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.contact-group ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contact-link {
+  --arrow-link-size: var(--contact-link-size);
+  --arrow-link-weight: var(--contact-link-weight);
+  --arrow-link-icon-size: var(--contact-link-icon-size);
+}
+
+.contact-link .arrow-link-label {
   overflow-wrap: anywhere;
+}
+
+@media (max-width:1100px) and (min-width:761px) {
+  .contact h1 {
+    font-size: var(--contact-title-size-tablet);
+  }
 }
 
 @media (max-width:760px) {
   .contact {
-    padding-block: 32px 80px;
+    padding-block: 32px 64px;
   }
 
   .contact h1 {
-    font-size: 32px;
+    font-size: var(--contact-title-size-mobile);
   }
 
-  .contact > p {
-    font-size: 18px;
+  .contact-intro {
+    font-size: var(--contact-intro-size-mobile);
+  }
+
+  .contact-groups {
+    flex-direction: column;
+    gap: var(--contact-groups-gap-mobile);
+    margin-top: var(--contact-groups-top-mobile);
+  }
+
+  .contact-link {
+    --arrow-link-size: var(--contact-link-size-mobile);
   }
 }

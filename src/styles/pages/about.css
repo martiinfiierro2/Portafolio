@@ -1,13 +1,19 @@
 /*
  * SOBRE MÍ
- * Presentación, enlaces y resumen del currículum.
- * Ancho compartido: --section-width; margen: --case-gutter (tokens.css).
+ * Columna izquierda: título, presentación y enlace al CV. Derecha: tarjeta de herramientas (components/stack-card.css).
+ * Textos en src/data/about.js. Parámetros al principio de .about. Ancho compartido: --section-width; margen: --case-gutter (tokens.css).
  */
 
 .about {
+  /* AJUSTES: cambia estos valores antes de modificar las reglas de debajo. */
+  /* Reparto entre el texto y la tarjeta de herramientas, y hueco entre ambos. */
+  --about-columns: 1fr 1fr;
+  --about-gap: 7%;
+
   display: grid;
-  grid-template-columns: 1.15fr 1fr;
-  gap: 12%;
+  grid-template-columns: var(--about-columns);
+  align-items: start;
+  gap: var(--about-gap);
   max-width: var(--section-width);
   padding-block: 40px 96px;
   width: min(calc(100% - var(--case-gutter)*2),var(--section-width));
@@ -25,53 +31,11 @@
   max-width: 44ch;
 }
 
-.about-heading > p + p {
-  margin-top: 24px;
-  font-size: 18px;
-  color: var(--body);
-}
-
 .about-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 8px 32px;
   margin-top: 28px;
-}
-
-.resume-summary {
-  display: grid;
-  gap: 24px;
-}
-
-.resume-summary > div {
-  display: grid;
-  gap: 10px;
-  padding-bottom: 24px;
-  border-bottom: 1px solid var(--line);
-}
-
-.resume-summary dt {
-  font-family: var(--font-heading);
-  font-size: 19px;
-  line-height: 1.5;
-  font-weight: 500;
-}
-
-.resume-summary dd {
-  font-size: 17px;
-  line-height: 1.7;
-  color: var(--body);
-}
-
-.resume-summary dd a {
-  display: block;
-  width: fit-content;
-}
-
-@media (hover:hover) and (pointer:fine) {
-  .resume-summary dd a:hover {
-    text-decoration: underline;
-  }
 }
 
 @media (max-width:1100px) and (min-width:761px) {
@@ -82,11 +46,6 @@
 
   .about h1 {
     font-size: 40px;
-  }
-
-  .resume-summary {
-    grid-template-columns: 1fr 1fr;
-    gap: 24px 40px;
   }
 }
 
@@ -102,10 +61,6 @@
   }
 
   .about-heading > p {
-    font-size: 18px;
-  }
-
-  .resume-summary dt {
     font-size: 18px;
   }
 }

@@ -1,0 +1,101 @@
+/*
+ * TARJETA DE HERRAMIENTAS (SOBRE MÍ)
+ * Grupos (Frontend, Backend, IA) de píldoras con el logo en su color de marca y el nombre. Sin hover: siempre visible.
+ * Grupos en src/data/about.js; logos y colores en src/data/technologies.js.
+ * Parámetros al principio de .stack-card. Los valores -mobile se usan hasta 760 px.
+ * Su altura se ajusta para acompañar a la columna de texto: toca --stack-card-padding, --stack-card-group-gap
+ * y --stack-chip-* si cambia la longitud del párrafo.
+ */
+
+.stack-card {
+  /* AJUSTES: cambia estos valores antes de modificar las reglas de debajo. */
+  /* Tarjeta. */
+  --stack-card-max-width: 440px;
+  --stack-card-padding: 22px;
+  --stack-card-padding-mobile: 20px;
+  --stack-card-radius: 16px;
+  --stack-card-bg: color-mix(in srgb, var(--quiet) 55%, transparent);
+  --stack-card-border: color-mix(in srgb, var(--line) 28%, transparent);
+  --stack-card-group-gap: 20px;
+  /* Rótulos FRONTEND, BACKEND, IA. */
+  --stack-card-label-size: 13px;
+  --stack-card-label-tracking: .05em;
+  --stack-card-label-gap: 10px;
+  /* Píldoras. */
+  --stack-chip-size: 13px;
+  --stack-chip-size-mobile: 14px;
+  --stack-chip-padding: 5px 10px 5px 8px;
+  --stack-chip-gap: 6px;
+  --stack-chip-bg: color-mix(in srgb, var(--bg) 85%, transparent);
+  --stack-chip-border: color-mix(in srgb, var(--line) 25%, transparent);
+  --stack-chip-icon-size: 15px;
+  /* Color de los logos sin color de marca (Java, Express, SQL, Codex). */
+  --stack-chip-icon-color: var(--ink);
+
+  display: grid;
+  gap: var(--stack-card-group-gap);
+  justify-self: end;
+  width: 100%;
+  max-width: var(--stack-card-max-width);
+  padding: var(--stack-card-padding);
+  border: 1px solid var(--stack-card-border);
+  border-radius: var(--stack-card-radius);
+  background: var(--stack-card-bg);
+}
+
+.stack-card h2 {
+  margin-bottom: var(--stack-card-label-gap);
+  font-size: var(--stack-card-label-size);
+  font-weight: 600;
+  letter-spacing: var(--stack-card-label-tracking);
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.stack-card ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--stack-chip-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stack-card li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: var(--stack-chip-padding);
+  border: 1px solid var(--stack-chip-border);
+  border-radius: 999px;
+  background: var(--stack-chip-bg);
+  color: var(--ink);
+  font-size: var(--stack-chip-size);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.stack-card-icon {
+  flex-shrink: 0;
+  width: var(--stack-chip-icon-size);
+  height: var(--stack-chip-icon-size);
+  background-color: var(--tech-color, var(--stack-chip-icon-color));
+  mask: var(--tech-icon) center / contain no-repeat;
+}
+
+@media (max-width:1100px) {
+  .stack-card {
+    justify-self: start;
+  }
+}
+
+@media (max-width:760px) {
+  .stack-card {
+    max-width: none;
+    padding: var(--stack-card-padding-mobile);
+  }
+
+  .stack-card li {
+    font-size: var(--stack-chip-size-mobile);
+  }
+}

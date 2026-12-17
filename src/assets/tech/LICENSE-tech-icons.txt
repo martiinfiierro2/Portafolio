@@ -1,6 +1,6 @@
 LOGOS DE TECNOLOGÍAS · src/assets/tech/
 
-Todos menos ionic.svg, webgl.svg, glsl.svg y mysql.svg proceden de Simple Icons 16.41.0 (https://simpleicons.org),
+Todos menos ionic.svg, webgl.svg, glsl.svg, mysql.svg y sql.svg proceden de Simple Icons 16.41.0 (https://simpleicons.org),
 publicados bajo CC0 1.0 Universal (dominio público). Las marcas siguen siendo de
 sus dueños; aquí solo identifican la tecnología usada en cada proyecto.
 
@@ -30,7 +30,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 
-webgl.svg, glsl.svg y mysql.svg son los pictogramas «box», «blend» y «database» de Lucide
+webgl.svg, glsl.svg, mysql.svg y sql.svg son los pictogramas «box», «blend», «database» y «table-2» de Lucide
 (https://lucide.dev), copiados de lucide-react, dependencia ya instalada, bajo licencia ISC:
 
 ISC License
