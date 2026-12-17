@@ -25,6 +25,7 @@ La entrada es [src/index.css](../src/index.css): importa las hojas en orden. No 
 | Reset, títulos genéricos, enlaces y accesibilidad | [base.css](../src/styles/base.css) |
 | Transición entre páginas y keyframes compartidos | [motion.css](../src/styles/motion.css) |
 | Dibujo del inicio y revelado del texto | `--hero-draw-*`, `--hero-write-*` en [home.css](../src/styles/pages/home.css) |
+| Pantalla de carga de la primera visita | `--hero-intro-*` en [home.css](../src/styles/pages/home.css) |
 | Caída del listado y llegada del título | `--projects-drop-*`, `--projects-title-duration` en [projects.css](../src/styles/pages/projects.css) |
 | Entradas de ficha, Sobre mí y Contacto | [tokens.css](../src/styles/tokens.css), con lógica en [usePageEntrance.js](../src/hooks/usePageEntrance.js) |
 
@@ -51,11 +52,15 @@ En el principio de `.hero`, en `pages/home.css`:
 | `--hero-role-size`, `--hero-role-size-mobile` | Tamaño de la profesión |
 | `--hero-link-size`, `--hero-link-size-mobile` | Tamaño de los enlaces |
 | `--hero-text-weight` | Peso de profesión y enlaces |
-| `--hero-desk-width`, `--hero-desk-width-mobile` | Ancho deseado del escritorio |
+| `--hero-desk-width`, `--hero-desk-width-mobile` | Ancho deseado del escritorio (móvil: `min(340px, 100vw - 48px)`) |
+| `--hero-desk-gap-mobile` / `--hero-desk-bottom-mobile` | Móvil: espacio entre enlaces y escritorio (32px) y su distancia al borde inferior (40px) |
 | `--hero-desk-offset-y` | Desplazamiento vertical del escritorio; positivo lo baja |
-| `--hero-desk-opacity`, `--hero-desk-opacity-mobile` | Intensidad de los contornos en claro |
+| `--hero-desk-opacity`, `--hero-desk-opacity-mobile` | Intensidad de los contornos en claro (.3 / .42) |
 | `--hero-desk-opacity-dark` | Intensidad de los contornos en oscuro, en todos los tamaños |
 | `--hero-desk-accents-opacity` | Intensidad de los detalles naranjas |
+| `--hero-intro-build-duration` / `--hero-intro-build-ease` | Pantalla de carga: lo que tarda el escritorio en montarse (2600ms; `0ms` la desactiva) y su curva |
+| `--hero-intro-hold` / `--hero-intro-fade-duration` | Pausa con el 100 % (450ms) y fundido del contador, cabecera y pie (320ms) |
+| `--hero-intro-label-size`, `--hero-intro-label-tracking`, `--hero-intro-label-gap` | Tamaño (12px), espaciado (.18em) y separación del contador respecto al escritorio (26px) |
 
 El ancho del escritorio sigue limitado por `max-width` en `.hero-desk` para que quepa en la ventana. Si aumentar su ancho no lo agranda, revisa ese límite. `clamp(mínimo, preferido, máximo)` también limita los tamaños: subir solo su máximo no cambia las pantallas donde aún se aplica el mínimo o el valor intermedio.
 

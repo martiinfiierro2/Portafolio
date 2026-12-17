@@ -14,6 +14,7 @@ export default function Home() {
           <span className="hero-desk-art">
             <img className="hero-desk-accents" src={heroDeskAccents} width="828" height="692" alt="" decoding="async" />
           </span>
+          <span className="hero-intro-label">Montando el escritorio · <b>0%</b></span>
         </span>
         {
           ["Martín", "Fierro"].map(word =>

@@ -34,6 +34,8 @@ Guía de estilos: **[docs/CSS.md](./docs/CSS.md)**. Incluye variables, ejemplos,
 | Menú y botón de tema | `src/components/Header.jsx` |
 | Logo de la pestaña (favicon) | `public/favicon.svg`: colores en su bloque `<style>`; «MF» son trazos de Unbounded 700, no texto |
 | Dibujado del escritorio y aparición del texto | `--hero-draw-*` y `--hero-write-*` en `src/styles/pages/home.css` |
+| Pantalla de carga (escritorio que se monta, contador y duración) | `--hero-intro-*` en `src/styles/pages/home.css`; texto del contador en `src/pages/Home.jsx`; lógica en `buildDesk` de `src/hooks/usePageEntrance.js` |
+| Escritorio en móvil, bajo los enlaces | `--hero-desk-width-mobile`, `--hero-desk-gap-mobile`, `--hero-desk-bottom-mobile` en `src/styles/pages/home.css` |
 | Caída de proyectos y llegada posterior del título | `--projects-drop-*` y `--projects-title-duration` en `src/styles/pages/projects.css` |
 | Entradas comunes de ficha, Sobre mí y Contacto | `--duration-enter`, `--stagger-enter`, `--distance-enter` en `src/styles/tokens.css`; lógica en `src/hooks/usePageEntrance.js` |
 | Portada detrás de la cabecera y variante compacta | Media queries de `src/styles/pages/project.css` y `src/styles/components/header.css` |
@@ -98,6 +100,10 @@ vercel.json              Publicación: rutas, seguridad, caché y ramas
 Tipografía Unbounded y DM Sans, con los retoques del propietario conservados. Todas las páginas y el menú comparten el fondo degradado y granulado del HTML aportado, con luz y estela ámbar al mover el ratón. Inicio incorpora el escritorio isométrico centrado detrás del nombre: contornos del color de la tipografía y acentos animados naranjas. El resto de páginas mantiene el fondo despejado. El hero conserva el nombre con hover de letras, sin MF decorativas detrás. Proyectos utiliza filas a todo el ancho, separadas por líneas, sin numeración ni selección inicial. Hover con movimiento real del ratón despliega una fila; en móvil se abre al tocar. Se mantienen modo oscuro persistido, teclado, movimiento reducido, pestañas de m4rket, galería ampliable y vídeo bajo petición.
 
 La cabecera móvil de las fichas también utiliza el mismo fondo granulado, en ambos temas. Reutiliza `GrainBackground` en modo estático y recorta su superficie a los primeros 88 px de pantalla: conserva la continuidad del degradado y protege los controles al desplazar imágenes, sin añadir otra animación ni nuevos listeners. Sus colores y ruido siguen dependiendo de `src/data/background.js`.
+
+## Pantalla de carga, escritorio en móvil y CV sin teléfono · 17/12/2026
+
+En la primera visita de la sesión a Inicio, el escritorio se monta de abajo arriba con el contador «Montando el escritorio · %» (boceto C). Dura 2,6 s más una pausa de 0,45 s; después entran cabecera, pie y texto. Un clic o una tecla la saltan; con movimiento reducido no aparece. Las duraciones están en `--hero-intro-*` (`home.css`); `0ms` en el montaje la desactiva. En móvil el escritorio deja de estar detrás del texto, donde parecía una sombra: va en su propio hueco bajo los enlaces, a 340 px y con más intensidad. `public/cv/CV-Martin-Fierro.pdf` pierde el teléfono; el resto del PDF y sus enlaces se conservan. Archivos: `home.css`, `Home.jsx`, `usePageEntrance.js`, el CV y esta documentación. Verificado con lint, compilación, auditoría, CSP estricta y capturas en escritorio y móvil, en ambos temas, además del salto y la recarga en la misma sesión.
 
 ## Publicación y seguridad reforzada · 17/12/2026
 
