@@ -3,15 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <script>
-      // Apply the saved theme before the application paints.
-      let portfolioTheme;
-      try { portfolioTheme = localStorage.getItem("mf-theme"); } catch { /* Start in light mode. */ }
-      if (portfolioTheme !== "dark" && portfolioTheme !== "light") portfolioTheme = "light";
-      document.documentElement.dataset.theme = portfolioTheme;
-      document.documentElement.style.colorScheme = portfolioTheme;
-      document.documentElement.style.backgroundColor = portfolioTheme === "dark" ? "#1e2430" : "#f1f1f4";
-    </script>
+    <script src="/tema.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"

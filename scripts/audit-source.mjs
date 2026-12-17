@@ -38,7 +38,7 @@ visit(resolve(root, "main.jsx"));
 const unused = files(root).filter(file => /\.(jsx?|css)$/.test(file) && !visited.has(file)).map(file => relative(root, file));
 // Cover URLs are constructed from each slug in ProjectCover.
 for (const project of projects) publicAssets.add(resolve(publicRoot, "projects", project.slug, "cover.png"));
-for (const [, asset] of readFileSync("index.html", "utf8").matchAll(/["']\/([^"']+\.(?:svg|png))/g)) {
+for (const [, asset] of readFileSync("index.html", "utf8").matchAll(/["']\/([^"']+\.(?:svg|png|js))["']/g)) {
   publicAssets.add(resolve(publicRoot, asset));
 }
 for (const asset of [...publicAssets, ...fonts]) {
