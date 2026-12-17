@@ -52,10 +52,9 @@ En el principio de `.hero`, en `pages/home.css`:
 | `--hero-role-size`, `--hero-role-size-mobile` | Tamaño de la profesión |
 | `--hero-link-size`, `--hero-link-size-mobile` | Tamaño de los enlaces |
 | `--hero-text-weight` | Peso de profesión y enlaces |
-| `--hero-desk-width`, `--hero-desk-width-mobile` | Ancho deseado del escritorio (móvil: `min(340px, 100vw - 48px)`) |
-| `--hero-desk-gap-mobile` / `--hero-desk-bottom-mobile` | Móvil: espacio entre enlaces y escritorio (32px) y su distancia al borde inferior (40px) |
+| `--hero-desk-width`, `--hero-desk-width-mobile` | Ancho deseado del escritorio (móvil: `min(440px, 100vw)`) |
 | `--hero-desk-offset-y` | Desplazamiento vertical del escritorio; positivo lo baja |
-| `--hero-desk-opacity`, `--hero-desk-opacity-mobile` | Intensidad de los contornos en claro (.3 / .42) |
+| `--hero-desk-opacity`, `--hero-desk-opacity-mobile` | Intensidad de los contornos en claro (.3 / .25) |
 | `--hero-desk-opacity-dark` | Intensidad de los contornos en oscuro, en todos los tamaños |
 | `--hero-desk-accents-opacity` | Intensidad de los detalles naranjas |
 | `--hero-intro-build-duration` / `--hero-intro-build-ease` | Pantalla de carga: lo que tarda el escritorio en montarse (2600ms; `0ms` la desactiva) y su curva |
