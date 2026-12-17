@@ -17,7 +17,7 @@ npm ci
 npm run dev -- --port 5174 --strictPort
 ```
 
-Abrir http://localhost:5174/. El portfolio utiliza archivos estáticos: no necesita arrancar las aplicaciones mostradas, sus API ni sus bases de datos. Se publica en Vercel: `vercel.json` lleva todas las rutas a `index.html`, añade las cabeceras de seguridad (CSP sin scripts en línea ni de otros dominios) y solo despliega automáticamente la rama `main`.
+Abrir http://localhost:5174/. El portfolio utiliza archivos estáticos: no necesita arrancar las aplicaciones mostradas, sus API ni sus bases de datos. Se publica en Vercel: `vercel.json` lleva todas las rutas a `index.html`, añade las cabeceras de seguridad (CSP sin scripts ni estilos en línea ni de otros dominios) y solo compila la rama `main`. Dirección pública: https://martinfierrodepedro.vercel.app; cada versión nueva se publica con **Promote** en Vercel.
 
 ## Dónde retocar
 
@@ -98,6 +98,10 @@ vercel.json              Publicación: rutas, seguridad, caché y ramas
 Tipografía Unbounded y DM Sans, con los retoques del propietario conservados. Todas las páginas y el menú comparten el fondo degradado y granulado del HTML aportado, con luz y estela ámbar al mover el ratón. Inicio incorpora el escritorio isométrico centrado detrás del nombre: contornos del color de la tipografía y acentos animados naranjas. El resto de páginas mantiene el fondo despejado. El hero conserva el nombre con hover de letras, sin MF decorativas detrás. Proyectos utiliza filas a todo el ancho, separadas por líneas, sin numeración ni selección inicial. Hover con movimiento real del ratón despliega una fila; en móvil se abre al tocar. Se mantienen modo oscuro persistido, teclado, movimiento reducido, pestañas de m4rket, galería ampliable y vídeo bajo petición.
 
 La cabecera móvil de las fichas también utiliza el mismo fondo granulado, en ambos temas. Reutiliza `GrainBackground` en modo estático y recorta su superficie a los primeros 88 px de pantalla: conserva la continuidad del degradado y protege los controles al desplazar imágenes, sin añadir otra animación ni nuevos listeners. Sus colores y ruido siguen dependiendo de `src/data/background.js`.
+
+## Publicación y seguridad reforzada · 17/12/2026
+
+Publicado en https://martinfierrodepedro.vercel.app (proyecto `martinfierro` en Vercel), con las mismas condiciones que m4rket: solo compila `main`, cada versión espera a que se pulse **Promote**, las direcciones internas de cada versión piden sesión en Vercel y no hay variables de entorno. En GitHub, la regla «Proteger main» (copiada de m4rket) obliga a entrar en `main` por petición de cambios y no permite borrarla ni reescribirla. En `vercel.json`, la CSP deja de admitir estilos en línea (`style-src 'self'`) y se añaden `X-Frame-Options: DENY`, `Cross-Origin-Opener-Policy` y `Cross-Origin-Resource-Policy` (`same-origin`). `npm audit fix` deja 0 vulnerabilidades (solo cambia `package-lock.json`). Verificado: lint, auditoría y build; las seis páginas (Inicio, Proyectos, las dos fichas, Sobre mí, Contacto) servidas con las cabeceras nuevas en Edge, en escritorio y móvil, claro y oscuro, sin errores ni bloqueos de la CSP, y con los logos de la tarjeta pintados.
 
 ## Sobre mí, Contacto y CV · 17/12/2026
 
