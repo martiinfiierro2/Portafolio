@@ -9,12 +9,67 @@ const groups = [
 
 const milliseconds = value => Number.parseFloat(value) * (value.trim().endsWith("ms") ? 1 : 1000);
 
+// Se decide una vez por carga: la intro solo se ve en la primera página de la sesión.
+const introKey = "mf-intro";
+let introPending = (() => {
+  try {
+    const seen = sessionStorage.getItem(introKey);
+    sessionStorage.setItem(introKey, "1");
+    return !seen;
+  } catch {
+    return false;
+  }
+})();
+
+// El escritorio se monta de abajo arriba con su contador; el texto entra cuando termina.
+function buildDesk(hero, easing) {
+  const styles = getComputedStyle(hero);
+  const build = milliseconds(styles.getPropertyValue("--hero-intro-build-duration"));
+  const hold = milliseconds(styles.getPropertyValue("--hero-intro-hold"));
+  const fade = milliseconds(styles.getPropertyValue("--hero-intro-fade-duration"));
+  if (!(build > 0)) return null;
+
+  const label = hero.querySelector(".hero-intro-label");
+  const count = label.querySelector("b");
+  const reveal = hero.querySelector(".hero-desk-art").animate([
+    { clipPath: "inset(100% 0 0 0)" }, { clipPath: "inset(0% 0 0 0)" },
+  ], { duration: build, easing: styles.getPropertyValue("--hero-intro-build-ease").trim() || easing, fill: "backwards", id: "hero-intro-build" });
+  const animations = [reveal, label.animate([
+    { opacity: 0 }, { opacity: 1, offset: fade / (build + hold + fade) }, { opacity: 1, offset: (build + hold) / (build + hold + fade) }, { opacity: 0 },
+  ], { duration: build + hold + fade, id: "hero-intro-label" })];
+
+  // La cabecera y el pie esperan a que el escritorio esté montado.
+  document.querySelectorAll(".header, .footer").forEach(element => animations.push(element.animate([
+    { opacity: 0 }, { opacity: 1 },
+  ], { duration: fade, delay: build + hold, easing, fill: "backwards", id: "hero-intro-frame" })));
+
+  let frame;
+  const tick = () => {
+    const progress = reveal.effect.getComputedTiming().progress ?? 1;
+    count.textContent = `${Math.round(progress * 100)}%`;
+    if (reveal.playState === "running") frame = requestAnimationFrame(tick);
+  };
+  frame = requestAnimationFrame(tick);
+  reveal.finished.then(() => { introPending = false; count.textContent = "100%"; }, () => cancelAnimationFrame(frame));
+  return { animations, delay: build + hold };
+}
+
 function drawHero(hero, easing) {
   const styles = getComputedStyle(hero);
   const duration = milliseconds(styles.getPropertyValue("--hero-draw-duration"));
   const stagger = milliseconds(styles.getPropertyValue("--hero-draw-stagger"));
   const writeDuration = milliseconds(styles.getPropertyValue("--hero-write-duration"));
   const writeStagger = milliseconds(styles.getPropertyValue("--hero-write-stagger"));
+  const intro = introPending ? buildDesk(hero, easing) : null;
+  if (intro) {
+    // Con el escritorio ya montado, solo se escribe el texto.
+    const text = hero.querySelectorAll(".hero-greeting, .hero-name-word, .hero-role, .hero-link-label, .hero-link svg");
+    text.forEach((element, index) => intro.animations.push(element.animate(element.matches("svg")
+      ? [{ opacity: 0 }, { opacity: 1 }]
+      : [{ clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)" }],
+    { duration: writeDuration, delay: intro.delay + index * writeStagger, easing, fill: "backwards", id: "hero-write" })));
+    return intro.animations;
+  }
   if (!(duration > 0)) return [];
 
   const strokes = Array.from(hero.querySelectorAll("[data-desk-trace-group]"));
@@ -67,12 +122,22 @@ export default function usePageEntrance(mainRef, pathname, hash) {
   const active = useRef([]);
 
   useEffect(() => {
+    // Un clic o una tecla saltan la intro y dejan la portada completa.
+    const skipIntro = () => {
+      if (!active.current.some(animation => animation.id === "hero-intro-build")) return;
+      introPending = false;
+      active.current.forEach(animation => animation.cancel());
+    };
     const key = () => {
       keyboard.current = true;
+      skipIntro();
       active.current.forEach(animation => animation.cancel());
       cancelProjectTransition();
     };
-    const pointer = () => { keyboard.current = false; };
+    const pointer = () => {
+      keyboard.current = false;
+      skipIntro();
+    };
     const click = event => { keyboard.current = event.detail === 0; };
     document.addEventListener("keydown", key, true);
     document.addEventListener("pointerdown", pointer, true);
@@ -90,7 +155,10 @@ export default function usePageEntrance(mainRef, pathname, hash) {
     const main = mainRef.current;
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
     // La portada compartida ya tiene su propia transición. Los enlaces a secciones son inmediatos.
-    if (!main?.animate || keyboard.current || motion.matches || hash || document.documentElement.hasAttribute("data-project-transition")) return;
+    if (!main?.animate || keyboard.current || motion.matches || hash || document.documentElement.hasAttribute("data-project-transition")) {
+      introPending = false;
+      return;
+    }
 
     const styles = getComputedStyle(document.documentElement);
     const duration = milliseconds(styles.getPropertyValue("--duration-enter"));
@@ -100,6 +168,8 @@ export default function usePageEntrance(mainRef, pathname, hash) {
     if (!(duration > 0)) return;
 
     const hero = main.querySelector(".hero");
+    // Si la sesión empieza en otra página, la intro ya no se muestra.
+    if (!hero) introPending = false;
     const work = main.querySelector(".work");
     const visible = Array.from(main.querySelectorAll(groups)).filter(element => {
       const bounds = element.getBoundingClientRect();
