@@ -1,4 +1,8 @@
 # Comprobar el portfolio
+## Botones de la cabecera · 20/12/2026
+
+Desde 761 px, idioma, tema y menú van más a la derecha (`components/header.css`). «EN» queda al menos a 8 px de la portada de la ficha de 1201 a 2560 px; antes la pisaba hasta 48 px. Hasta 760 px, la cabecera no cambia. Pasan lint, estructura, compilación, `portfolio-responsive` (115 estados) y `portfolio-idioma` (60). `portfolio-flow` no termina: busca `.project-total`, que ya no existe en `src/` desde antes de este cambio; pendiente de actualizar.
+
 ## Versión en inglés · 20/12/2026
 
 `scripts/qa/portfolio-idioma.js` pasa 60 comprobaciones en Chromium sobre la web compilada: las siete direcciones (incluida una inexistente) en ambos idiomas, ida y vuelta con el botón, idioma y título del documento, ningún texto ni etiqueta en español en `/en`, navegación y transición de portada dentro de `/en`, «atrás», y cabecera sin solapes ni scroll horizontal a 320, 360, 390, 760, 820, 1024 y 1440 px. Sin errores en consola. Capturas revisadas en escritorio y móvil, claro y oscuro. No probado en un teléfono físico.
