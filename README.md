@@ -35,6 +35,7 @@ Guía de estilos: **[docs/CSS.md](./docs/CSS.md)**. Incluye variables, ejemplos,
 | Colores de la interfaz, fuentes y márgenes globales | `src/styles/tokens.css` |
 | Colores del fondo, grano, luz y estela | `src/data/background.js` |
 | Menú y botón de tema | `src/components/Header.jsx` |
+| Posición de idioma, tema y menú en ordenador y tablet | `--header-actions-edge`, `--header-cover-gap` y `--header-actions-gap` en `src/styles/components/header.css` |
 | Logo de la pestaña (favicon) | `public/favicon.svg`: colores en su bloque `<style>`; «MF» son trazos de Unbounded 700, no texto |
 | Dibujado del escritorio y aparición del texto | `--hero-draw-*` y `--hero-write-*` en `src/styles/pages/home.css` |
 | Pantalla de carga (escritorio que se monta, contador y duración) | `--hero-intro-*` en `src/styles/pages/home.css`; texto del contador en `home.intro` de `src/data/texts.js`; lógica en `buildDesk` de `src/hooks/usePageEntrance.js` |

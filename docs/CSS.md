@@ -91,6 +91,14 @@ Las fichas cambian de composición en dos puntos: hasta 820 px muestran una port
 
 Sobre la portada, `--header-on-cover` define el color de los controles y `--header-cover-shade` la veladura que asegura su lectura. Ambos están al principio de `components/header.css`. Al hacer scroll fuera de la portada vuelve el fondo granulado, sin un bucle de animación ni un listener de scroll.
 
+Desde 761 px, los botones de idioma, tema y menú se colocan más a la derecha que el margen de página, para no pisar la portada de la ficha. La X del menú se mueve igual. Se ajusta al principio de `components/header.css`; en móvil solo cambia `--header-actions-gap` (`4px`):
+
+| Variable | Valor | Efecto |
+| --- | --- | --- |
+| `--header-actions-edge` | `24px` | Distancia mínima de los botones al borde de la ventana |
+| `--header-cover-gap` | `8px` | Hueco mínimo entre «EN» y la portada de la ficha |
+| `--header-actions-gap` | `12px` (`8px` de 761 a 1100 px) | Separación entre los botones |
+
 `components/project-cover.css` dibuja la portada usando las variables de cada contexto. No añadas allí una segunda regla específica de acordeón o ficha: elige el valor desde su página.
 
 ## Fondo y modo oscuro

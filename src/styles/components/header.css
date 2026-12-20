@@ -9,6 +9,10 @@
   --header-top: var(--page-gutter);
   --header-control-size: 48px;
   --header-mobile-background-height: 88px;
+  --header-actions-gap: 12px;
+  /* Idioma, tema y menú van más a la derecha que el margen de página (desde 761 px). */
+  --header-actions-edge: 24px; /* Distancia mínima al borde de la ventana. */
+  --header-cover-gap: 8px; /* Hueco mínimo entre «EN» y la portada de la ficha. */
   /* Botón de idioma (EN / ES). */
   --language-size: 14px;
   --language-weight: 600;
@@ -55,7 +59,7 @@
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--header-actions-gap);
 }
 
 .availability {
@@ -253,9 +257,23 @@
   }
 }
 
+@media (min-width:761px) {
+  .header {
+    --header-actions-width: calc(var(--header-control-size)*3 + var(--header-actions-gap)*2);
+    /* Se acerca al borde lo justo para que los tres botones quepan junto a la portada. */
+    --header-actions-shift: max(0px,var(--page-gutter) - max(var(--header-actions-edge),var(--case-gutter) - var(--header-actions-width) - var(--header-cover-gap)));
+  }
+
+  /* La X del menú se mueve igual para abrirse en el mismo sitio que las barras. */
+  .header-actions,
+  .menu-close {
+    margin-right: calc(var(--header-actions-shift)*-1);
+  }
+}
+
 @media (max-width:1100px) and (min-width:761px) {
-  .header-actions {
-    gap: 8px;
+  .header {
+    --header-actions-gap: 8px;
   }
 
   .menu-identity > span {
@@ -319,15 +337,12 @@
   .header {
     --header-top: 24px;
     --header-control-size: 40px;
+    --header-actions-gap: 4px;
   }
 
   .wordmark {
     font-size: 25px;
     min-height: 40px;
-  }
-
-  .header-actions {
-    gap: 4px;
   }
 
   .availability {

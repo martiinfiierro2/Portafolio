@@ -74,7 +74,7 @@ export const texts = localize({
     screens: { es: "Imágenes de la aplicación", en: "Application screenshots" },
     parts: { es: name => `Parte de ${name}`, en: name => `Part of ${name}` },
     application: { es: "La aplicación", en: "The application" },
-    role: { es: "Qué hice", en: "What I did" },
+    role: { es: "Qué hice", en: "My work" },
     learnings: { es: "Qué aprendí", en: "What I learned" },
     architecture: { es: "Arquitectura", en: "Architecture" },
     next: { es: "Siguiente proyecto", en: "Next project" },
