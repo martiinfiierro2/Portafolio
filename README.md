@@ -25,7 +25,10 @@ Guía de estilos: **[docs/CSS.md](./docs/CSS.md)**. Incluye variables, ejemplos,
 
 | Quiero cambiar… | Archivo |
 | --- | --- |
-| Nombre, profesión y enlaces del inicio | `src/pages/Home.jsx` |
+| Textos de la interfaz en español e inglés: inicio, menú, títulos, botones y etiquetas de accesibilidad | `src/data/texts.js` |
+| Nombre y estructura del inicio | `src/pages/Home.jsx` |
+| Qué direcciones van en inglés (`/en`) y enlace al otro idioma | `src/lib/language.js` |
+| Botón de idioma (EN / ES) | `switchCode` y `switchLabel` en `src/data/texts.js`; tamaño en `--language-*` de `src/styles/components/header.css` |
 | Tamaño, disposición y hover del nombre | `src/styles/pages/home.css` |
 | Posición, opacidad y encuadre del escritorio | `.hero-desk` en `src/styles/pages/home.css` |
 | Contornos, acentos animados del escritorio y licencia | `src/assets/illustrations/` |
@@ -34,14 +37,14 @@ Guía de estilos: **[docs/CSS.md](./docs/CSS.md)**. Incluye variables, ejemplos,
 | Menú y botón de tema | `src/components/Header.jsx` |
 | Logo de la pestaña (favicon) | `public/favicon.svg`: colores en su bloque `<style>`; «MF» son trazos de Unbounded 700, no texto |
 | Dibujado del escritorio y aparición del texto | `--hero-draw-*` y `--hero-write-*` en `src/styles/pages/home.css` |
-| Pantalla de carga (escritorio que se monta, contador y duración) | `--hero-intro-*` en `src/styles/pages/home.css`; texto del contador en `src/pages/Home.jsx`; lógica en `buildDesk` de `src/hooks/usePageEntrance.js` |
+| Pantalla de carga (escritorio que se monta, contador y duración) | `--hero-intro-*` en `src/styles/pages/home.css`; texto del contador en `home.intro` de `src/data/texts.js`; lógica en `buildDesk` de `src/hooks/usePageEntrance.js` |
 | Caída de proyectos y llegada posterior del título | `--projects-drop-*` y `--projects-title-duration` en `src/styles/pages/projects.css` |
 | Entradas comunes de ficha, Sobre mí y Contacto | `--duration-enter`, `--stagger-enter`, `--distance-enter` en `src/styles/tokens.css`; lógica en `src/hooks/usePageEntrance.js` |
 | Portada detrás de la cabecera y variante compacta | Media queries de `src/styles/pages/project.css` y `src/styles/components/header.css` |
-| Disponible para trabajar y luz verde | `src/components/Header.jsx`, `.availability` en `src/styles/components/header.css` |
+| Disponible para trabajar y luz verde | `header.available` en `src/data/texts.js`, `.availability` en `src/styles/components/header.css` |
 | Filas desplegables, hover/toque y vista previa | `src/components/sections/ProjectsSection.jsx`, `src/components/ProjectCard.jsx`, `src/styles/pages/projects.css` |
 | Velocidad de la imagen al entrar y del texto posterior | `--duration-route` y `--project-text-*` en `src/styles/tokens.css`; coordinación en `src/lib/projectTransition.js` |
-| Textos, tecnologías, capturas y vídeos | `src/data/projects.js` |
+| Textos de los proyectos (español e inglés), tecnologías, capturas y vídeos | `src/data/projects.js` |
 | Logos y color de marca de las tecnologías (fichas y Sobre mí) | `src/data/technologies.js`; SVG y licencia en `src/assets/tech/`; tamaño y color de los logos sin marca en `--case-stack-*` de `src/styles/pages/project.css` y `--stack-chip-*` de `src/styles/components/stack-card.css` |
 | Año, enlace al código y enlace «Probar la app» | `year`, `sourceHref` y `liveHref` en `src/data/projects.js` |
 | Distribución de las fichas | `src/pages/ProjectDetail.jsx`, `src/styles/pages/project.css` |
@@ -53,7 +56,7 @@ Guía de estilos: **[docs/CSS.md](./docs/CSS.md)**. Incluye variables, ejemplos,
 | Sobre mí y Contacto (estructura) | `src/components/sections/` |
 | Correo, LinkedIn, GitHub y ruta del CV | `contact` en `src/data/contact.js` |
 | Contacto: título, párrafo breve, columnas (Mail, Redes sociales) y sus enlaces | `contactPage` en `src/data/contact.js` |
-| PDF del CV | `public/cv/CV-Martin-Fierro.pdf` (sustituir el archivo con el mismo nombre) |
+| PDF del CV | `public/cv/CV-Martin-Fierro.pdf` (sustituir el archivo con el mismo nombre); texto del enlace en `about.cv` de `src/data/texts.js` |
 | Tema guardado al cargar (evita el parpadeo) | `public/tema.js`; va fuera de `index.html` porque la CSP bloquea los scripts en línea |
 | Publicación en Vercel: rutas, cabeceras de seguridad, caché y ramas que despliegan | `vercel.json` |
 
@@ -66,9 +69,9 @@ src/
   pages/                 Inicio y ficha de proyecto
   components/            Navegación, galerías, vídeo, esquema y tarjeta de Sobre mí
     sections/            Proyectos, Sobre mí y Contacto
-  data/                  Proyectos, tecnologías, Sobre mí, contacto y configuración del fondo
+  data/                  Textos de la interfaz, proyectos, tecnologías, Sobre mí, contacto y configuración del fondo
   hooks/                 Entrada de página y control de su accesibilidad
-  lib/                   Transición compartida de imagen y entrada posterior del texto
+  lib/                   Idioma según la dirección; transición compartida de imagen y entrada posterior del texto
   styles/                Tokens, base, estructura, fondo y movimiento compartido
     components/          Cabecera, pie, portadas, galería, enlaces con flecha y tarjeta de Sobre mí
     pages/               Inicio, Proyectos, ficha, Sobre mí y Contacto
@@ -86,19 +89,29 @@ docs/
   media/                 Procedencia de capturas y portadas
   qa/README.md           Comprobaciones y resultados vigentes
 scripts/
-  audit-source.mjs       Imports, fuentes y recursos públicos
+  audit-source.mjs       Imports, fuentes, recursos públicos y traducciones que faltan
   qa/                    Recorridos de navegador reutilizables
 archive/desk/            Originales del escritorio y su generador
 vercel.json              Publicación: rutas, seguridad, caché y ramas
 ```
 
-`DESIGN.md` describe el aspecto vigente y `PRODUCT.md` el contenido y alcance. Las páginas mantienen rutas independientes: `/`, `/proyectos`, `/proyectos/:slug`, `/sobre-mi` y `/contacto`.
+`DESIGN.md` describe el aspecto vigente y `PRODUCT.md` el contenido y alcance. Las páginas mantienen rutas independientes: `/`, `/proyectos`, `/proyectos/:slug`, `/sobre-mi` y `/contacto`. Las mismas rutas con `/en` delante muestran la web en inglés.
 
 ## Estado actual
 
 Tipografía Unbounded y DM Sans, con los retoques del propietario conservados. Todas las páginas y el menú comparten el fondo degradado y granulado del HTML aportado, con luz y estela ámbar al mover el ratón. Inicio incorpora el escritorio isométrico centrado detrás del nombre: contornos del color de la tipografía y acentos animados naranjas. El resto de páginas mantiene el fondo despejado. El hero conserva el nombre con hover de letras, sin MF decorativas detrás. Proyectos utiliza filas a todo el ancho, separadas por líneas, sin numeración ni selección inicial. Hover con movimiento real del ratón despliega una fila; en móvil se abre al tocar. Se mantienen modo oscuro persistido, teclado, movimiento reducido, pestañas de m4rket, galería ampliable y vídeo bajo petición.
 
 La cabecera móvil de las fichas también utiliza el mismo fondo granulado, en ambos temas. Reutiliza `GrainBackground` en modo estático y recorta su superficie a los primeros 88 px de pantalla: conserva la continuidad del degradado y protege los controles al desplazar imágenes, sin añadir otra animación ni nuevos listeners. Sus colores y ruido siguen dependiendo de `src/data/background.js`.
+
+## Versión en inglés · 20/12/2026
+
+Toda la web está en español y en inglés. El idioma lo decide la dirección: `/en`, `/en/proyectos`, `/en/sobre-mi`… van en inglés y el resto sigue igual, en español. El botón EN / ES de la cabecera lleva a la misma página en el otro idioma; es un enlace normal, así que la página se carga de nuevo. No hay redirecciones según el navegador ni dependencias nuevas.
+
+Cada texto se escribe una vez con sus dos idiomas juntos, `{ es: "…", en: "…" }`, en `src/data/` (`texts.js`, `projects.js`, `about.js`, `contact.js`). `localize`, en `src/lib/language.js`, deja solo el del idioma actual. `npm run check:structure` falla si a un texto le falta un idioma.
+
+Siguen en español las capturas y los vídeos, porque las aplicaciones están en español (la versión inglesa lo avisa bajo la galería), y el CV, enlazado como «view CV (in Spanish)». Para añadir el CV en inglés: PDF en `public/cv/`, ruta en `contact.cv` como `{ es, en }` y quitar el aviso en `about.cv` de `texts.js`. La vista previa al compartir un enlace `/en` sale en español: los servicios que la generan leen `index.html` sin ejecutar la web.
+
+Verificación: lint, auditoría y build, y `scripts/qa/portfolio-idioma.js`; resultados en [docs/qa/README.md](./docs/qa/README.md).
 
 ## Escritorio sombreado en iPhone · 17/12/2026
 

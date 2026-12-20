@@ -7,6 +7,9 @@ import ProjectStack from "../components/ProjectStack";
 import ProjectSystem from "../components/ProjectSystem";
 import ProjectVideo from "../components/ProjectVideo";
 import { projects } from "../data/projects";
+import { texts } from "../data/texts";
+
+const t = texts.project;
 
 export default function ProjectDetail({ project }) {
   const [areaId, setAreaId] = useState(project.surfaces?.[0].id ?? null);
@@ -28,29 +31,29 @@ export default function ProjectDetail({ project }) {
     </div>
     <div className="case-heading">
         <h1 className="case-title" tabIndex={-1}>{project.title}</h1>
-        <ProjectLink className="case-back text-link" to="/proyectos" state={{ previewSlug: project.slug }}><ArrowLeft aria-hidden="true" />Proyectos</ProjectLink>
+        <ProjectLink className="case-back text-link" to="/proyectos" state={{ previewSlug: project.slug }}><ArrowLeft aria-hidden="true" />{t.back}</ProjectLink>
     </div>
     <div className="case-intro">
         <dl className="case-metadata">
-          <div><dt>Categoría</dt><dd>{project.category}</dd></div>
-          <div><dt>Año</dt><dd>{project.year ?? <span aria-label="Año pendiente de confirmar">—</span>}</dd></div>
-          <div><dt>Código</dt><dd><a className="text-link" href={project.sourceHref} target="_blank" rel="noopener noreferrer">Ver repositorio <ArrowUpRight aria-hidden="true" /><span className="sr-only"> (nueva pestaña)</span></a></dd></div>
-          {project.liveHref && <div><dt>Demo</dt><dd><a className="text-link" href={project.liveHref} target="_blank" rel="noopener noreferrer">Probar la app <ArrowUpRight aria-hidden="true" /><span className="sr-only"> (nueva pestaña, sin registro)</span></a></dd></div>}
+          <div><dt>{t.category}</dt><dd>{project.category}</dd></div>
+          <div><dt>{t.year}</dt><dd>{project.year ?? <span aria-label={t.yearPending}>—</span>}</dd></div>
+          <div><dt>{t.code}</dt><dd><a className="text-link" href={project.sourceHref} target="_blank" rel="noopener noreferrer">{t.repository} <ArrowUpRight aria-hidden="true" /><span className="sr-only"> {texts.site.newTab}</span></a></dd></div>
+          {project.liveHref && <div><dt>{t.demo}</dt><dd><a className="text-link" href={project.liveHref} target="_blank" rel="noopener noreferrer">{t.tryApp} <ArrowUpRight aria-hidden="true" /><span className="sr-only"> {texts.site.newTabNoSignup}</span></a></dd></div>}
         </dl>
       <div className="case-description"><p>{project.lead}</p><p className="case-authorship">{project.type}</p></div>
       <ProjectStack groups={study.technologyGroups} />
     </div>
-    <section className="case-screens" aria-label="Imágenes de la aplicación">
-      {project.surfaces ? <div className="case-tabs" role="tablist" aria-label="Parte de m4rket">{project.surfaces.map((item, index) => <button key={item.id} id={`area-${item.id}`} type="button" role="tab" aria-selected={areaId === item.id} aria-controls={`panel-${item.id}`} tabIndex={areaId === item.id ? 0 : -1} onClick={() => setAreaId(item.id)} onKeyDown={event => switchArea(event, index)}>{item.label}</button>)}</div> : <h2 className="media-heading">La aplicación</h2>}
+    <section className="case-screens" aria-label={t.screens}>
+      {project.surfaces ? <div className="case-tabs" role="tablist" aria-label={t.parts(project.title)}>{project.surfaces.map((item, index) => <button key={item.id} id={`area-${item.id}`} type="button" role="tab" aria-selected={areaId === item.id} aria-controls={`panel-${item.id}`} tabIndex={areaId === item.id ? 0 : -1} onClick={() => setAreaId(item.id)} onKeyDown={event => switchArea(event, index)}>{item.label}</button>)}</div> : <h2 className="media-heading">{t.application}</h2>}
       <div role={area ? "tabpanel" : undefined} id={area ? `panel-${area.id}` : undefined} aria-labelledby={area ? `area-${area.id}` : undefined}>
         <ProjectEvidence key={areaId ?? project.slug} views={views} />
       </div>
       {project.surfaces?.filter(item => item.id !== areaId).map(item => <div key={item.id} hidden role="tabpanel" id={`panel-${item.id}`} aria-labelledby={`area-${item.id}`} />)}
     </section>
-    <section className="case-notes" id="mi-papel"><h2>Qué hice</h2><div className="case-prose"><p>{project.role}</p><p>{study.context}</p></div></section>
-    <section className="case-notes" id="aprendizajes"><h2>Qué aprendí</h2><ul className="case-learning">{project.learnings.map(([title, text]) => <li key={title}><h3>{title}</h3><p>{text}</p></li>)}</ul></section>
-    <section className="case-architecture" id="sistema"><h2>Arquitectura</h2><ProjectSystem system={study.system} /></section>
+    <section className="case-notes" id="mi-papel"><h2>{t.role}</h2><div className="case-prose"><p>{project.role}</p><p>{study.context}</p></div></section>
+    <section className="case-notes" id="aprendizajes"><h2>{t.learnings}</h2><ul className="case-learning">{project.learnings.map(([title, text]) => <li key={title}><h3>{title}</h3><p>{text}</p></li>)}</ul></section>
+    <section className="case-architecture" id="sistema"><h2>{t.architecture}</h2><ProjectSystem system={study.system} /></section>
     {project.video && <ProjectVideo video={project.video} title={project.title} liveHref={project.liveHref} />}
-    <footer className="case-next"><span>Siguiente proyecto</span><ProjectLink className="text-link" to={`/proyectos/${next.slug}`}>{next.title} <ArrowRight aria-hidden="true" /></ProjectLink></footer>
+    <footer className="case-next"><span>{t.next}</span><ProjectLink className="text-link" to={`/proyectos/${next.slug}`}>{next.title} <ArrowRight aria-hidden="true" /></ProjectLink></footer>
   </article>;
 }

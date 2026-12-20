@@ -16,6 +16,7 @@ Antes de dar un cambio por terminado: lint, `check:structure` y build en verde. 
 
 ## Dónde está cada cosa
 
+- `src/data/texts.js`: textos de la interfaz. Todo texto visible va en `src/data/` con sus dos idiomas, `{ es, en }`; `/en` muestra el inglés (`src/lib/language.js`). `check:structure` falla si falta una traducción.
 - `src/data/projects.js`: textos, tecnologías, capturas y vídeos de los proyectos. `src/data/contact.js`: GitHub y CV (`cv: null` oculta el CV). `src/data/background.js`: fondo granulado.
 - `src/pages/` (Inicio, ficha), `src/components/sections/` (Proyectos, Sobre mí, Contacto).
 - `src/lib/projectTransition.js`: transición compartida listado → ficha (View Transitions; sin API se navega directo).

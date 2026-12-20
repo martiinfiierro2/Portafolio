@@ -211,6 +211,11 @@
   text-transform: uppercase;
 }
 
+/* En inglés, sin equilibrar, la última palabra se queda sola en la segunda línea. */
+.hero-role:lang(en) {
+  text-wrap: balance;
+}
+
 /* Enlaces y subrayado. */
 .hero-actions {
   position: relative;

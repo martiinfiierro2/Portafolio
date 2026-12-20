@@ -1,14 +1,17 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Maximize2, X } from "lucide-react";
+import { texts } from "../data/texts";
+
+const t = texts.gallery;
 
 function Capture({ image,onOpen }) {
   const [failed,setFailed]=useState(false);
   const [attempt,setAttempt]=useState(0);
   return <figure className={`media-tile ${image.height>image.width?"is-portrait":"is-landscape"}`} data-capture={image.label}>
     <figcaption className="media-caption"><h3>{image.label}</h3>{image.explanation && <p>{image.explanation}</p>}</figcaption>
-    {failed?<div className="media-error" role="alert"><p>No se ha podido cargar esta captura.</p><button className="text-link" type="button" aria-label={`Reintentar captura: ${image.label}`} onClick={()=>{setFailed(false);setAttempt(value=>value+1);}}>Reintentar</button></div>:<button className="media-open" type="button" aria-haspopup="dialog" aria-label={`Ampliar captura: ${image.label}`} onClick={onOpen}>
+    {failed?<div className="media-error" role="alert"><p>{t.error}</p><button className="text-link" type="button" aria-label={t.retryLabel(image.label)} onClick={()=>{setFailed(false);setAttempt(value=>value+1);}}>{t.retry}</button></div>:<button className="media-open" type="button" aria-haspopup="dialog" aria-label={t.enlargeLabel(image.label)} onClick={onOpen}>
       <img key={attempt} src={image.src} alt={image.alt} width={image.width} height={image.height} loading="lazy" decoding="async" onError={()=>setFailed(true)} />
-      <span className="media-enlarge"><Maximize2 aria-hidden="true" /><span className="sr-only">Ampliar</span></span>
+      <span className="media-enlarge"><Maximize2 aria-hidden="true" /><span className="sr-only">{t.enlarge}</span></span>
     </button>}
   </figure>;
 }
@@ -55,18 +58,18 @@ export default function ProjectEvidence({ views }) {
     if(delta){event.preventDefault();setSelected(index=>Math.max(0,Math.min(images.length-1,index+delta)));}
   }
   return <div className="project-evidence">
-    <div ref={track} className="media-gallery" role="group" aria-roledescription="carrusel" aria-label="Capturas del proyecto">{images.map((image,index)=><Capture key={image.src} image={image} onOpen={event=>{launcher.current=event.currentTarget;setSelected(index);}} />)}</div>
+    <div ref={track} className="media-gallery" role="group" aria-roledescription={t.carousel} aria-label={t.label}>{images.map((image,index)=><Capture key={image.src} image={image} onOpen={event=>{launcher.current=event.currentTarget;setSelected(index);}} />)}</div>
     <div className="media-carousel-controls">
-      <button type="button" aria-label="Captura anterior" disabled={current===0} onClick={()=>goTo(current-1)}><ArrowLeft aria-hidden="true" /></button>
+      <button type="button" aria-label={t.previous} disabled={current===0} onClick={()=>goTo(current-1)}><ArrowLeft aria-hidden="true" /></button>
       <ol className="media-dots" aria-hidden="true">{images.map((image,index)=><li key={image.src} className={index===current?"is-current":undefined} />)}</ol>
-      <span className="sr-only" aria-live="polite">{`Captura ${current+1} de ${images.length}: ${images[current]?.label ?? ""}`}</span>
-      <button type="button" aria-label="Siguiente captura" disabled={current===images.length-1} onClick={()=>goTo(current+1)}><ArrowRight aria-hidden="true" /></button>
+      <span className="sr-only" aria-live="polite">{t.position(current+1,images.length,images[current]?.label ?? "")}</span>
+      <button type="button" aria-label={t.next} disabled={current===images.length-1} onClick={()=>goTo(current+1)}><ArrowRight aria-hidden="true" /></button>
     </div>
-    <p className="media-note">Capturas del entorno local con datos de demostración.</p>
-    <dialog ref={dialog} className="evidence-dialog" aria-label="Captura ampliada" onClose={close} onKeyDown={move}>
-      <button className="evidence-close" type="button" aria-label="Cerrar captura" autoFocus onClick={()=>dialog.current.close()}><X aria-hidden="true" /></button>
+    <p className="media-note">{t.note}</p>
+    <dialog ref={dialog} className="evidence-dialog" aria-label={t.enlarged} onClose={close} onKeyDown={move}>
+      <button className="evidence-close" type="button" aria-label={t.close} autoFocus onClick={()=>dialog.current.close()}><X aria-hidden="true" /></button>
       {selected!==null&&<figure><img src={images[selected].src} alt={images[selected].alt} /><figcaption>{images[selected].caption}</figcaption></figure>}
-      <div className="evidence-pagination"><button type="button" aria-label="Captura anterior" disabled={selected===0} onClick={()=>setSelected(index=>index-1)}><ArrowLeft aria-hidden="true" /></button><span aria-live="polite">{selected===null?0:selected+1} / {images.length}</span><button type="button" aria-label="Siguiente captura" disabled={selected===images.length-1} onClick={()=>setSelected(index=>index+1)}><ArrowRight aria-hidden="true" /></button></div>
+      <div className="evidence-pagination"><button type="button" aria-label={t.previous} disabled={selected===0} onClick={()=>setSelected(index=>index-1)}><ArrowLeft aria-hidden="true" /></button><span aria-live="polite">{selected===null?0:selected+1} / {images.length}</span><button type="button" aria-label={t.next} disabled={selected===images.length-1} onClick={()=>setSelected(index=>index+1)}><ArrowRight aria-hidden="true" /></button></div>
     </dialog>
   </div>; 
 }

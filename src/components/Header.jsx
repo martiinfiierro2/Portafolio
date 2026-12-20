@@ -4,7 +4,12 @@ import { useLocation } from "react-router-dom";
 import SectionLink from "./SectionLink";
 import GrainBackground from "./GrainBackground";
 import { contact } from "../data/contact";
-const sections = [["inicio", "Inicio", "/"], ["proyectos", "Proyectos", "/proyectos"], ["sobre-mi", "Sobre mí", "/sobre-mi"], ["contacto", "Contacto", "/contacto"]];
+import { texts } from "../data/texts";
+import { language, otherLanguageHref } from "../lib/language";
+
+const t = texts.header;
+const otherLanguage = language === "es" ? "en" : "es";
+const sections = [["inicio", t.home, "/"], ["proyectos", t.projects, "/proyectos"], ["sobre-mi", t.about, "/sobre-mi"], ["contacto", t.contact, "/contacto"]];
 
 export default function Header({ dark, onToggleTheme }) {
   const { pathname } = useLocation();
@@ -78,20 +83,22 @@ export default function Header({ dark, onToggleTheme }) {
   }
   return <header ref={headerRef} className="header wide">
     {pathname.startsWith("/proyectos/") && <GrainBackground dark={dark} active={false} />}
-    <SectionLink className="wordmark" section="inicio" aria-label="Martín Fierro, inicio">MF</SectionLink>
+    <SectionLink className="wordmark" section="inicio" aria-label={t.wordmark}>MF</SectionLink>
     <div className="header-actions">
-      {pathname === "/" && <span className="availability"><span className="availability-dot" aria-hidden="true" /><span>Disponible para trabajar</span></span>}
-      <button className="theme" type="button" role="switch" aria-checked={dark} aria-label="Modo oscuro" onClick={onToggleTheme}>{dark ? <Sun aria-hidden="true" /> : <Moon aria-hidden="true" />}</button>
-      <button ref={trigger} className="menu-toggle" type="button" aria-label="Abrir menú" aria-haspopup="dialog" aria-expanded={open} aria-controls="main-menu" onClick={show}><svg className="menu-bars" viewBox="0 0 36 36" aria-hidden="true">{[11, 18, 25].map(y => <line key={y} x1="8" x2="28" y1={y} y2={y} />)}</svg></button>
+      {pathname === "/" && <span className="availability"><span className="availability-dot" aria-hidden="true" /><span>{t.available}</span></span>}
+      {/* Enlace normal, no del router: la página se carga de nuevo con todos los textos en el otro idioma. */}
+      <a className="language" href={otherLanguageHref(pathname)} hrefLang={otherLanguage} lang={otherLanguage} aria-label={t.switchLabel}>{t.switchCode}</a>
+      <button className="theme" type="button" role="switch" aria-checked={dark} aria-label={t.darkMode} onClick={onToggleTheme}>{dark ? <Sun aria-hidden="true" /> : <Moon aria-hidden="true" />}</button>
+      <button ref={trigger} className="menu-toggle" type="button" aria-label={t.openMenu} aria-haspopup="dialog" aria-expanded={open} aria-controls="main-menu" onClick={show}><svg className="menu-bars" viewBox="0 0 36 36" aria-hidden="true">{[11, 18, 25].map(y => <line key={y} x1="8" x2="28" y1={y} y2={y} />)}</svg></button>
     </div>
     <dialog ref={dialog} id="main-menu" className="menu-dialog" aria-labelledby="menu-title" onClose={dismissed}>
       <GrainBackground dark={dark} active={open} />
       <div className="menu-heading">
-        <div className="menu-identity"><SectionLink className="wordmark" section="inicio" onClick={close} aria-label="Martín Fierro, inicio">MF</SectionLink><span>Martín Fierro / Ingeniero multimedia</span></div>
-        <h2 className="sr-only" id="menu-title">Menú principal</h2>
-        <button className="menu-close" type="button" aria-label="Cerrar menú" autoFocus onClick={close}><X aria-hidden="true" /></button>
+        <div className="menu-identity"><SectionLink className="wordmark" section="inicio" onClick={close} aria-label={t.wordmark}>MF</SectionLink><span>{t.identity}</span></div>
+        <h2 className="sr-only" id="menu-title">{t.menuTitle}</h2>
+        <button className="menu-close" type="button" aria-label={t.closeMenu} autoFocus onClick={close}><X aria-hidden="true" /></button>
       </div>
-      <nav aria-label="Navegación principal">
+      <nav aria-label={t.navigation}>
         {sections.map(([id, label, path]) =>
           <SectionLink
             key={id}
@@ -105,7 +112,7 @@ export default function Header({ dark, onToggleTheme }) {
           </SectionLink>)
         }
       </nav>
-      <a className="menu-github text-link" href={contact.github} target="_blank" rel="noopener noreferrer">GitHub <ArrowUpRight aria-hidden="true" /><span className="sr-only"> (nueva pestaña)</span></a>
+      <a className="menu-github text-link" href={contact.github} target="_blank" rel="noopener noreferrer">GitHub <ArrowUpRight aria-hidden="true" /><span className="sr-only"> {texts.site.newTab}</span></a>
     </dialog>
   </header>;
 }

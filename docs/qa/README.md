@@ -1,4 +1,8 @@
 # Comprobar el portfolio
+## Versión en inglés · 20/12/2026
+
+`scripts/qa/portfolio-idioma.js` pasa 60 comprobaciones en Chromium sobre la web compilada: las siete direcciones (incluida una inexistente) en ambos idiomas, ida y vuelta con el botón, idioma y título del documento, ningún texto ni etiqueta en español en `/en`, navegación y transición de portada dentro de `/en`, «atrás», y cabecera sin solapes ni scroll horizontal a 320, 360, 390, 760, 820, 1024 y 1440 px. Sin errores en consola. Capturas revisadas en escritorio y móvil, claro y oscuro. No probado en un teléfono físico.
+
 ## Fondo y marco continuos en los banners · 10/12/2026
 
 Se corrige el salto introducido por las nuevas portadas con `contain`: la imagen temporal ya conservaba sus proporciones, pero dejaba transparentes las bandas del marco y el fondo de la cabecera aparecía solo al terminar. La capa temporal utiliza ahora el mismo `--cover-field` que la portada. El recorte existente transporta juntos el fondo, la imagen y las esquinas, mientras el logo mantiene una escala uniforme. Se modifican `src/lib/projectTransition.js` y `src/styles/components/project-cover.css`; no cambian archivos de imagen, tamaños de cabecera ni tiempos de animación.

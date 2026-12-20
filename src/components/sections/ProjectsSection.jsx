@@ -1,6 +1,7 @@
 import { useState } from "react";
 import ProjectCard from "../ProjectCard";
 import { projects } from "../../data/projects";
+import { texts } from "../../data/texts";
 
 const selected = [...projects].reverse();
 
@@ -21,7 +22,7 @@ export default function ProjectsSection() {
   return <section className={`work${active ? " is-expanded" : ""}`} id="proyectos" aria-labelledby="work-title">
     <div className="work-layout">
       <div className="section-heading">
-        <h1 id="work-title" tabIndex={-1}>Proyectos ({selected.length})</h1>
+        <h1 id="work-title" tabIndex={-1}>{texts.projects.title} ({selected.length})</h1>
       </div>
       <div className="projects-fan" onKeyDown={navigateProjects} onPointerLeave={event => {
         if (event.pointerType === "mouse" && !event.currentTarget.querySelector(":focus-visible")) setActive(null);
