@@ -1,4 +1,5 @@
 import { flushSync } from "react-dom";
+import { basename } from "./language";
 
 let current;
 const milliseconds = value => Number.parseFloat(value) * (value.trim().endsWith("ms") ? 1 : 1000);
@@ -175,7 +176,7 @@ export function startProjectTransition({ to, state, navigate, source }) {
     moveOriginalImage(run, sourceImage, update).then(completed => {
       if (completed) return revealProjectText(run);
     }).catch(() => {
-      if (current === run && location.pathname !== to) update();
+      if (current === run && location.pathname !== basename + to) update();
     }).finally(finish);
     return;
   }

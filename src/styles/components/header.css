@@ -1,6 +1,6 @@
 /*
  * CABECERA Y MENÚ
- * MF, disponibilidad, cambio de tema, menú, fondo móvil y animación de entrada.
+ * MF, disponibilidad, idioma, cambio de tema, menú, fondo móvil y animación de entrada.
  * Incluye todos sus ajustes de móvil y ventanas bajas.
  */
 
@@ -9,6 +9,9 @@
   --header-top: var(--page-gutter);
   --header-control-size: 48px;
   --header-mobile-background-height: 88px;
+  /* Botón de idioma (EN / ES). */
+  --language-size: 14px;
+  --language-weight: 600;
   --header-on-cover: #ffffff;
   --header-cover-shade: rgb(8 20 30 / .62);
   /* Icono de menú: tres barras; la central se acorta al pasar el ratón. */
@@ -87,10 +90,13 @@
   transform: translate(-4px, -30%);
 }
 
+.language,
 .theme,
 .menu-toggle,
 .menu-close {
   display: grid;
+  /* Si falta ancho, cede la etiqueta de disponibilidad y no los botones. */
+  flex-shrink: 0;
   place-items: center;
   width: var(--header-control-size);
   height: var(--header-control-size);
@@ -99,6 +105,13 @@
   background: none;
   border-radius: 50%;
   transition: background var(--t-hover) ease;
+}
+
+.language {
+  font-size: var(--language-size);
+  font-weight: var(--language-weight);
+  letter-spacing: .04em;
+  text-decoration: none;
 }
 
 .theme svg {
@@ -224,6 +237,7 @@
 }
 
 @media (hover:hover) and (pointer:fine) {
+  .language:hover,
   .theme:hover,
   .menu-toggle:hover,
   .menu-close:hover {
@@ -260,7 +274,7 @@
   }
 
   .site[data-page='project'] .header[data-over-cover] > .wordmark:focus-visible,
-  .site[data-page='project'] .header[data-over-cover] > .header-actions button:focus-visible {
+  .site[data-page='project'] .header[data-over-cover] > .header-actions > :is(a,button):focus-visible {
     outline-color: var(--header-on-cover);
   }
 
@@ -296,7 +310,7 @@
 }
 
 @media (hover:hover) and (pointer:fine) and (min-width:821px) and (max-width:1200px) {
-  .site[data-page='project'] .header[data-over-cover] > .header-actions button:hover {
+  .site[data-page='project'] .header[data-over-cover] > .header-actions > :is(a,button):hover {
     background: rgb(255 255 255 / .14);
   }
 }
@@ -367,6 +381,10 @@
 }
 
 @media (max-width:480px) {
+  .header {
+    gap: 8px;
+  }
+
   .availability {
     max-width: 118px;
     min-height: 32px;

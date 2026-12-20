@@ -1,5 +1,7 @@
 # Portfolio de Martín Fierro
 
+Disponible en español y, con `/en` delante de cada ruta, en inglés (20/12/2026). Las capturas, los vídeos y el CV siguen en español.
+
 Presentar a Martín Fierro como ingeniero multimedia orientado al desarrollo full-stack mediante dos proyectos reales, sus interfaces y explicaciones concretas. El recorrido permite identificar al autor, elegir un trabajo y consultar su desarrollo sin texto de relleno.
 
 Inicio, Proyectos, fichas, Sobre mí y Contacto son páginas independientes: `/`, `/proyectos`, `/proyectos/:slug`, `/sobre-mi` y `/contacto`. Las direcciones antiguas con hashes mantienen sus redirecciones.

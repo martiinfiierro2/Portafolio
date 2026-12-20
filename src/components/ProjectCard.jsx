@@ -2,6 +2,9 @@ import { useLayoutEffect, useRef } from "react";
 import { ArrowRight, X } from "lucide-react";
 import ProjectCover from "./ProjectCover";
 import ProjectLink from "./ProjectLink";
+import { texts } from "../data/texts";
+
+const t = texts.projects;
 
 export default function ProjectCard({ project, active, onExpand, onToggle }) {
   const panel = useRef(null), body = useRef(null);
@@ -49,7 +52,7 @@ export default function ProjectCard({ project, active, onExpand, onToggle }) {
           : <button ref={titleControl} className="project-card-trigger" type="button" aria-expanded="false" aria-controls={panelId} onClick={toggle}>{title}</button>}
       </h2>
       <button className="project-card-toggle" type="button" aria-expanded={active} aria-controls={panelId}
-        aria-label={`${active ? "Cerrar" : "Abrir"} vista previa de ${project.title}`} tabIndex={active ? 0 : -1} onClick={toggle}>
+        aria-label={(active ? t.closePreview : t.openPreview)(project.title)} tabIndex={active ? 0 : -1} onClick={toggle}>
         <span className="project-card-category">{project.category}</span><X className="project-card-close" aria-hidden="true" />
       </button>
     </div>
@@ -58,12 +61,12 @@ export default function ProjectCard({ project, active, onExpand, onToggle }) {
         <div className="project-card-copy">
           <p className="project-card-lead">{project.lead}</p>
           <p className="project-card-stack">{project.cardStack.join(" · ")}</p>
-          <ProjectLink className="project-card-link text-link" to={`/proyectos/${project.slug}`} aria-label={`Ver proyecto: ${project.title}`}>
-            Ver proyecto <ArrowRight aria-hidden="true" />
+          <ProjectLink className="project-card-link text-link" to={`/proyectos/${project.slug}`} aria-label={`${t.view}: ${project.title}`}>
+            {t.view} <ArrowRight aria-hidden="true" />
           </ProjectLink>
         </div>
         <figure className="project-preview-media">
-          <ProjectLink className="project-card-image-link" to={`/proyectos/${project.slug}`} aria-label={`Abrir proyecto: ${project.title}`}>
+          <ProjectLink className="project-card-image-link" to={`/proyectos/${project.slug}`} aria-label={t.open(project.title)}>
             <ProjectCover project={project} shared={active} />
           </ProjectLink>
         </figure>

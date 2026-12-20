@@ -1,6 +1,11 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { dirname, extname, resolve, relative } from "node:path";
 import { projects } from "../src/data/projects.js";
+// Al leer estos datos, language.js apunta los textos a los que les falta el español o el inglés.
+import "../src/data/texts.js";
+import "../src/data/about.js";
+import "../src/data/contact.js";
+import { missingTranslations } from "../src/lib/language.js";
 
 const root = resolve("src");
 const visited = new Set();
@@ -45,5 +50,5 @@ for (const asset of [...publicAssets, ...fonts]) {
   if (!existsSync(asset)) missing.push(relative(process.cwd(), asset));
 }
 const unusedAssets = files(publicRoot).filter(file => !publicAssets.has(file)).map(file => relative(publicRoot, file));
-console.log(JSON.stringify({ reachable: visited.size, unused, missing, publicAssets: publicAssets.size, fonts: fonts.size, unusedAssets }, null, 2));
-if (missing.length || unused.length || unusedAssets.length) process.exitCode = 1;
+console.log(JSON.stringify({ reachable: visited.size, unused, missing, publicAssets: publicAssets.size, fonts: fonts.size, unusedAssets, missingTranslations }, null, 2));
+if (missing.length || unused.length || unusedAssets.length || missingTranslations.length) process.exitCode = 1;

@@ -1,6 +1,6 @@
 # Datos y medios de los proyectos
 
-Los contenidos se editan en `src/data/projects.js`. El índice invierte el orden del array para empezar por m4rket.
+Los contenidos se editan en `src/data/projects.js`. Cada texto visible lleva sus dos idiomas, `{ "es": "…", "en": "…" }`; lo que es igual en ambos (nombres, rutas, tecnologías) va como texto simple. El índice invierte el orden del array para empezar por m4rket.
 
 ## Campos utilizados
 
@@ -12,7 +12,8 @@ Los contenidos se editan en `src/data/projects.js`. El índice invierte el orden
 | `cardStack` | Tecnologías resumidas de la fila del listado de proyectos (la ficha las muestra completas en su sección Tecnologías) |
 | `sourceHref` | Enlace «Ver repositorio» |
 | `liveHref` | Opcional: enlace «Probar la app» de la fila Demo (m4rket abre su cuenta demo) |
-| `views` | Grupos con `label` e `images` |
+| `coverAlt` | Descripción de la portada para lectores de pantalla |
+| `views` | Grupos con `label` e `images`. Su `label` no se ve: es la clave que usa `viewLabels`, y va solo en español |
 | `surfaces` | Partes opcionales: `id`, `label`, `viewLabels` |
 | `caseStudy.context` | Segundo párrafo de «Qué hice»: contexto del trabajo |
 | `caseStudy.technologyGroups` | Grupos con `label` e `items`; se muestran todos en la cabecera de la ficha, bajo la descripción. El logo de cada nombre sale de `src/data/technologies.js` (misma escritura exacta); sin entrada allí, va sin logo |

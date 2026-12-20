@@ -11,9 +11,11 @@ import ProjectsSection from "./components/sections/ProjectsSection";
 import AboutSection from "./components/sections/AboutSection";
 import ContactSection from "./components/sections/ContactSection";
 import { projects } from "./data/projects";
+import { texts } from "./data/texts";
 import usePageEntrance from "./hooks/usePageEntrance";
 
-const pageTitles = { "/":"Martín Fierro — Ingeniero multimedia", "/proyectos":"Proyectos — Martín Fierro", "/sobre-mi":"Sobre mí — Martín Fierro", "/contacto":"Contacto — Martín Fierro" };
+const { titles } = texts.site;
+const pageTitles = { "/":titles.home, "/proyectos":titles.projects, "/sobre-mi":titles.about, "/contacto":titles.contact };
 const legacyHashes = { "#inicio":"/", "#proyectos":"/proyectos", "#sobre-mi":"/sobre-mi", "#contacto":"/contacto", "#trabajo":"/proyectos", "#enfoque":"/proyectos", "#/proyectos":"/proyectos", "#/sobre-mi":"/sobre-mi", "#/contacto":"/contacto" };
 
 function readTheme() {
@@ -45,7 +47,7 @@ export default function App() {
 
   useEffect(() => {
     if (legacyTarget) return;
-    document.title = pageTitles[location.pathname] ?? `${project?.title ?? "Página no encontrada"} — Martín Fierro`;
+    document.title = pageTitles[location.pathname] ?? (project?.title ? `${project.title} — Martín Fierro` : titles.notFound);
     let cancelled = false;
     let frame;
     // Font metrics must settle before measuring a deep section on a fresh visit.
@@ -66,12 +68,12 @@ export default function App() {
     return () => { cancelled = true; cancelAnimationFrame(frame); };
   }, [location, legacyTarget, project?.title]);
 
-  const notFound = <section className="not-found wide"><p>404</p><h1 tabIndex={-1}>Esta ruta no existe.</h1><p>Vuelve a los proyectos para seguir explorando.</p><SectionLink className="button" section="proyectos"><ArrowLeft size={18} aria-hidden="true" />Volver a proyectos</SectionLink></section>;
+  const notFound = <section className="not-found wide"><p>404</p><h1 tabIndex={-1}>{texts.notFound.title}</h1><p>{texts.notFound.text}</p><SectionLink className="button" section="proyectos"><ArrowLeft size={18} aria-hidden="true" />{texts.notFound.back}</SectionLink></section>;
 
   return (
     <div className="site" data-theme={dark ? "dark" : "light"} data-project={project?.slug} data-page={location.pathname === "/" ? "home" : project ? "project" : location.pathname.slice(1)}>
       <GrainBackground dark={dark} />
-      <a className="skip-link" href="#contenido" onClick={event => { event.preventDefault(); document.getElementById("contenido")?.focus(); }}>Saltar al contenido</a>
+      <a className="skip-link" href="#contenido" onClick={event => { event.preventDefault(); document.getElementById("contenido")?.focus(); }}>{texts.site.skip}</a>
       <Header dark={dark} onToggleTheme={() => setDark(value => !value)} />
       <main ref={mainRef} id="contenido" className={`site-main${location.pathname === "/" ? " is-home" : ""}`} tabIndex={-1}>
         <Routes>

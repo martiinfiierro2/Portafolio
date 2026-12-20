@@ -1,11 +1,12 @@
 import { technologies } from "../data/technologies";
+import { texts } from "../data/texts";
 
 // Tecnologías de la cabecera de la ficha, por grupos. Logos y colores en data/technologies.js;
 // estilos en .case-stack (pages/project.css).
 export default function ProjectStack({ groups }) {
   return (
     <section className="case-technologies" aria-labelledby="tecnologias">
-      <h2 id="tecnologias">Tecnologías</h2>
+      <h2 id="tecnologias">{texts.project.technologies}</h2>
       <dl className="case-stack">
         {groups.map(group => (
           <div key={group.label}>

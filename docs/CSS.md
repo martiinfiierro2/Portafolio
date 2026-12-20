@@ -11,7 +11,7 @@ La entrada es [src/index.css](../src/index.css): importa las hojas en orden. No 
 | Degradado visible, intensidad/tamaño del ruido y estela | [background.js](../src/data/background.js) |
 | Posición de las capas del fondo | [background.css](../src/styles/background.css) |
 | Distribución general y páginas sin espacio superior | [layout.css](../src/styles/layout.css) |
-| MF, disponibilidad, controles de tema y menú | [header.css](../src/styles/components/header.css) |
+| MF, disponibilidad, botón de idioma (`--language-size`: 14px, `--language-weight`: 600), controles de tema y menú | [header.css](../src/styles/components/header.css) |
 | Pie y su colocación en Inicio/Proyectos | [footer.css](../src/styles/components/footer.css) |
 | Todo el hero: texto, escritorio y enlaces | [home.css](../src/styles/pages/home.css) |
 | Listado por líneas y previsualizaciones de Proyectos | [projects.css](../src/styles/pages/projects.css) |
