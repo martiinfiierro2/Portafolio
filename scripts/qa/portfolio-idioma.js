@@ -48,7 +48,7 @@ async page => {
   await page.waitForURL(`${base}/en/proyectos/m4rket`);
   await page.waitForFunction(()=>!document.documentElement.hasAttribute('data-project-transition'));
   check(await page.locator('.project-image-flight,.project-transition-outgoing').count()===0,'Transición limpia');
-  check(await page.getByRole('heading',{name:'What I did'}).count()===1,'Ficha en inglés');
+  check(await page.getByRole('heading',{name:'My work'}).count()===1,'Ficha en inglés');
   await page.goBack();await page.waitForURL(`${base}/en/proyectos`);
   await page.getByRole('button',{name:'Open menu'}).click();
   await page.locator('.menu-dialog').getByRole('link',{name:'About me'}).click();

@@ -82,7 +82,7 @@ export const projects = localize([
             },
             "explanation": {
               "es": "El mapa sitúa geográficamente los mismos nodos. Permite entender su distribución y acceder a su información sin perder la relación con el resto del sistema.",
-              "en": "The map places the same nodes geographically. It helps you understand how they are distributed and open their information without losing sight of the rest of the system."
+              "en": "The map places the same nodes geographically. It helps with the understanding of how they are distributed and open their information without losing sight of the rest of the system."
             }
           }
         ]
@@ -134,7 +134,7 @@ export const projects = localize([
             },
             "explanation": {
               "es": "La consulta de un nodo reúne su estado, configuración y relaciones. Esta pantalla permite inspeccionar la respuesta del proceso seleccionado.",
-              "en": "Querying a node brings together its status, configuration and relationships. This screen lets you inspect the response of the selected process."
+              "en": "Querying a node brings together its status, configuration and relationships. This screen enables you inspect the response of the selected process."
             }
           }
         ]
@@ -389,8 +389,8 @@ export const projects = localize([
               "en": "3D map"
             },
             "explanation": {
-              "es": "Al entrar, cada producto de la lista aparece sobre su hueco del supermercado. El contador indica cuántos están comprados y los comprados se marcan en verde.",
-              "en": "When you log in, each product on the list appears over its slot in the supermarket. The counter shows how many have been purchased, and those are marked in green."
+              "es": "Al entrar, cada producto de la lista aparece sobre su lugar del supermercado. El contador indica cuántos productos están comprados y los comprados se marcan en verde.",
+              "en": "When you log in, each product on the list appears over its slot in the supermarket. The counter shows how many products have been purchased, and those are marked in green."
             }
           },
           {
@@ -418,7 +418,7 @@ export const projects = localize([
             "src": "/projects/m4rket/app-comprados.png",
             "alt": {
               "es": "Mapa con la manzana, el plátano y el pan marcados en verde y el contador 5 de 14",
-              "en": "Map with the apple, the banana and the bread marked in green and the counter at 5 of 14"
+              "en": "Map with the apple, the banana and the bread marked in green and the counter at 5 out of 14"
             },
             "caption": {
               "es": "Productos comprados en el mapa · Cuenta demo",
@@ -432,7 +432,7 @@ export const projects = localize([
             },
             "explanation": {
               "es": "Tras marcar manzana, plátano y pan, el contador pasa a 5 de 14 y sus fotos se vuelven verdes en el mapa, también dentro de la pila.",
-              "en": "After marking the apple, banana and bread, the counter changes to 5 of 14 and their photos turn green on the map, including inside the stack."
+              "en": "After marking the apple, banana and bread, the counter changes to 5 out of 14 and their photos turn green on the map, including inside the stack."
             }
           }
         ]
