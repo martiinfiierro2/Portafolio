@@ -25,7 +25,7 @@ export const texts = localize({
   // Cabecera y menú.
   header: {
     wordmark: { es: "Martín Fierro, inicio", en: "Martín Fierro, home" },
-    available: { es: "Disponible para trabajar", en: "Available for work" },
+    available: { es: "Disponible para trabajar", en: "Open to work" },
     darkMode: { es: "Modo oscuro", en: "Dark mode" },
     // Botón de idioma: lleva al otro idioma, así que cada texto va escrito en el idioma de destino.
     switchCode: { es: "EN", en: "ES" },
@@ -120,7 +120,7 @@ export const texts = localize({
   about: {
     title: { es: "Sobre mí", en: "About me" },
     // El PDF está solo en español. Con un CV en inglés: quitar el aviso y poner su ruta en contact.cv (contact.js).
-    cv: { es: "ver currículum", en: "view CV (in Spanish)" },
+    cv: { es: "ver currículum", en: "view CV" },
   },
 
   // Dirección que no existe.
