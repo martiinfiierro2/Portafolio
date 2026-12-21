@@ -12,11 +12,22 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 *.local
+.vercel/
+.claude/settings.local.json
+
+# Secrets: only the example without values is uploaded
+.env
+.env.*
+!.env.example
 
 # Local design, browser evidence and recovery backup
 .local/
 .playwright-cli/
 output/
+playwright-report/
+test-results/
+coverage/
+*.zip
 .taste-skill/
 .impeccable/
 
@@ -25,6 +36,8 @@ output/
 !.vscode/extensions.json
 .idea/
 .DS_Store
+Thumbs.db
+desktop.ini
 *.suo
 *.ntvs*
 *.njsproj
